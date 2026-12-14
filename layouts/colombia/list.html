@@ -1,0 +1,81 @@
+{{ define "head" }}
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+  #places-map { height: 480px; border-radius: 12px; margin: 1.75rem 0 1rem; overflow: hidden; background: #11151a; }
+  #places-map .places-map-note { display:flex; align-items:center; justify-content:center; height:100%; padding:2rem; text-align:center; color:#9aa0a6; font-size:.95rem; }
+  .maplibregl-popup-content { color:#1a1a1a; padding:0; overflow:hidden; border-radius:8px; width:220px; }
+  .maplibregl-popup-content img { display:block; width:100%; height:auto; }
+  .maplibregl-popup-content .pp { padding:.6rem .75rem .7rem; }
+  .maplibregl-popup-content .muted { color:#666; font-size:.85em; }
+  .places-filter { display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 1.75rem; }
+  .places-filter button { display:inline-flex; align-items:center; gap:.4rem; padding:.35rem .8rem; border-radius:999px; border:1px solid var(--border); background:var(--bg-secondary); color:var(--text-muted); font:inherit; font-size:.85rem; cursor:pointer; }
+  .places-filter button i { width:.6rem; height:.6rem; border-radius:50%; display:inline-block; }
+  .places-filter button[aria-pressed="true"] { color:var(--text); border-color:var(--accent); }
+  .places-filter button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .places-count { color:var(--text-muted); font-size:.85rem; margin:0 0 .75rem; }
+  .places-dept { margin:2rem 0; }
+  .places-dept > h2 { border-bottom:1px solid rgba(255,255,255,.1); padding-bottom:.35rem; }
+  .places-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.25rem; margin-top:1.25rem; }
+  .place-card { display:block; border:1px solid var(--border); border-radius:8px; overflow:hidden; text-decoration:none; transition:border-color .2s, transform .2s; }
+  .place-card:hover { border-color:var(--accent); transform:translateY(-2px); }
+  .place-card img, .place-card .place-noimg { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; background:linear-gradient(135deg,#1a1a1a,#2a2a2a); }
+  .place-card-body { padding:.9rem 1rem 1rem; }
+  .place-card-kicker { display:flex; align-items:center; gap:.4rem; font-size:.75rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.04em; }
+  .place-card-kicker i { width:.55rem; height:.55rem; border-radius:50%; display:inline-block; }
+  .place-card h3 { font-size:1.05rem; margin:.3rem 0 .25rem; color:var(--text); }
+  .place-card p { font-size:.85rem; color:var(--text-muted); margin:0; }
+  [hidden] { display:none !important; }
+</style>
+{{ end }}
+
+{{ define "main" }}
+{{ $cats := site.Data.places.categories }}
+{{ $pages := .RegularPagesRecursive }}
+<header class="list-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="list-intro">{{ . }}</div>{{ end }}
+</header>
+
+{{ $mapURL := "" }}{{ with .OutputFormats.Get "PlacesMap" }}{{ $mapURL = .RelPermalink }}{{ end }}
+<div id="places-map" data-geojson="{{ $mapURL }}">
+  <div class="places-map-note">Loading map…</div>
+</div>
+
+<div class="places-filter" role="group" aria-label="Filter places by kind">
+  <button type="button" data-cat="all" aria-pressed="true">All</button>
+  {{ range $cats }}
+    {{ if where $pages "Params.category" .key }}
+    <button type="button" data-cat="{{ .key }}" aria-pressed="false"><i style="background:{{ .color }}"></i>{{ .label }}</button>
+    {{ end }}
+  {{ end }}
+</div>
+<p class="places-count" id="places-count" aria-live="polite">{{ len $pages }} {{ cond (eq (len $pages) 1) "place" "places" }}</p>
+
+{{ range $pages.GroupByParam "department" }}
+<section class="places-dept">
+  <h2>{{ .Key }}</h2>
+  <div class="places-grid">
+    {{ range sort .Pages "Params.city" }}
+    {{ $p := . }}
+    {{ $cat := index (where $cats "key" .Params.category) 0 }}
+    <a class="place-card" href="{{ .RelPermalink }}" data-cat="{{ .Params.category }}">
+      {{ with .Resources.GetMatch (.Params.cover | default "__none__") }}
+        {{ $t := (.Filter images.AutoOrient).Fill "640x427 webp q80" }}
+        <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" loading="lazy" alt="{{ $p.Title }}">
+      {{ else }}
+        <div class="place-noimg"></div>
+      {{ end }}
+      <div class="place-card-body">
+        <div class="place-card-kicker">{{ with $cat }}<i style="background:{{ .color }}"></i>{{ .label }} · {{ end }}{{ .Params.city }}</div>
+        <h3>{{ .Title }}</h3>
+        {{ with .Description }}<p>{{ . }}</p>{{ end }}
+      </div>
+    </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="/js/places-map.js"></script>
+{{ end }}

@@ -1,0 +1,82 @@
+{{ define "head" }}
+<style>
+  .place-hero { display:block; width:100%; max-height:520px; object-fit:cover; border-radius:12px; margin:1.25rem 0 1.5rem; }
+  .place-kicker { display:flex; align-items:center; gap:.45rem; font-size:.8rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:.4rem; }
+  .place-kicker i { width:.6rem; height:.6rem; border-radius:50%; display:inline-block; }
+  .place-kicker a { color:inherit; }
+  .place-facts { display:grid; grid-template-columns:max-content 1fr; gap:.5rem 1.25rem; margin:0 0 1.75rem; padding:1rem 1.25rem; border:1px solid var(--border); border-radius:8px; background:var(--bg-secondary); font-size:.92rem; }
+  .place-facts dt { color:var(--text-muted); }
+  .place-facts dd { margin:0; }
+  .place-facts ul { margin:0; padding-left:1.1rem; }
+  .place-gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:.6rem; margin:1.75rem 0; }
+  .place-gallery a { display:block; overflow:hidden; border-radius:8px; background:#11151a; }
+  .place-gallery img { width:100%; height:210px; object-fit:cover; display:block; transition:transform .3s ease; }
+  .place-gallery a:hover img { transform:scale(1.04); }
+  .place-sources { margin:1.5rem 0; font-size:.88rem; color:var(--text-muted); }
+  .place-sources h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted); margin-bottom:.4rem; }
+  .place-sources ul { margin:0; padding-left:1.1rem; }
+  @media (max-width:520px) { .place-facts { grid-template-columns:1fr; gap:.15rem; } .place-facts dd { margin-bottom:.6rem; } }
+</style>
+{{ end }}
+
+{{ define "main" }}
+{{ $cat := index (where site.Data.places.categories "key" .Params.category) 0 }}
+{{ $geo := .Params.geo }}
+<article class="article">
+  <header class="article-header">
+    <div class="place-kicker">
+      {{ with $cat }}<i style="background:{{ .color }}"></i>{{ .label }} · {{ end }}{{ .Params.city }}, {{ .Params.department }}
+    </div>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="article-desc">{{ . }}</p>{{ end }}
+  </header>
+
+  {{ with .Resources.GetMatch (.Params.cover | default "__none__") }}
+    {{ $h := (.Filter images.AutoOrient).Resize "1600x webp q82" }}
+    <img class="place-hero" src="{{ $h.RelPermalink }}" width="{{ $h.Width }}" height="{{ $h.Height }}" alt="{{ $.Title }}">
+  {{ end }}
+
+  <dl class="place-facts">
+    <dt>Where</dt>
+    <dd>{{ with .Params.address }}{{ . }}, {{ end }}{{ with .Params.neighborhood }}{{ . }}, {{ end }}{{ .Params.city }}, {{ .Params.department }}
+      {{ if and $geo (isset $geo "lat") }} · <a href="https://www.google.com/maps/search/?api=1&query={{ $geo.lat }},{{ $geo.lng }}" target="_blank" rel="noopener">Open in Maps</a>{{ end }}</dd>
+    {{ with .Params.order }}<dt>What I order</dt><dd><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></dd>{{ end }}
+    {{ with .Params.price }}<dt>Prices</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.good_to_know }}<dt>Good to know</dt><dd><ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul></dd>{{ end }}
+    {{ with .Params.website }}<dt>Website</dt><dd><a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a></dd>{{ end }}
+    {{ with .Params.instagram }}<dt>Instagram</dt><dd><a href="https://www.instagram.com/{{ . }}/" target="_blank" rel="noopener">@{{ . }}</a></dd>{{ end }}
+  </dl>
+
+  <div class="article-content">
+    {{ .Content }}
+  </div>
+
+  {{/* The cover is already the hero; the gallery shows the rest. */}}
+  {{ $imgs := where (.Resources.ByType "image") "Name" "ne" (.Params.cover | default "") }}
+  {{ if $imgs }}
+  <div class="place-gallery">
+    {{ range $imgs }}
+      {{ $o := .Filter images.AutoOrient }}
+      {{ $thumb := $o.Resize "800x webp q80" }}
+      {{ $large := $o.Resize "1800x q82" }}
+      <a href="{{ $large.RelPermalink }}" target="_blank" rel="noopener">
+        <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" alt="{{ $.Title }}">
+      </a>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  {{ with .Params.sources }}
+  <section class="place-sources">
+    <h2>Sources</h2>
+    <ul>{{ range . }}<li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .title }}</a></li>{{ end }}</ul>
+  </section>
+  {{ end }}
+
+  {{ with .Params.tags }}<div class="article-tags">{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</div>{{ end }}
+
+  <footer class="article-footer">
+    <a href="{{ .Parent.RelPermalink }}" class="article-nav article-nav-prev">← All places in Colombia</a>
+  </footer>
+</article>
+{{ end }}
