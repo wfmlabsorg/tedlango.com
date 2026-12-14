@@ -1,0 +1,25 @@
+{{- /* Colombia places GeoJSON — generated FROM content front matter (single source of truth). */ -}}
+{{- $cats := dict -}}
+{{- range site.Data.places.categories -}}{{- $cats = merge $cats (dict .key .) -}}{{- end -}}
+{{- $features := slice -}}
+{{- range .RegularPagesRecursive -}}
+  {{- $geo := .Params.geo -}}
+  {{- if and $geo (isset $geo "lat") (isset $geo "lng") -}}
+    {{- $cat := index $cats (.Params.category | default "") -}}
+    {{- $thumb := "" -}}
+    {{- with .Resources.GetMatch (.Params.cover | default "__none__") -}}
+      {{- $thumb = ((.Filter images.AutoOrient).Fill "420x260 webp q78").RelPermalink -}}
+    {{- end -}}
+    {{- $props := dict
+        "title" .Title
+        "category" (.Params.category | default "")
+        "categoryLabel" (cond (ne $cat nil) $cat.label "")
+        "color" (cond (ne $cat nil) $cat.color "#9aa0a6")
+        "url" .RelPermalink
+        "where" (printf "%s, %s" .Params.city .Params.department)
+        "description" .Description
+        "thumb" $thumb -}}
+    {{- $features = $features | append (dict "type" "Feature" "geometry" (dict "type" "Point" "coordinates" (slice $geo.lng $geo.lat)) "properties" $props) -}}
+  {{- end -}}
+{{- end -}}
+{{- dict "type" "FeatureCollection" "features" $features | jsonify -}}

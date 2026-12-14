@@ -23,6 +23,13 @@ title = "Ted Lango"
   isPlainText = true
   notAlternative = true
 
+# GeoJSON for the Colombia places map — generated FROM content front matter.
+[outputFormats.PlacesMap]
+  mediaType = "application/json"
+  baseName = "places-map"
+  isPlainText = true
+  notAlternative = true
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
