@@ -58,7 +58,7 @@ button:focus-visible,.btn:focus-visible{outline:3px solid #ffd36b;outline-offset
   <div id="top"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div id="cap" role="status"></div>
-  <div id="end" class="panel"><h2>¡Feliz Navidad!</h2><p>Con cariño desde la finca de Amagá, 2026</p><p id="credit">Música: «We Wish You a Merry Christmas», de Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), versión recortada. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div>
+  <div id="end" class="panel"><h2>¡Feliz Navidad!</h2><p>Con cariño desde la finca de Amagá, 2026</p><p id="credit">Música: «A la nanita nana», J. R. Gomis (1904). Arreglo de Peter Gerloff.</p></div>
   <div id="bar" class="off">
     <button id="play" type="button">Pausa</button>
     <button id="snd" type="button" aria-pressed="true">Música: sí</button>
@@ -80,23 +80,23 @@ var $=function(i){return document.getElementById(i)};
 var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // a,b: start and end in seconds. melt: when the snow clears. from/to: slow zoom [scale,x%,y%]. fx: what falls.
 var SC=[
- {img:'pool',snow:'pool-snow',a:0,b:12.62,melt:[5.51,9.87],at:'62% 30%',pos:'62% 50%',from:[1.02,0,0],to:[1.1,-1.5,1],fx:'snow',alt:'La piscina al atardecer, primero nevada y luego como es de verdad',
-  caps:[[0.8,5.16,'¿Y si nevara en la finca?'],[7.57,12.28,'Pensándolo bien, ¿quién necesita nieve?']]},
- {img:'day',snow:'day-snow',a:12.62,b:20.87,melt:[15.77,18.7],at:'30% 62%',pos:'45% 50%',from:[1.1,1.5,0],to:[1.02,0,0],fx:'snow',alt:'La piscina de día, primero congelada y luego azul',
-  caps:[[13.05,15.77,'¿La piscina congelada?'],[17.29,20.65,'Preferimos nadar.']]},
- {img:'tree',snow:'tree-snow',a:20.87,b:30.78,melt:[24.02,27.63],at:'45% 70%',pos:'50% 60%',from:[1.02,0,0],to:[1.1,0,-1.5],fx:'petals',alt:'Un árbol que deja caer flores amarillas en el jardín',
-  caps:[[21.32,24.25,'¿Nieve en el jardín?'],[26.05,30.55,'La nuestra es amarilla y cae de los árboles.']]},
- {img:'euphonia',a:30.78,b:35.03,pos:'48% 50%',from:[1.12,1,0],to:[1.02,0,0],alt:'Una eufonia piquigruesa, amarilla y azul, comiendo un higo',caps:[[31.13,34.79,'Algunos invitados vinieron por los higos.']]},
- {img:'ibis-cap',snow:'ibis',melt:[36.33,37.39],at:'33% 28%',a:35.03,b:39.52,pos:'52% 50%',from:[1.02,1.2,0],to:[1.1,-1.2,0],alt:'Un ibis en el jardín con gorro de Papá Noel',caps:[[36.45,39.28,'Otros vinieron vestidos para la ocasión.']]},
- {img:'tanager-cap',snow:'tanager',melt:[40.81,41.79],at:'42% 14%',a:39.52,b:43.62,pos:'45% 0%',from:[1.02,0,0],to:[1.09,0,1.5],alt:'Un azulejo palmero con gorro de Papá Noel y cielo azul',caps:[[39.84,43.4,'Y otros solo pasaron a saludar.']]},
- {img:'party-presents',snow:'party',melt:[46.3,47.5],at:'45% 85%',a:43.62,b:51.14,keep:1.36,pos:'50% 12%',from:[1,0,0],to:[1.05,0,-1],alt:'La terraza con el Grinch, un duende y Papá Noel, regalos y nieve',caps:[[43.92,46.2,'Llegó Papá Noel. También un duende y el Grinch.'],[46.6,50.84,'Con regalos. Y un poquito de nieve.']]},
- {img:'dog-antler',snow:'dog',melt:[53.01,53.85],at:'40% 20%',a:51.14,b:55.63,pos:'34% 30%',from:[1.02,0,0],to:[1.08,1,1],alt:'Un perro blanco y café con un cuerno de reno y un cascabel',caps:[[51.42,53.2,'¿Y este quién es? Lucero.'],[53.48,55.44,"Hoy, el perro del Grinch."]]},
- {img:'rink-ice',snow:'rink',melt:[57.26,58.89],at:'60% 75%',a:55.63,b:65.79,keep:1.18,pos:'68% 50%',from:[1,0,0],to:[1.05,-1,-1],skate:58.41,alt:'La piscina al anochecer convertida en pista de hielo, con cuatro personas patinando',caps:[[56.01,58.51,'Pero si algún día se congelara la piscina...'],[59.18,65.41,'...sería la mejor pista de hielo de Amagá.']]},
- {img:'lights',a:65.79,b:69.15,pos:'62% 50%',from:[1.02,0,0],to:[1.1,-1.5,0],alt:'La terraza iluminada',caps:[[65.88,68.96,'Ya están prendidas las luces.']]},
- {img:'xmas',a:69.15,b:73.66,pos:'50% 0%',from:[1.05,0,2.4],to:[1,0,0],alt:'El árbol de Navidad',caps:[[69.47,73.45,'Ya está listo el árbol.']]},
- {img:'vela',a:73.66,b:80.35,pos:'40% 60%',from:[1.02,0,0],to:[1.16,1,-1],fx:'stars',alt:'Filamentos brillantes del remanente de supernova de Vela',
-  caps:[[74.17,80.15,'Y allá arriba, el cielo dio su propio espectáculo.','Remanente de supernova de Vela, foto nuestra desde un telescopio en Australia']]},
- {img:'santa',a:80.35,b:90,pos:'58% 45%',from:[1.02,0,0],to:[1.05,0,0],fx:'snow',end:true,alt:'Un letrero navideño de Papá Noel frente al atardecer',caps:[]}
+ {img:'pool',snow:'pool-snow',a:0.00,b:11.73,melt:[5.12,9.18],at:'62% 30%',pos:'62% 50%',from:[1.02,0,0],to:[1.1,-1.5,1],fx:'snow',alt:'La piscina al atardecer, primero nevada y luego como es de verdad',
+  caps:[[0.74,4.8,'¿Y si nevara en la finca?'],[7.04,11.42,'Pensándolo bien, ¿quién necesita nieve?']]},
+ {img:'day',snow:'day-snow',a:11.73,b:21.26,melt:[15.37,18.75],at:'30% 62%',pos:'45% 50%',from:[1.1,1.5,0],to:[1.02,0,0],fx:'snow',alt:'La piscina de día, primero congelada y luego azul',
+  caps:[[12.23,15.37,'¿La piscina congelada?'],[17.13,21.01,'Preferimos nadar.']]},
+ {img:'tree',snow:'tree-snow',a:21.26,b:30.79,melt:[24.29,27.76],at:'45% 70%',pos:'50% 60%',from:[1.02,0,0],to:[1.1,0,-1.5],fx:'petals',alt:'Un árbol que deja caer flores amarillas en el jardín',
+  caps:[[21.69,24.51,'¿Nieve en el jardín?'],[26.24,30.57,'La nuestra es amarilla y cae de los árboles.']]},
+ {img:'euphonia',a:30.79,b:34.60,pos:'48% 50%',from:[1.12,1,0],to:[1.02,0,0],alt:'Una eufonia piquigruesa, amarilla y azul, comiendo un higo',caps:[[31.1,34.38,'Algunos invitados vinieron por los higos.']]},
+ {img:'ibis-cap',snow:'ibis',melt:[36.25,37.6],at:'33% 28%',a:34.60,b:40.32,pos:'52% 50%',from:[1.02,1.2,0],to:[1.1,-1.2,0],alt:'Un ibis en el jardín con gorro de Papá Noel',caps:[[36.41,40.01,'Otros vinieron vestidos para la ocasión.']]},
+ {img:'tanager-cap',snow:'tanager',melt:[41.51,42.43],at:'42% 14%',a:40.32,b:44.13,pos:'45% 0%',from:[1.02,0,0],to:[1.09,0,1.5],alt:'Un azulejo palmero con gorro de Papá Noel y cielo azul',caps:[[40.61,43.92,'Y otros solo pasaron a saludar.']]},
+ {img:'party-presents',snow:'party',melt:[46.3,47.5],at:'45% 85%',a:44.13,b:51.56,keep:1.36,pos:'50% 12%',from:[1,0,0],to:[1.05,0,-1],alt:'La terraza con el Grinch, un duende y Papá Noel, regalos y nieve',caps:[[44.43,46.2,'Llegó Papá Noel. También un duende y el Grinch.'],[46.6,51.26,'Con regalos. Y un poquito de nieve.']]},
+ {img:'dog-antler',snow:'dog',melt:[53.1,53.78],at:'40% 20%',a:51.56,b:55.24,pos:'34% 30%',from:[1.02,0,0],to:[1.08,1,1],alt:'Un perro blanco y café con un cuerno de reno y un cascabel',caps:[[51.79,53.25,'¿Y este quién es? Lucero.'],[53.48,55.09,"Hoy, el perro del Grinch."]]},
+ {img:'rink-ice',snow:'rink',melt:[57.01,58.78],at:'60% 75%',a:55.24,b:66.28,keep:1.18,pos:'68% 50%',from:[1,0,0],to:[1.05,-1,-1],skate:58.26,alt:'La piscina al anochecer convertida en pista de hielo, con cuatro personas patinando',caps:[[55.66,58.37,'Pero si algún día se congelara la piscina...'],[59.1,65.87,'...sería la mejor pista de hielo de Amagá.']]},
+ {img:'lights',a:66.28,b:69.96,pos:'62% 50%',from:[1.02,0,0],to:[1.1,-1.5,0],alt:'La terraza iluminada',caps:[[66.38,69.75,'Ya están prendidas las luces.']]},
+ {img:'xmas',a:69.96,b:73.64,pos:'50% 0%',from:[1.05,0,2.4],to:[1,0,0],alt:'El árbol de Navidad',caps:[[70.22,73.47,'Ya está listo el árbol.']]},
+ {img:'vela',a:73.64,b:81.00,pos:'40% 60%',from:[1.02,0,0],to:[1.16,1,-1],fx:'stars',alt:'Filamentos brillantes del remanente de supernova de Vela',
+  caps:[[74.2,80.78,'Y allá arriba, el cielo dio su propio espectáculo.','Remanente de supernova de Vela, foto nuestra desde un telescopio en Australia']]},
+ {img:'santa',a:81.00,b:90.00,pos:'58% 45%',from:[1.02,0,0],to:[1.05,0,0],fx:'snow',end:true,alt:'Un letrero navideño de Papá Noel frente al atardecer',caps:[]}
 ];
 // n: picture. y: where the skates touch, % down the photo. h: height, %. x: start %, v: % per second (negative skates left).
 var SK=[{n:3,ar:0.702,y:67.5,h:21.5,x:64,v:-3.6},{n:4,ar:0.669,y:70.5,h:25,x:36,v:3.9},{n:2,ar:0.698,y:74.5,h:30,x:76,v:-4.4},{n:1,ar:0.569,y:79,h:36,x:44,v:4.6}];
@@ -173,9 +173,9 @@ function draw(){
 // Music: the pictures lead and the recording is kept in step with them.
 var au=new Audio(),sound=true,held=false;au.preload='auto';
 // Loaded whole, so it can always jump to the right place.
-fetch('music.mp3').then(function(r){return r.ok?r.blob():Promise.reject()}).then(function(b){if(!au.src)au.src=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))}).catch(function(){});
+fetch('/navidad/musica.mp3').then(function(r){return r.ok?r.blob():Promise.reject()}).then(function(b){if(!au.src)au.src=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))}).catch(function(){});
 function audioAt(x){try{au.currentTime=x}catch(e){}}
-function sing(){if(!au.src)au.src='music.mp3';au.muted=!sound;var p=au.play();if(p&&p.catch)p.catch(function(){})}
+function sing(){if(!au.src)au.src='/navidad/musica.mp3';au.muted=!sound;var p=au.play();if(p&&p.catch)p.catch(function(){})}
 function inStep(){if(au.paused||au.seeking||au.readyState<3)return 0;var d=au.currentTime-t;if(Math.abs(d)>1){if(au.seekable.length&&au.seekable.end(0)>t)audioAt(t);return 0}return d*.06}
 function tick(now){
   var dt=Math.min(.1,(now-last)/1000||0);last=now;if(!document.hidden){if(!started||playing||t>=END)pt+=dt;
