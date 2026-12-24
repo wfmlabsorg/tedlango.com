@@ -29,12 +29,15 @@
     "filters": [
       "Ha"
     ],
-    "exposure": "5 × 600 s",
-    "minutes": 50,
-    "start": "2026-12-24T14:32:00Z",
-    "end": "2026-12-24T15:32:00Z",
+    "exposure": "4 × 600 s",
+    "minutes": 40,
+    "start": "2026-12-24T16:00:00Z",
+    "end": "2026-12-24T16:48:00Z",
     "why": "A web of gas left by an exploded star, wide enough to need a 4° field.",
-    "link": "https://en.wikipedia.org/wiki/Vela_Supernova_Remnant"
+    "link": "https://en.wikipedia.org/wiki/Vela_Supernova_Remnant",
+    "processed": "2026-12-24",
+    "image": "Vela-SNR-Ha-T8-2026-12-24-preview.jpg",
+    "learned": "Separating the stars from the gas brought out filaments that a normal stretch hid."
   },
   {
     "id": "2026-12-25-T11-NGC281-OIII-SII",
