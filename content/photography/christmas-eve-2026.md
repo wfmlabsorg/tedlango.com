@@ -10,6 +10,8 @@ build:
 sitemap:
   disable: true
 navLinks:
+  - label: "Play the Christmas Card"
+    url: "/christmas/"
   - label: "Bird Life List"
     url: "/photography/birds/"
   - label: "My Observations"
@@ -27,10 +29,25 @@ images:
   - src: "finca-2026/terrace-lights.jpg"
     title: "Lights on the terrace"
     caption: "The covered terrace at dusk."
+  - src: "finca-2026/seasons-greetings.jpg"
+    title: "Season's Greetings"
+    focus: "50% 50%"
+    caption: "Santa keeping an eye on the pool."
+  - src: "finca-2026/yellow-flowering-tree.jpg"
+    title: "Yellow flowers on the lawn"
+    focus: "50% 45%"
+    caption: "The closest thing we get to snow."
   - src: "finca-2026/bleeding-heart-vine.jpg"
     title: "Bleeding-heart vine"
     focus: "50% 55%"
     caption: "White and crimson flowers climbing a palm by the terrace."
+  - src: "finca-2026/succulents.jpg"
+    title: "Succulents and anthuriums"
+    focus: "50% 38%"
+    caption: "Growing in hollowed-out logs under the trees."
+  - src: "finca-2026/pool-by-day.jpg"
+    title: "The pool by day"
+    caption: "Blue sky and a shady terrace."
   - src: "finca-2026/coconut-palms.jpg"
     title: "Coconut palms"
     focus: "50% 18%"
@@ -80,4 +97,4 @@ images:
     caption: "A cloud of hydrogen gas where new stars form. Taken with a telescope in Utah, December 23."
 ---
 
-Eighteen pictures from Christmas at the finca. The birds were photographed here between December 21 and 24. The two nebulae came from telescopes in Australia and Utah that we ran over the internet. Tap any picture to see it larger.
+Twenty-two pictures from Christmas at the finca. The birds were photographed here between December 21 and 24. The two nebulae came from telescopes in Australia and Utah that we ran over the internet. Tap any picture to see it larger.
