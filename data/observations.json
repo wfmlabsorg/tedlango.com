@@ -20,6 +20,23 @@
     "learned": "Forty minutes of hydrogen light was enough for a detailed image, even at full moon."
   },
   {
+    "id": "2026-12-24-T8-Vela-SNR-Ha",
+    "target": "Vela SNR",
+    "nickname": "Vela Supernova Remnant",
+    "scope": "T8",
+    "telescope": "Takahashi FSQ-106",
+    "site": "Siding Spring, Australia",
+    "filters": [
+      "Ha"
+    ],
+    "exposure": "5 × 600 s",
+    "minutes": 50,
+    "start": "2026-12-24T14:32:00Z",
+    "end": "2026-12-24T15:32:00Z",
+    "why": "A web of gas left by an exploded star, wide enough to need a 4° field.",
+    "link": "https://en.wikipedia.org/wiki/Vela_Supernova_Remnant"
+  },
+  {
     "id": "2026-12-25-T11-NGC281-OIII-SII",
     "target": "NGC 281",
     "nickname": "Pacman Nebula",
