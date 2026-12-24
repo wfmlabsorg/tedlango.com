@@ -6,7 +6,7 @@ category: "shop"
 city: "Amagá"
 department: "Antioquia"
 address: "Troncal del Café, near Camilo C"
-cover: "1-cabinet-in-the-corner.jpg"
+cover: "0-plans-on-the-shop-computer.jpg"
 gallery: false
 price: ""
 good_to_know:
@@ -24,8 +24,6 @@ sources:
     url: "https://www.celuguia.com/ad/directorio-celular/mesones-de-amaga---medellin--antioquia-1592031.html"
 description: "A furniture workshop outside Amagá, and the story of how a fruit cabinet went from an idea in my kitchen to a full set of plans on a carpenter's bench in under a day."
 ---
-
-*The picture above is an artist's impression of the cabinet in our kitchen corner. Nothing has been built yet.*
 
 On the evening of 22 December I had an idea for a piece of furniture. By the following afternoon I was standing in a furniture workshop outside Amagá with a full set of plans in Spanish, in centimetres, ordering it. I think that is fairly amazing, and this is how it happened.
 
@@ -50,6 +48,8 @@ The first version came back that night. The next morning I measured the corner w
 
 By mid-morning the design had settled: 125 cm wide, 55 cm deep and 200 cm tall, in teak or a local hardwood, with stainless mesh on the doors, the sides, the back, the floor and the top. It has two mesh doors, four rolling lanes, pull-out baskets in three sizes, two dark drawers at the bottom for potatoes, onions and yuca, and the sliding bar. The model puts the empty weight at about 146 kg.
 
+{{< figure src="1-cabinet-in-the-corner.jpg" alt="An artist's impression of the cabinet beside a chest freezer in the kitchen corner" caption="An artist's impression of the cabinet in the corner, beside the chest freezer we plan to add. Nothing has been built yet." >}}
+
 {{< figure src="3-model-open.png" alt="The 3D model with the doors open" caption="The 3D model with the doors open, a root drawer pulled out and the plantain bar extended." >}}
 
 Along with the model came the things a builder needs: a cutting list by timber section, the hardware, the tools, and 23 assembly steps. The model also estimated how much load each shelf, rail and bar would carry before it failed. Those are estimates from a computer model. Nothing has been tested, and I am not presenting them as proof of anything.
@@ -69,7 +69,15 @@ You can also [turn the 3D model around yourself](https://claude.ai/artifact/XSVy
 
 Mesones Fábrica de Muebles is on the Troncal del Café outside Amagá, and it is well known around here. It is a working furniture factory with a showroom. Business directories list a company called Maderas y Mesones S.A.S. at this spot, registered as a furniture maker, and describe rustic wooden furniture of every kind. I could not find a website, so that is about all the internet knows. The rest you learn by walking in.
 
-We took the plans there late on 23 December and ordered the cabinet.
+We took the plans there on 23 December. They opened the Spanish description on the shop's computer and went through it page by page, then pulled up the 3D model and turned it around on the screen.
+
+{{< figure src="6-pointing-at-the-model.jpg" alt="A man points with a pencil at the 3D model of the cabinet on a computer screen" caption="Going over the 3D model on the shop's computer, pencil in hand." >}}
+
+Then came the part no model does. The plans went to one side, a sheet of paper and a pencil came out, and the design was talked through and redrawn by hand at the counter, under the racks of fabric samples.
+
+{{< figure src="7-sketching-at-the-counter.jpg" alt="Two people at a wooden counter, one sketching on a sheet of paper" caption="Working through it by hand at the counter." >}}
+
+We ordered the cabinet that day.
 
 What strikes me is the timing. From asking for a design to handing a local carpenter a full set of drawings in their own language took less than 24 hours, and most of those I spent asleep or doing something else. A year or two ago I would have turned up with a sketch on the back of an envelope and a lot of hand-waving.
 
