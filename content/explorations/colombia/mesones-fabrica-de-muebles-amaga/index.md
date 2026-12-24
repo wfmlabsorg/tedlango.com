@@ -6,7 +6,7 @@ category: "shop"
 city: "Amagá"
 department: "Antioquia"
 address: "Troncal del Café, near Camilo C"
-cover: "0-plans-on-the-shop-computer.jpg"
+cover: "0-idea-to-workshop.jpg"
 gallery: false
 price: ""
 good_to_know:
@@ -22,7 +22,7 @@ sources:
     url: "https://www.informacolombia.com/directorio-empresas/informacion-empresa/maderas-mesones-sas"
   - title: "Mesones de Amagá — Celuguía directory listing"
     url: "https://www.celuguia.com/ad/directorio-celular/mesones-de-amaga---medellin--antioquia-1592031.html"
-description: "A furniture workshop outside Amagá, and the story of how a fruit cabinet went from an idea in my kitchen to a full set of plans on a carpenter's bench in under a day."
+description: "A furniture workshop outside Amagá, and the story of how a fruit cabinet went from an idea in my kitchen to a full set of plans on a carpenter's bench in under a day, with the finished piece due about two weeks later."
 ---
 
 On the evening of 22 December I had an idea for a piece of furniture. By the following afternoon I was standing in a furniture workshop outside Amagá with a full set of plans in Spanish, in centimetres, ordering it. I think that is fairly amazing, and this is how it happened.
@@ -77,7 +77,7 @@ Then came the part no model does. The plans went to one side, a sheet of paper a
 
 {{< figure src="7-sketching-at-the-counter.jpg" alt="Two people at a wooden counter, one sketching on a sheet of paper" caption="Working through it by hand at the counter." >}}
 
-We ordered the cabinet that day.
+We ordered the cabinet that day. They expect to have it built in about two weeks.
 
 What strikes me is the timing. From asking for a design to handing a local carpenter a full set of drawings in their own language took less than 24 hours, and most of those I spent asleep or doing something else. A year or two ago I would have turned up with a sketch on the back of an envelope and a lot of hand-waving.
 
