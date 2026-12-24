@@ -12,6 +12,9 @@
   .place-gallery a { display:block; overflow:hidden; border-radius:8px; background:#11151a; }
   .place-gallery img { width:100%; height:210px; object-fit:cover; display:block; transition:transform .3s ease; }
   .place-gallery a:hover img { transform:scale(1.04); }
+  .article-content figure { margin:1.5rem 0; }
+  .article-content figure img { width:100%; height:auto; border-radius:8px; display:block; }
+  .article-content figcaption { font-size:.85rem; color:var(--text-muted); margin-top:.4rem; }
   .place-sources { margin:1.5rem 0; font-size:.88rem; color:var(--text-muted); }
   .place-sources h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted); margin-bottom:.4rem; }
   .place-sources ul { margin:0; padding-left:1.1rem; }
@@ -53,7 +56,7 @@
 
   {{/* The cover is already the hero; the gallery shows the rest. */}}
   {{ $imgs := where (.Resources.ByType "image") "Name" "ne" (.Params.cover | default "") }}
-  {{ if $imgs }}
+  {{ if and $imgs (ne .Params.gallery false) }}
   <div class="place-gallery">
     {{ range $imgs }}
       {{ $o := .Filter images.AutoOrient }}
