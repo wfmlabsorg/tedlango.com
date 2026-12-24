@@ -10,8 +10,9 @@
 
     <div class="gallery-grid">
         {{ range .Params.images }}
+        {{ with .heading }}<h2 class="gallery-section">{{ . }}</h2>{{ end }}
         <figure class="gallery-item" data-full="{{ $.Params.imageBase }}/{{ .src }}">
-            <img src="{{ $.Params.imageBase }}/{{ .src }}" alt="{{ .title }}" loading="lazy"{{ with .focus }} style="{{ printf "object-position: %s" . | safeCSS }}"{{ end }}>
+            <img src="{{ $.Params.imageBase }}/{{ .src }}" alt="{{ .title }}" loading="lazy"{{ if eq .fit "contain" }} class="fit-contain"{{ end }}{{ with .focus }} style="{{ printf "object-position: %s" . | safeCSS }}"{{ end }}>
             <figcaption>
                 <strong>{{ .title }}</strong>
                 {{ with .caption }}<p>{{ . }}</p>{{ end }}
