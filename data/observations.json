@@ -1,0 +1,59 @@
+[
+  {
+    "id": "2026-12-23-T11-NGC281-Ha",
+    "target": "NGC 281",
+    "nickname": "Pacman Nebula",
+    "scope": "T11",
+    "telescope": "PlaneWave 20\" CDK",
+    "site": "Utah, USA",
+    "filters": [
+      "Ha"
+    ],
+    "exposure": "4 × 600 s",
+    "minutes": 40,
+    "start": "2026-12-24T02:47:00Z",
+    "end": "2026-12-24T03:36:00Z",
+    "why": "A hydrogen-rich nebula that holds up under a full moon.",
+    "link": "https://en.wikipedia.org/wiki/NGC_281",
+    "processed": "2026-12-24",
+    "image": "NGC281-Ha-T11-2026-12-23-preview.jpg",
+    "learned": "Forty minutes of hydrogen light was enough for a detailed image, even at full moon."
+  },
+  {
+    "id": "2026-12-25-T11-NGC281-OIII-SII",
+    "target": "NGC 281",
+    "nickname": "Pacman Nebula",
+    "scope": "T11",
+    "telescope": "PlaneWave 20\" CDK",
+    "site": "Utah, USA",
+    "filters": [
+      "OIII",
+      "SII"
+    ],
+    "exposure": "8 × 300 s each",
+    "minutes": 80,
+    "start": "2026-12-26T03:05:00Z",
+    "end": "2026-12-26T05:10:00Z",
+    "why": "Adds oxygen and sulfur light to the hydrogen frames, for a color image.",
+    "link": "https://en.wikipedia.org/wiki/NGC_281"
+  },
+  {
+    "id": "2026-12-26-T32-Carina-SHO",
+    "target": "NGC 3372",
+    "nickname": "Carina Nebula",
+    "scope": "T32",
+    "telescope": "PlaneWave 17\" CDK",
+    "site": "Siding Spring, Australia",
+    "filters": [
+      "Ha",
+      "SII",
+      "OIII"
+    ],
+    "exposure": "6 × 300 s each",
+    "minutes": 90,
+    "start": "2026-12-26T15:05:00Z",
+    "end": "2026-12-26T17:10:00Z",
+    "why": "One of the brightest nebulae in the sky, in three colors from a single session.",
+    "link": "https://en.wikipedia.org/wiki/Carina_Nebula"
+  }
+]
