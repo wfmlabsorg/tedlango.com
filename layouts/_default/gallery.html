@@ -11,7 +11,7 @@
     <div class="gallery-grid">
         {{ range .Params.images }}
         <figure class="gallery-item" data-full="{{ $.Params.imageBase }}/{{ .src }}">
-            <img src="{{ $.Params.imageBase }}/{{ .src }}" alt="{{ .title }}" loading="lazy">
+            <img src="{{ $.Params.imageBase }}/{{ .src }}" alt="{{ .title }}" loading="lazy"{{ with .focus }} style="{{ printf "object-position: %s" . | safeCSS }}"{{ end }}>
             <figcaption>
                 <strong>{{ .title }}</strong>
                 {{ with .caption }}<p>{{ . }}</p>{{ end }}

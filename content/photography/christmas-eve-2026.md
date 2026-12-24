@@ -5,6 +5,8 @@ date: 2026-12-24
 layout: gallery
 cover: "/img/photography/birds/DSC_2110.jpg"
 noindex: true
+sitemap:
+  disable: true
 navLinks:
   - label: "Bird Life List"
     url: "/photography/birds/"
@@ -12,6 +14,7 @@ imageBase: "/img/photography/birds"
 images:
   - src: "DSC_2110.jpg"
     title: "Palm Tanager"
+    focus: "50% 12%"
     caption: "Christmas Eve morning, on a dry palm frond against a deep blue sky. December 24."
   - src: "DSC_2116.jpg"
     title: "Bare-faced Ibis"
