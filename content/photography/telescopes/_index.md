@@ -5,6 +5,8 @@ date: 2014-05-25
 tags: ["astrophotography", "telescopes", "itelescope"]
 type: telescopes
 navLinks:
+  - label: "My Observations"
+    url: "/photography/observations/"
   - label: "Gallery"
     url: "/photography/astrophotography/"
   - label: "Messier Catalog"

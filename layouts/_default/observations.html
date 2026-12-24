@@ -1,0 +1,71 @@
+{{ define "main" }}
+{{ $runs := .Site.Data.observations }}
+{{ $active := where $runs "processed" "==" nil }}
+{{ $done := sort (where $runs "processed" "!=" nil) "start" "desc" }}
+<article class="gallery-page obs-page">
+    <header class="gallery-header">
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}<p class="gallery-desc">{{ . }}</p>{{ end }}
+        {{ with .Params.navLinks }}<div class="reference-nav">{{ range . }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}</div>{{ end }}
+    </header>
+
+    <section class="obs-section">
+        <h2>In progress</h2>
+        {{ if $active }}
+        <div class="obs-grid">
+            {{ range sort $active "start" }}
+            <div class="obs-card">
+                <span class="obs-status" data-start="{{ .start }}" data-end="{{ .end }}">Scheduled</span>
+                <h3>{{ .nickname }}</h3>
+                <p class="obs-target">{{ .target }}</p>
+                <p>{{ .why }}</p>
+                <dl>
+                    <dt>When</dt><dd><time datetime="{{ .start }}">{{ (time.AsTime .start).Format "Jan 2, 2006, 15:04" }} UTC</time></dd>
+                    <dt>Telescope</dt><dd>{{ .scope }}, {{ .telescope }}</dd>
+                    <dt>Site</dt><dd>{{ .site }}</dd>
+                    <dt>Filters</dt><dd>{{ delimit .filters ", " }}</dd>
+                    <dt>Exposures</dt><dd>{{ .exposure }} ({{ .minutes }} min)</dd>
+                </dl>
+            </div>
+            {{ end }}
+        </div>
+        {{ else }}<p>Nothing scheduled right now.</p>{{ end }}
+    </section>
+
+    <section class="obs-section">
+        <h2>Finished</h2>
+        {{ range $done }}
+        <div class="obs-done">
+            <a href="/img/photography/observations/{{ .image }}"><img src="/img/photography/observations/{{ .image }}" alt="{{ .nickname }} ({{ .target }}) in {{ delimit .filters ", " }}" loading="lazy"></a>
+            <div>
+                <h3>{{ .nickname }}</h3>
+                <p class="obs-target">{{ .target }}</p>
+                {{ with .learned }}<p>{{ . }}</p>{{ end }}
+                <dl>
+                    <dt>Shot</dt><dd><time datetime="{{ .start }}">{{ (time.AsTime .start).Format "Jan 2, 2006, 15:04" }} UTC</time></dd>
+                    <dt>Telescope</dt><dd>{{ .scope }}, {{ .telescope }}</dd>
+                    <dt>Site</dt><dd>{{ .site }}</dd>
+                    <dt>Filters</dt><dd>{{ delimit .filters ", " }}</dd>
+                    <dt>Exposures</dt><dd>{{ .exposure }} ({{ .minutes }} min)</dd>
+                </dl>
+                {{ with .link }}<a href="{{ . }}" target="_blank" rel="noopener" class="gallery-link">About this object</a>{{ end }}
+            </div>
+        </div>
+        {{ end }}
+    </section>
+    <p class="obs-note">Captured through <a href="https://www.itelescope.net/">iTelescope.net</a>. Times are shown in your time zone. Weather can move or cancel a session.</p>
+</article>
+<script>
+(function () {
+    var now = Date.now();
+    document.querySelectorAll('.obs-status').forEach(function (el) {
+        var s = Date.parse(el.dataset.start), e = Date.parse(el.dataset.end);
+        var k = now < s ? ['Scheduled', ''] : now < e ? ['In its time slot now', 'live'] : ['Awaiting data and processing', 'wait'];
+        el.textContent = k[0]; if (k[1]) el.classList.add(k[1]);
+    });
+    document.querySelectorAll('.obs-page time').forEach(function (el) {
+        el.textContent = new Date(el.getAttribute('datetime')).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    });
+})();
+</script>
+{{ end }}

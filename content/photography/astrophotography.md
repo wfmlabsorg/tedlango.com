@@ -7,6 +7,8 @@ cover: "/img/photography/messier/Messier27.jpg"
 section_card: true
 weight: 1
 navLinks:
+  - label: "My Observations"
+    url: "/photography/observations/"
   - label: "Telescopes"
     url: "/photography/telescopes/"
   - label: "Messier Catalog"
