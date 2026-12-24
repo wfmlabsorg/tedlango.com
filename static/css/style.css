@@ -1378,6 +1378,21 @@ h4.chat-h {
     display: block;
 }
 
+.gallery-item img.fit-contain {
+    object-fit: contain;
+    background: #111;
+}
+
+.gallery-section {
+    grid-column: 1 / -1;
+    margin: 1.5rem 0 0;
+    font-size: 1.25rem;
+}
+
+.gallery-section:first-child {
+    margin-top: 0;
+}
+
 /* Bird gallery: show full bird without cropping */
 .birds-gallery .gallery-item {
     background: #111;
