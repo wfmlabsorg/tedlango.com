@@ -53,9 +53,12 @@
     "exposure": "8 × 300 s each",
     "minutes": 80,
     "start": "2026-12-26T03:05:00Z",
-    "end": "2026-12-26T05:10:00Z",
+    "end": "2026-12-26T04:42:00Z",
     "why": "Adds oxygen and sulfur light to the hydrogen frames, for a color image.",
-    "link": "https://en.wikipedia.org/wiki/NGC_281"
+    "link": "https://en.wikipedia.org/wiki/NGC_281",
+    "processed": "2026-12-27",
+    "image": "NGC281-SHO-T11-2026-12-25-preview.jpg",
+    "learned": "Adding oxygen and sulfur light to the earlier hydrogen frames gave a first color image. Shorter 300-second frames also came with rounder stars."
   },
   {
     "id": "2026-12-26-T32-Carina-SHO",
@@ -72,8 +75,30 @@
     "exposure": "6 × 300 s each",
     "minutes": 90,
     "start": "2026-12-26T15:05:00Z",
-    "end": "2026-12-26T17:10:00Z",
+    "end": "2026-12-26T17:47:00Z",
     "why": "One of the brightest nebulae in the sky, in three colors from a single session.",
-    "link": "https://en.wikipedia.org/wiki/Carina_Nebula"
+    "link": "https://en.wikipedia.org/wiki/Carina_Nebula",
+    "processed": "2026-12-27",
+    "image": "Carina-SHO-T32-2026-12-26-preview.jpg",
+    "learned": "One 90-minute session in three filters was enough for a detailed color image, even after leaving out a cloudy frame."
+  },
+  {
+    "id": "2026-12-27-T33-Tarantula-SHO",
+    "target": "NGC 2070",
+    "nickname": "Tarantula Nebula",
+    "scope": "T33",
+    "telescope": "RCOS 12.5\"",
+    "site": "Siding Spring, Australia",
+    "filters": [
+      "Ha",
+      "SII",
+      "OIII"
+    ],
+    "exposure": "3 × 300 s each",
+    "minutes": 45,
+    "start": "2026-12-27T13:30:00Z",
+    "end": "2026-12-27T14:35:00Z",
+    "why": "A giant star-forming region in a neighboring galaxy, high up and far from the moon.",
+    "link": "https://en.wikipedia.org/wiki/Tarantula_Nebula"
   }
 ]
