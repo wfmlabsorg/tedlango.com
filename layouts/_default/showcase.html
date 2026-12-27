@@ -1,0 +1,87 @@
+{{ define "head" }}
+<style>
+main{max-width:none;padding:0}
+.showcase{max-width:1700px;margin:0 auto;padding:7rem 1.25rem 4rem}
+.showcase .reference-nav{justify-content:center}
+.showcase header{text-align:center;margin-bottom:2.5rem}
+.showcase h1{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.02em;margin-bottom:.6rem}
+.showcase header p{color:var(--text-muted);max-width:38rem;margin:0 auto 1.25rem}
+.sc-wall{display:flex;flex-wrap:wrap;gap:10px;--row:330px}
+.sc-wall::after{content:"";flex-grow:1000000}
+.sc-tile{position:relative;flex:calc(var(--r) * 100) 1 calc(var(--r) * var(--row));aspect-ratio:var(--r);padding:0;border:0;background:var(--bg-secondary);cursor:zoom-in;overflow:hidden;border-radius:3px;font:inherit;color:#fff;text-align:left}
+.sc-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.sc-name{position:absolute;inset:auto 0 0;padding:2.4rem 1rem .8rem;background:linear-gradient(transparent,rgba(0,0,0,.75));font-weight:600;opacity:0;transition:opacity .25s}
+.sc-tile:hover img{transform:scale(1.03)}
+.sc-tile:hover .sc-name,.sc-tile:focus-visible .sc-name{opacity:1}
+.sc-tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sc-box{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#000;color:#fff}
+.sc-box[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.sc-box img{width:100%;height:100%;object-fit:contain;min-height:0}
+.sc-cap{padding:.9rem 4.5rem 1.2rem;text-align:center;font-size:.95rem}
+.sc-cap strong{font-size:1.1rem}
+.sc-cap p{color:#b5b5b5;margin:.2rem 0}
+.sc-cap a{color:var(--accent-hover)}
+.sc-btn{position:absolute;z-index:1;width:48px;height:48px;border:0;border-radius:50%;background:rgba(20,20,20,.65);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+.sc-btn:hover{background:rgba(70,70,70,.85)}
+.sc-btn:focus-visible{outline:3px solid var(--accent)}
+.sc-close{top:14px;right:14px}.sc-prev{left:14px;top:45%}.sc-next{right:14px;top:45%}
+@media(max-width:700px){.showcase{padding:6rem .6rem 3rem}.sc-wall{--row:210px;gap:6px}.sc-wall::after{content:none}.sc-cap{padding:.8rem 1rem 1.2rem}}
+@media(hover:none){.sc-name{opacity:1;font-size:.85rem;padding:1.6rem .7rem .5rem}}
+@media(prefers-reduced-motion:reduce){.sc-tile img,.sc-name{transition:none}.sc-tile:hover img{transform:none}}
+</style>
+{{ end }}
+{{ define "main" }}
+{{ $base := .Params.imageBase }}
+<article class="showcase">
+    <header>
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        {{ with .Params.navLinks }}<div class="reference-nav">{{ range . }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}</div>{{ end }}
+    </header>
+    <div class="sc-wall">
+        {{ range $i, $p := .Params.images }}
+        <button type="button" class="sc-tile" style="--r:{{ div (float .w) .h | printf "%.4f" | safeCSS }}" data-full="{{ $base }}/{{ .src }}" data-title="{{ .title }}" data-caption="{{ .caption }}" data-link="{{ .link }}">
+            <img src="{{ $base }}/thumb/{{ .src }}" alt="{{ .title }}" width="{{ .w }}" height="{{ .h }}"{{ if gt $i 3 }} loading="lazy"{{ end }}>
+            <span class="sc-name" aria-hidden="true">{{ .title }}</span>
+        </button>
+        {{ end }}
+    </div>
+</article>
+<dialog class="sc-box" aria-label="Photo viewer">
+    <img src="data:," alt="">
+    <div class="sc-cap" aria-live="polite"><strong></strong><p></p><a>Learn more</a></div>
+    <button type="button" class="sc-btn sc-prev" aria-label="Previous photo">&#8249;</button>
+    <button type="button" autofocus class="sc-btn sc-next" aria-label="Next photo">&#8250;</button>
+    <button type="button" class="sc-btn sc-close" aria-label="Close">&times;</button>
+</dialog>
+<script>
+(function () {
+    var tiles = Array.from(document.querySelectorAll('.sc-tile')), box = document.querySelector('.sc-box');
+    var img = box.querySelector('img'), name = box.querySelector('strong'), cap = box.querySelector('p'), link = box.querySelector('a');
+    var at = 0, x0 = null;
+    function show(i) {
+        at = (i + tiles.length) % tiles.length;
+        var d = tiles[at].dataset;
+        img.src = d.full; img.alt = d.title; name.textContent = d.title; cap.textContent = d.caption;
+        link.href = d.link; link.hidden = !d.link;
+        var out = /^https?:/.test(d.link); link.target = out ? '_blank' : ''; link.rel = out ? 'noopener' : '';
+        new Image().src = tiles[(at + 1) % tiles.length].dataset.full;
+    }
+    tiles.forEach(function (t, i) { t.addEventListener('click', function () { show(i); box.showModal(); document.body.style.overflow = 'hidden'; }); });
+    box.querySelector('.sc-prev').onclick = function () { show(at - 1); };
+    box.querySelector('.sc-next').onclick = function () { show(at + 1); };
+    box.querySelector('.sc-close').onclick = function () { box.close(); };
+    box.addEventListener('close', function () { document.body.style.overflow = ''; tiles[at].focus(); });
+    box.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(at - 1);
+        if (e.key === 'ArrowRight') show(at + 1);
+    });
+    box.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+    });
+})();
+</script>
+{{ end }}
