@@ -15,6 +15,18 @@ navLinks:
     url: "/photography/messier-catalog/"
 imageBase: "/img/photography/astrophotography"
 images:
+  - src: "NGC3372_T32_20261226.jpg"
+    title: "Carina Nebula in Color - NGC 3372"
+    caption: "The heart of one of the brightest nebulae in the sky, with the Keyhole and the star Eta Carinae. Sulfur, hydrogen and oxygen light mapped to gold and teal. Planewave 17\" CDK, Siding Spring Observatory, Australia. December 2026."
+    link: "https://en.wikipedia.org/wiki/Carina_Nebula"
+  - src: "NGC281_T11_20261225.jpg"
+    title: "Pacman Nebula - NGC 281"
+    caption: "A star-forming cloud in Cassiopeia with a dark lane of dust for a mouth. Sulfur, hydrogen and oxygen light mapped to gold and teal. Planewave 20\" CDK, Utah. December 2026."
+    link: "https://en.wikipedia.org/wiki/NGC_281"
+  - src: "VelaSNR_T8_20261224.jpg"
+    title: "Vela Supernova Remnant"
+    caption: "Threads of hydrogen gas left by a star that exploded thousands of years ago. Hydrogen light only, shown in black and white. Takahashi FSQ 106, Siding Spring Observatory, Australia. December 2026."
+    link: "https://en.wikipedia.org/wiki/Vela_Supernova_Remnant"
   - src: "M27_T24_20140524.jpg"
     title: "Messier 27 - Dumbbell Nebula"
     caption: "NGC 6853, the first planetary nebula to be discovered. Planewave 24\" CDK, Sierra Nevada Mountains, California. May 2014."
@@ -137,4 +149,4 @@ images:
     link: "https://en.wikipedia.org/wiki/Crab_Nebula"
 ---
 
-All images captured in 2014 using remote telescopes through the [iTelescope](https://www.itelescope.net/) network. Observatories in New Mexico, California, Spain, and Australia provided access to both northern and southern hemisphere skies through instruments ranging from wide-field Takahashi refractors to deep-field Planewave CDK reflectors up to 27 inches in aperture.
+Captured in 2014 and again from December 2026, using remote telescopes through the [iTelescope](https://www.itelescope.net/) network. Observatories in New Mexico, California, Utah, Spain, and Australia provide access to both northern and southern hemisphere skies through instruments ranging from wide-field Takahashi refractors to deep-field Planewave CDK reflectors up to 27 inches in aperture.
