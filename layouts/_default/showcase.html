@@ -10,9 +10,8 @@ main{max-width:none;padding:0}
 .showcase h2{font-size:1.7rem;margin:3rem 0 1rem}
 @media(min-width:701px){.sc-wall--large{--row:400px}}
 .sc-tile{position:relative;flex:calc(var(--r) * 100) 1 calc(var(--r) * var(--row));aspect-ratio:var(--r);padding:0;border:0;background:var(--bg-secondary);cursor:zoom-in;overflow:hidden;border-radius:3px;font:inherit;color:#fff;text-align:left}
-.sc-tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.sc-tile img{display:block;width:100%;height:100%;object-fit:cover}
 .sc-name{position:absolute;inset:auto 0 0;padding:2.4rem 1rem .8rem;background:linear-gradient(transparent,rgba(0,0,0,.75));font-weight:600;opacity:0;transition:opacity .25s}
-.sc-tile:hover img{transform:scale(1.03)}
 .sc-tile:hover .sc-name,.sc-tile:focus-visible .sc-name{opacity:1}
 .sc-tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .sc-box{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;margin:0;background:#000;color:#fff}
@@ -28,7 +27,7 @@ main{max-width:none;padding:0}
 .sc-close{top:14px;right:14px}.sc-prev{left:14px;top:45%}.sc-next{right:14px;top:45%}
 @media(max-width:700px){.showcase{padding:6rem .6rem 3rem}.sc-wall{--row:210px;gap:6px}.sc-cap{padding:.8rem 1rem 1.2rem}}
 @media(hover:none){.sc-name{opacity:1;font-size:.85rem;padding:1.6rem .7rem .5rem}}
-@media(prefers-reduced-motion:reduce){.sc-tile img,.sc-name{transition:none}.sc-tile:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){.sc-name{transition:none}}
 </style>
 {{ end }}
 {{ define "main" }}

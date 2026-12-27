@@ -17,8 +17,10 @@ imageBase: "/img/photography/showcase"
 # the same name, and edit the entry here. w and h are the size of the large file.
 # `heading` on a photo starts a new section there; `large: true` beside it makes
 # that section's photos bigger.
+# `home: true` also shows the photo on the home page; four looks best.
 images:
   - src: "andean-cock-of-the-rock.jpg"
+    home: true
     heading: "Birds"
     title: "Andean Cock-of-the-rock"
     caption: "A male in the cloud forest. Jardín, Colombia, March 2025."
@@ -26,6 +28,7 @@ images:
     w: 2200
     h: 1650
   - src: "blue-necked-tanager.jpg"
+    home: true
     title: "Blue-necked Tanager"
     caption: "Antioquia, Colombia, July 2023."
     link: "/photography/birds/blue-necked-tanager/"
@@ -74,6 +77,7 @@ images:
     w: 1600
     h: 1055
   - src: "carina-nebula.jpg"
+    home: true
     heading: "Space"
     large: true
     title: "Carina Nebula"
@@ -82,6 +86,7 @@ images:
     w: 2200
     h: 1456
   - src: "pacman-nebula.jpg"
+    home: true
     title: "Pacman Nebula"
     caption: "A star-forming cloud with a dark lane of dust for a mouth. Sulfur, hydrogen and oxygen light mapped to gold and teal. Remote telescope, Utah, December 2026."
     link: "https://en.wikipedia.org/wiki/NGC_281"
