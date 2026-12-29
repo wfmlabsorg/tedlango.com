@@ -104,12 +104,6 @@ images:
     link: "https://en.wikipedia.org/wiki/NGC_281"
     w: 2200
     h: 1491
-  - src: "tarantula-nebula.jpg"
-    title: "Tarantula Nebula"
-    caption: "A giant star-forming region in the Large Magellanic Cloud, a neighboring galaxy. Sulfur, hydrogen and oxygen light mapped to orange and teal. Remote telescope, Australia, December 2026."
-    link: "https://en.wikipedia.org/wiki/Tarantula_Nebula"
-    w: 1928
-    h: 1928
   - src: "rosette-nebula.jpg"
     title: "Rosette Nebula"
     caption: "A cluster of young stars inside the cloud that made them. Remote telescope, New Mexico, March 2014."
@@ -122,4 +116,10 @@ images:
     link: "https://en.wikipedia.org/wiki/Pleiades"
     w: 832
     h: 768
+  - src: "tarantula-nebula.jpg"
+    title: "Tarantula Nebula"
+    caption: "A giant star-forming region in the Large Magellanic Cloud, a neighboring galaxy. Sulfur, hydrogen and oxygen light mapped to orange and teal. Remote telescope, Australia, December 2026."
+    link: "https://en.wikipedia.org/wiki/Tarantula_Nebula"
+    w: 1928
+    h: 1928
 ---
