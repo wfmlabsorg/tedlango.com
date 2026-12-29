@@ -76,11 +76,23 @@ images:
     link: "/photography/birds/crested-oropendola/"
     w: 1600
     h: 1055
-  - src: "carina-nebula.jpg"
+  - src: "carina-nebula-wide.jpg"
     home: true
     heading: "Space"
     large: true
-    title: "Carina Nebula"
+    title: "Carina Nebula, Wide Field"
+    caption: "The whole nebula, in a view about five full moons wide. Sulfur, hydrogen and oxygen light mapped to orange and teal. Remote telescope, Australia, December 2026."
+    link: "https://en.wikipedia.org/wiki/Carina_Nebula"
+    w: 2200
+    h: 2200
+  - src: "carina-nebula-center.jpg"
+    title: "Carina Nebula, Bright Center"
+    caption: "Dark lanes of dust around the brightest gas, from the same wide-field image. Remote telescope, Australia, December 2026."
+    link: "https://en.wikipedia.org/wiki/Carina_Nebula"
+    w: 1800
+    h: 1200
+  - src: "carina-nebula.jpg"
+    title: "Carina Nebula, the Keyhole"
     caption: "The heart of the nebula, with the Keyhole and the star Eta Carinae. Sulfur, hydrogen and oxygen light mapped to gold and teal. Remote telescope, Australia, December 2026."
     link: "https://en.wikipedia.org/wiki/Carina_Nebula"
     w: 2200
@@ -92,6 +104,12 @@ images:
     link: "https://en.wikipedia.org/wiki/NGC_281"
     w: 2200
     h: 1491
+  - src: "tarantula-nebula.jpg"
+    title: "Tarantula Nebula"
+    caption: "A giant star-forming region in the Large Magellanic Cloud, a neighboring galaxy. Sulfur, hydrogen and oxygen light mapped to orange and teal. Remote telescope, Australia, December 2026."
+    link: "https://en.wikipedia.org/wiki/Tarantula_Nebula"
+    w: 1928
+    h: 1928
   - src: "rosette-nebula.jpg"
     title: "Rosette Nebula"
     caption: "A cluster of young stars inside the cloud that made them. Remote telescope, New Mexico, March 2014."
