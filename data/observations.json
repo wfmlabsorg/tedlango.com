@@ -94,11 +94,56 @@
       "SII",
       "OIII"
     ],
+    "exposure": "Ha 2 × 300 s, SII and OIII 1 × 300 s each",
+    "minutes": 20,
+    "start": "2026-12-27T13:11:33Z",
+    "end": "2026-12-27T13:42:49Z",
+    "why": "A giant star-forming region in a neighboring galaxy, high up and far from the moon.",
+    "link": "https://en.wikipedia.org/wiki/Tarantula_Nebula",
+    "processed": "2026-12-29",
+    "image": "Tarantula-SHO-T33-2026-12-27-preview.jpg",
+    "learned": "Even four frames, 20 minutes in all, gave a color image of this bright nebula. T33 stops live sessions at 30 minutes, so plans for it must be short."
+  },
+  {
+    "id": "2026-12-27-T10-Carina-wide-SHO",
+    "target": "NGC 3372",
+    "nickname": "Carina Nebula, wide field",
+    "scope": "T10",
+    "telescope": "Takahashi TOA-130",
+    "site": "Siding Spring, Australia",
+    "filters": [
+      "Ha",
+      "SII",
+      "OIII"
+    ],
     "exposure": "3 × 300 s each",
     "minutes": 45,
-    "start": "2026-12-27T13:30:00Z",
-    "end": "2026-12-27T14:35:00Z",
-    "why": "A giant star-forming region in a neighboring galaxy, high up and far from the moon.",
-    "link": "https://en.wikipedia.org/wiki/Tarantula_Nebula"
+    "start": "2026-12-27T14:17:56Z",
+    "end": "2026-12-27T15:15:39Z",
+    "why": "The whole Carina region in one 2.8° view, to set the T32 close-up in context.",
+    "link": "https://en.wikipedia.org/wiki/Carina_Nebula",
+    "processed": "2026-12-29",
+    "image": "Carina-wide-SHO-T10-2026-12-27-preview.jpg",
+    "learned": "The calibrated files had lost all the faint gas. Starting again from the raw files brought the whole nebula back."
+  },
+  {
+    "id": "2026-12-27-T24-Horsehead-HaRGB",
+    "target": "IC 434",
+    "nickname": "Horsehead Nebula",
+    "scope": "T24",
+    "telescope": "PlaneWave 24\" CDK",
+    "site": "California, USA",
+    "filters": [
+      "Ha",
+      "Red",
+      "Green",
+      "Blue"
+    ],
+    "exposure": "15 × 300 s Ha, 5 × 180 s each in red, green and blue",
+    "minutes": 120,
+    "start": "2026-12-30T05:45:00Z",
+    "end": "2026-12-30T08:45:00Z",
+    "why": "A richer remake of my 2014 Horsehead, close up and in natural color.",
+    "link": "https://en.wikipedia.org/wiki/Horsehead_Nebula"
   }
 ]
