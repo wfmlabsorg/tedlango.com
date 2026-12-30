@@ -141,9 +141,53 @@
     ],
     "exposure": "15 × 300 s Ha, 5 × 180 s each in red, green and blue",
     "minutes": 120,
-    "start": "2026-12-30T05:45:00Z",
-    "end": "2026-12-30T08:45:00Z",
+    "start": "2026-12-31T05:45:00Z",
+    "end": "2026-12-31T08:45:00Z",
     "why": "A richer remake of my 2014 Horsehead, close up and in natural color.",
     "link": "https://en.wikipedia.org/wiki/Horsehead_Nebula"
+  },
+  {
+    "id": "2026-12-30-T32-M42-HaRGB",
+    "target": "M42",
+    "nickname": "Orion Nebula",
+    "scope": "T32",
+    "telescope": "PlaneWave 17\" CDK",
+    "site": "Siding Spring, Australia",
+    "filters": [
+      "Red",
+      "Green",
+      "Blue",
+      "Ha"
+    ],
+    "exposure": "3 × 300 s each, plus 3 × 30 s each in red, green and blue",
+    "minutes": 65,
+    "start": "2026-12-30T12:24:53Z",
+    "end": "2026-12-30T14:02:42Z",
+    "why": "The brightest nebula in the northern winter sky, with short frames to hold detail in its core.",
+    "link": "https://en.wikipedia.org/wiki/Orion_Nebula",
+    "processed": "2026-12-30",
+    "image": "M42-HaRGB-T32-2026-12-30-natural-preview.jpg",
+    "learned": "Mixing 30-second and 5-minute frames kept both the faint outer gas and the four stars at the nebula's heart."
+  },
+  {
+    "id": "2026-12-30-T59-Thors-Helmet-OIII-Ha",
+    "target": "NGC 2359",
+    "nickname": "Thor's Helmet",
+    "scope": "T59",
+    "telescope": "PlaneWave 20\" CDK",
+    "site": "Siding Spring, Australia",
+    "filters": [
+      "OIII",
+      "Ha"
+    ],
+    "exposure": "3 × 900 s each",
+    "minutes": 90,
+    "start": "2026-12-30T12:24:10Z",
+    "end": "2026-12-30T14:00:00Z",
+    "why": "A bubble of glowing gas blown by a massive, dying star.",
+    "link": "https://en.wikipedia.org/wiki/NGC_2359",
+    "processed": "2026-12-30",
+    "image": "ThorsHelmet-HOO-T59-2026-12-30-preview.jpg",
+    "learned": "Fifteen-minute frames stayed sharp on this telescope, and two filters were enough for a color image."
   }
 ]
