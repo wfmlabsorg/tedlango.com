@@ -85,6 +85,12 @@ images:
     link: "https://en.wikipedia.org/wiki/Carina_Nebula"
     w: 2200
     h: 2200
+  - src: "orion-nebula.jpg"
+    title: "Orion Nebula"
+    caption: "The nearest large star-forming region, with the four Trapezium stars at its heart and the smaller M43 above. Remote telescope, Australia, December 2026."
+    link: "https://en.wikipedia.org/wiki/Orion_Nebula"
+    w: 2200
+    h: 1459
   - src: "carina-nebula-center.jpg"
     title: "Carina Nebula, Bright Center"
     caption: "Dark lanes of dust around the brightest gas, from the same wide-field image. Remote telescope, Australia, December 2026."
