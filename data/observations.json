@@ -189,5 +189,83 @@
     "processed": "2026-12-30",
     "image": "ThorsHelmet-HOO-T59-2026-12-30-preview.jpg",
     "learned": "Fifteen-minute frames stayed sharp on this telescope, and two filters were enough for a color image."
+  },
+  {
+    "id": "2026-12-31-T59-Skull-NGC2467-OIII-Ha",
+    "target": "NGC 2467",
+    "nickname": "Skull and Crossbones Nebula",
+    "scope": "T59",
+    "telescope": "PlaneWave 20\" CDK",
+    "site": "Siding Spring, Australia",
+    "filters": [
+      "OIII",
+      "Ha"
+    ],
+    "exposure": "3 × 900 s each",
+    "minutes": 90,
+    "start": "2026-12-31T13:32:55Z",
+    "end": "2026-12-31T15:08:33Z",
+    "why": "A star-forming gas cloud with a skull-like shape.",
+    "link": "https://en.wikipedia.org/wiki/NGC_2467",
+    "processed": "2026-12-31",
+    "image": "Skull-HOO-T59-2026-12-31-preview.jpg",
+    "learned": "The first frames had trailed stars. The later frames replaced them around the stars, so the picture stayed clean."
+  },
+  {
+    "id": "2026-12-31-T32-N11-Bean-SHO",
+    "target": "N11",
+    "nickname": "Bean Nebula",
+    "scope": "T32",
+    "telescope": "PlaneWave 17\" CDK",
+    "site": "Siding Spring, Australia",
+    "filters": [
+      "Ha",
+      "OIII",
+      "SII"
+    ],
+    "exposure": "4 × 300 s each",
+    "minutes": 60,
+    "start": "2026-12-31T13:59:03Z",
+    "end": "2026-12-31T15:18:50Z",
+    "why": "A ring of glowing gas around young star clusters in the Large Magellanic Cloud.",
+    "link": "https://en.wikipedia.org/wiki/LHA_120-N_11",
+    "processed": "2026-12-31",
+    "image": "BeanNebula-SHO-T32-2026-12-31-preview.jpg",
+    "learned": "Sulfur was very faint here. Four short frames per filter were still enough for rich detail."
+  },
+  {
+    "id": "2026-12-31-T59-Statue-NGC3576-SHO",
+    "target": "NGC 3576",
+    "nickname": "Statue of Liberty Nebula",
+    "scope": "T59",
+    "telescope": "PlaneWave 20\" CDK",
+    "site": "Siding Spring, Australia",
+    "filters": [
+      "OIII",
+      "SII",
+      "Ha"
+    ],
+    "exposure": "3 × 900 s each",
+    "minutes": 135,
+    "start": "2026-12-31T15:32:00Z",
+    "end": "2026-12-31T17:56:00Z",
+    "why": "Glowing gas loops shaped like the statue, with the star cluster NGC 3603 beside them."
+  },
+  {
+    "id": "2026-12-31-T30-N44-Ha-OIII",
+    "target": "N44",
+    "nickname": "Superbubble Nebula",
+    "scope": "T30",
+    "telescope": "PlaneWave 20\" CDK",
+    "site": "Siding Spring, Australia",
+    "filters": [
+      "Ha",
+      "OIII"
+    ],
+    "exposure": "5 × 300 s each",
+    "minutes": 50,
+    "start": "2026-12-31T15:40:00Z",
+    "end": "2026-12-31T16:55:00Z",
+    "why": "A huge cavity in glowing gas, blown open by a cluster of young stars."
   }
 ]
