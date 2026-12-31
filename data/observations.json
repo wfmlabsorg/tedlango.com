@@ -247,9 +247,13 @@
     ],
     "exposure": "3 × 900 s each",
     "minutes": 135,
-    "start": "2026-12-31T15:32:00Z",
-    "end": "2026-12-31T17:56:00Z",
-    "why": "Glowing gas loops shaped like the statue, with the star cluster NGC 3603 beside them."
+    "start": "2026-12-31T15:35:40Z",
+    "end": "2026-12-31T18:04:44Z",
+    "why": "Glowing gas loops shaped like the statue, with the star cluster NGC 3603 beside them.",
+    "link": "https://en.wikipedia.org/wiki/NGC_3576",
+    "processed": "2026-12-31",
+    "image": "StatueOfLiberty-SHO-T59-2026-12-31-preview.jpg",
+    "learned": "Nine long frames across three filters caught the statue, its loops of gas and the neighboring cluster in one view."
   },
   {
     "id": "2026-12-31-T30-N44-Ha-OIII",
@@ -264,8 +268,12 @@
     ],
     "exposure": "5 × 300 s each",
     "minutes": 50,
-    "start": "2026-12-31T15:40:00Z",
-    "end": "2026-12-31T16:55:00Z",
-    "why": "A huge cavity in glowing gas, blown open by a cluster of young stars."
+    "start": "2026-12-31T15:43:38Z",
+    "end": "2026-12-31T16:47:29Z",
+    "why": "A huge cavity in glowing gas, blown open by a cluster of young stars.",
+    "link": "https://en.wikipedia.org/wiki/N44_(emission_nebula)",
+    "processed": "2026-12-31",
+    "image": "Superbubble-N44-HOO-T30-2026-12-31-preview.jpg",
+    "learned": "Five short frames per filter were enough to show the faint outer shells around the main bubble."
   }
 ]

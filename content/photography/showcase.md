@@ -85,6 +85,12 @@ images:
     link: "https://en.wikipedia.org/wiki/Carina_Nebula"
     w: 2200
     h: 2200
+  - src: "statue-of-liberty-nebula.jpg"
+    title: "Statue of Liberty Nebula"
+    caption: "Loops of glowing gas around a shape like the statue, torch raised, with the star cluster NGC 3603 at left. Sulfur, hydrogen and oxygen light mapped to gold and pale blue. Remote telescope, Australia, December 2026."
+    link: "https://en.wikipedia.org/wiki/NGC_3576"
+    w: 1966
+    h: 1984
   - src: "orion-nebula.jpg"
     title: "Orion Nebula"
     caption: "The nearest large star-forming region, with the four Trapezium stars at its heart and the smaller M43 above. Remote telescope, Australia, December 2026."
