@@ -264,8 +264,12 @@
     ],
     "exposure": "5 × 300 s each",
     "minutes": 50,
-    "start": "2026-12-31T15:40:00Z",
-    "end": "2026-12-31T16:55:00Z",
-    "why": "A huge cavity in glowing gas, blown open by a cluster of young stars."
+    "start": "2026-12-31T15:43:38Z",
+    "end": "2026-12-31T16:47:29Z",
+    "why": "A huge cavity in glowing gas, blown open by a cluster of young stars.",
+    "link": "https://en.wikipedia.org/wiki/N44_(emission_nebula)",
+    "processed": "2026-12-31",
+    "image": "Superbubble-N44-HOO-T30-2026-12-31-preview.jpg",
+    "learned": "Five short frames per filter were enough to show the faint outer shells around the main bubble."
   }
 ]
