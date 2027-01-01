@@ -4,6 +4,8 @@
   <h1>{{ .Title }}</h1>
   <div class="list-intro">{{ .Content }}</div>
 </header>
+<a class="anc-play" href="{{ .RelPermalink }}tree/">Explore the full family tree</a>
+<p class="anc-note">About 1,800 people, with a family tree, a fan chart and a map of who moved where and when. It is a working tree. Older lines especially come from other people's research, and some will be wrong. Faded people have no records yet. Living people are left out.</p>
 <ul class="anc-key" aria-label="How sure I am">
   {{ range site.Data.ancestry.grades }}<li>{{ partial "ancestry/grade.html" .key }} {{ .meaning }}</li>{{ end }}
 </ul>
