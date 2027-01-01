@@ -15,7 +15,8 @@ line:
   - { name: "Theodor Brandt Kjolhede", years: "1886–1974", grade: proven, note: "Born at Sheffield, Illinois, where his father was pastor." }
   - { name: "Elizabeth Kjolhede", years: "1909–1981", grade: proven, note: "My grandmother. Peder signed her 1934 marriage record as the pastor." }
 next:
-  - "His life in Minnesota, where the family moved after Nebraska."
+  - "His life in Minnesota, where the family moved after Nebraska and he became a citizen in 1897."
+  - "A copy of his 1920 passport photograph."
   - "His letters, some of which are in the Danish emigration archive."
   - "The memories of his youth that he published in 1931."
 sources:
@@ -23,12 +24,15 @@ sources:
   - "[Lemvig local archive, file U1603](https://arkiv.dk/vis/2462644)."
   - "“Looking Glass, Nebraska,” a great-grandchild's account of a visit in 2008, which draws on his letter of September 29, 1897."
   - "Margaret Curry, *The History of Platte County, Nebraska*, 1950, pp. 263–264, for St. Ansgar's church."
+  - "Marriage record of Søren Rodholm and Marie Kjolhede, Newell, Iowa, November 17, 1901."
+  - "Marriage register of Københavns Valgmenighed, August 24, 1903."
+  - "United States passport application no. 69192, July 1920."
   - "Marriage record of Vincent Lango and Elizabeth Kjolhede, May 1934."
 ---
 
 Peder took his name from a farm. He was born on March 16, 1844, at Kjølhedegård in Bøvling, near Denmark's west coast, and raised there by his mother's parents.
 
-He studied at a teachers' college, reached the United States in June 1880, and was ordained at Cedar Falls, Iowa, that same year. His first church was in Muskegon, Michigan. Others followed in Sheffield, Illinois; Looking Glass, Nebraska; and Newell, Iowa.
+He studied at a teachers' college, sailed from Hamburg on the *Suevia* in May 1880, and was ordained at Cedar Falls, Iowa, that same year. His first church was in Muskegon, Michigan. Others followed in Sheffield, Illinois; Looking Glass, Nebraska; and Newell, Iowa.
 
 ## Looking Glass
 
@@ -44,6 +48,12 @@ From 1895 to 1903 he was president of the Danish church in America, and led the 
 
 His biographer calls him sturdy and plainspoken, with some of western Jutland's dry humor. One Danish article about him is titled “Bispen fra Bøvling,” the Bishop from Bøvling.
 
-## The wedding
+## Family weddings
+
+In November 1901, at Newell, Iowa, Peder married his daughter Marie to Søren Damsgaard Rodholm, a young minister. Rodholm went on to translate Danish hymns into English, and was president of both the church and its college in Des Moines.
+
+Peder's first wife, Caroline, had died that February. In August 1903 he married again in Denmark. His second wife, 24 years younger than he was, had the same name as his first: Karoline Amalie Brandt.
+
+In 1920, at 76, he sailed back to Denmark to visit relatives. His passport application describes him as 5 feet 11, with gray eyes and a ruddy complexion.
 
 For 23 years, until 1931, he was pastor at Grayling, Michigan. In May 1934, at 90, he married his granddaughter Elizabeth to [Vincent Lango](/explorations/ancestry/vincent-lango/). He died at Grant, Michigan, on June 18, 1937, and was buried at Newell, Iowa.
