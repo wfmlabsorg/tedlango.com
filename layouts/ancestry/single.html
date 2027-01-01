@@ -1,0 +1,24 @@
+{{ define "head" }}{{ partial "ancestry/style.html" . }}{{ end }}
+{{ define "main" }}
+<article class="article">
+  <header class="article-header">
+    <p class="anc-kicker"><a href="/explorations/ancestry/">Ancestry</a> · {{ .Params.relation }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="anc-years">{{ .Params.years }}</p>
+    {{ with .Description }}<p class="article-desc">{{ . }}</p>{{ end }}
+    <p class="anc-verdict">{{ partial "ancestry/grade.html" .Params.grade }} {{ .Params.verdict }}</p>
+  </header>
+  {{ with .Params.cover }}<figure class="anc-hero"><img src="{{ . }}" alt="{{ $.Params.cover_alt }}">{{ with $.Params.cover_caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}</figure>{{ end }}
+  <div class="article-content">
+    {{ .Content }}
+    {{ with .Params.line }}
+    <h2>How we connect</h2>
+    <ol class="anc-line">
+      {{ range . }}<li class="g-{{ .grade }}"><div><strong>{{ .name }}</strong>{{ with .years }} <span>{{ . }}</span>{{ end }} {{ partial "ancestry/grade.html" .grade }}</div>{{ with .note }}<p>{{ . | markdownify }}</p>{{ end }}</li>{{ end }}
+    </ol>
+    {{ end }}
+    {{ with .Params.next }}<h2>Still looking for</h2><ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ end }}
+    {{ with .Params.sources }}<h2>Sources</h2><ul class="anc-sources">{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ end }}
+  </div>
+</article>
+{{ end }}

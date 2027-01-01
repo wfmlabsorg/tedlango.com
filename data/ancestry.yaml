@@ -1,0 +1,4 @@
+grades:
+  - { key: proven, label: "Proven", meaning: "a record from the time says so" }
+  - { key: likely, label: "Likely", meaning: "good evidence, but one step short of proof" }
+  - { key: open, label: "Open", meaning: "still being researched" }

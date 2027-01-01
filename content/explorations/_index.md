@@ -1,7 +1,7 @@
 ---
 title: "Explorations"
 layout: "landing"
-description: "Where my attention wanders — photography, physics, coffee, Colombia, and building with Claude."
+description: "Where my attention wanders — photography, physics, coffee, Colombia, ancestry, and building with Claude."
 cards:
   - title: "Photography"
     url: "/photography/"
@@ -19,6 +19,10 @@ cards:
     url: "/explorations/colombia/"
     description: "Places in Colombia I keep going back to — where to eat, drink coffee, stay and look around."
     cover: "/img/colombia/colombia-cover.jpg"
+  - title: "Ancestry"
+    url: "/explorations/ancestry/"
+    description: "The people I come from — a WWI diary, a Civil War cook, a Danish pastor, and which family legends hold up."
+    cover: "/img/ancestry/ancestry-cover.webp"
   - title: "Claude"
     url: "/explorations/claude/"
     description: "Tools I build with Claude — what they do, how they were made, and what still doesn't work."
