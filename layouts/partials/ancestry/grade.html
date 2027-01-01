@@ -1,0 +1,2 @@
+{{- $g := index (where site.Data.ancestry.grades "key" .) 0 -}}
+<span class="anc-grade g-{{ $g.key }}">{{ $g.label }}</span>

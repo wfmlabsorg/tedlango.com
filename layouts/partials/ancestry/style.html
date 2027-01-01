@@ -1,0 +1,28 @@
+<style>
+  .anc-years { color:var(--text-muted); font-size:.9rem; }
+  .anc-kicker { font-size:.85rem; color:var(--text-muted); }
+  .anc-key { list-style:none; display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; padding:0; margin:1rem 0; font-size:.85rem; color:var(--text-muted); }
+  .anc-grade { display:inline-block; font-size:.75rem; line-height:1.5; padding:0 .5rem; border:1px solid currentColor; border-radius:4px; white-space:nowrap; }
+  .anc-grade.g-proven { color:#4ade80; } .anc-grade.g-likely { color:#fbbf24; } .anc-grade.g-open { color:#a3a3a3; border-style:dashed; }
+  .anc-verdict { margin-top:.75rem; }
+  .anc-card .category-cover { object-fit:cover; object-position:50% 25%; }
+  .anc-initial span { font-family:Georgia,serif; color:#777; }
+  .anc-hero { margin:1.5rem 0; } .anc-hero img { display:block; max-width:100%; max-height:560px; margin:0 auto; border-radius:8px; }
+  .anc-hero figcaption, .article-content figcaption { font-size:.85rem; color:var(--text-muted); margin-top:.5rem; text-align:center; }
+  .anc-line { list-style:none; padding:0; margin:1rem 0; }
+  .anc-line li { padding:0 0 1.25rem 1.25rem; margin:0; border-left:2px solid var(--border); position:relative; }
+  .anc-line li.g-likely, .anc-line li.g-open { border-left-style:dashed; }
+  .anc-line li::before { content:""; position:absolute; left:-6px; top:.45rem; width:10px; height:10px; border-radius:50%; background:var(--text-muted); }
+  .anc-line li:last-child { border-left-color:transparent; padding-bottom:0; }
+  .anc-line span:not(.anc-grade) { color:var(--text-muted); }
+  .anc-line p { margin:.25rem 0 0; font-size:.92rem; color:var(--text-muted); }
+  .anc-h { font-size:1.25rem; margin:2rem 0 .75rem; }
+  .anc-tools { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; }
+  .anc-tools a { display:flex; flex-direction:column; gap:.3rem; padding:1rem; border:1px solid var(--border); border-radius:8px; text-decoration:none; color:inherit; }
+  .anc-tools a:hover, .anc-tools a:focus-visible { border-color:var(--accent); } .anc-tools span { font-size:.88rem; color:var(--text-muted); }
+  .anc-note { font-size:.9rem; color:var(--text-muted); }
+  .anc-play { display:block; text-align:center; padding:1.1rem; margin:1.5rem 0; border-radius:8px; background:var(--accent); color:#fff !important; font-weight:600; text-decoration:none; }
+  .anc-play:hover, .anc-play:focus-visible { background:#2563eb; }
+  .anc-records { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:1rem; margin:1.5rem 0; }
+  .anc-records figure { margin:0; } .anc-records img { width:100%; height:200px; object-fit:cover; object-position:top; border-radius:6px; background:#fff; display:block; }
+</style>
