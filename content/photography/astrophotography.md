@@ -15,6 +15,10 @@ navLinks:
     url: "/photography/messier-catalog/"
 imageBase: "/img/photography/astrophotography"
 images:
+  - src: "NGC1365_T30_20270101.jpg"
+    title: "Great Barred Spiral Galaxy - NGC 1365"
+    caption: "A spiral galaxy in Fornax with a bright central bar, blue star clusters along two sweeping arms and pink star-forming clouds. Natural color. Planewave 20\" CDK, Siding Spring Observatory, Australia. January 2027."
+    link: "https://en.wikipedia.org/wiki/NGC_1365"
   - src: "NGC3576_T59_20261231.jpg"
     title: "Statue of Liberty Nebula - NGC 3576"
     caption: "Loops of glowing gas around a shape like the statue, torch raised, with the star cluster NGC 3603 at left. Sulfur, hydrogen and oxygen light mapped to gold and pale blue. Planewave 20\" CDK, Siding Spring Observatory, Australia. December 2026."
