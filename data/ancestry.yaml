@@ -2,3 +2,10 @@ grades:
   - { key: proven, label: "Proven", meaning: "a record from the time says so" }
   - { key: likely, label: "Likely", meaning: "good evidence, but one step short of proof" }
   - { key: open, label: "Open", meaning: "still being researched" }
+tools:
+  - { view: tree, name: Family tree, text: "About 1,800 people. Follow any line back, or view the tree as someone else." }
+  - { view: map, name: Migration map, text: "Who crossed the Atlantic, from where and when. Press Play to watch from 1600." }
+  - { view: cases, name: Cases, text: "The evidence for and against each famous connection, link by link." }
+  - { view: records, name: Records, text: "Army papers, a front page and a death certificate, with what each one proves." }
+  - { view: discover, name: Research leads, text: "What to look for next, and which entries in the tree conflict." }
+  - { view: fan, name: Fan chart, text: "Every generation at once, so the gaps are easy to see." }
