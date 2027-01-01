@@ -91,6 +91,12 @@ images:
     link: "https://en.wikipedia.org/wiki/NGC_3576"
     w: 1966
     h: 1984
+  - src: "great-barred-spiral-galaxy.jpg"
+    title: "Great Barred Spiral Galaxy"
+    caption: "A whole galaxy, NGC 1365 in Fornax, with a golden bar at its center, blue star clusters along its arms and pink clouds where stars are forming. Natural color. Remote telescope, Australia, January 2027."
+    link: "https://en.wikipedia.org/wiki/NGC_1365"
+    w: 1480
+    h: 1110
   - src: "orion-nebula.jpg"
     title: "Orion Nebula"
     caption: "The nearest large star-forming region, with the four Trapezium stars at its heart and the smaller M43 above. Remote telescope, Australia, December 2026."
