@@ -1,4 +1,5 @@
 ---
+aliases: ["/explorations/ancestry/silas-hathaway/"]
 title: "Ancestry"
 type: "ancestry"
 cover: "/img/ancestry/ancestry-cover.webp"
