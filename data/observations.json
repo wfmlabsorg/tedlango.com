@@ -275,5 +275,28 @@
     "processed": "2026-12-31",
     "image": "Superbubble-N44-HOO-T30-2026-12-31-preview.jpg",
     "learned": "Five short frames per filter were enough to show the faint outer shells around the main bubble."
+  },
+  {
+    "id": "2027-01-01-T30-NGC1365-LRGB",
+    "target": "NGC 1365",
+    "nickname": "Great Barred Spiral Galaxy",
+    "scope": "T30",
+    "telescope": "PlaneWave 20\" CDK",
+    "site": "Siding Spring, Australia",
+    "filters": [
+      "Luminance",
+      "Red",
+      "Green",
+      "Blue"
+    ],
+    "exposure": "Luminance 4 × 180 s, Red and Green 2 × 180 s, Blue 1 × 180 s",
+    "minutes": 27,
+    "start": "2027-01-01T12:41:15Z",
+    "end": "2027-01-01T13:14:57Z",
+    "why": "A big spiral galaxy with a bright central bar and two sweeping arms.",
+    "link": "https://en.wikipedia.org/wiki/NGC_1365",
+    "processed": "2027-01-01",
+    "image": "GreatBarredSpiral-NGC1365-LRGB-T30-2027-01-01-preview.jpg",
+    "learned": "Under half an hour of light was enough for the arms, the dust lane and the pink star-forming spots."
   }
 ]
