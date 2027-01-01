@@ -36,7 +36,7 @@ The surname is what makes her interesting. George Soule was a passenger on the *
 
 Rowland Soule is a good story, whether or not he is ours. He was born a Quaker in 1733, and the Quakers shunned him after he married outside the meeting. In the Revolution he sided with the King, and his estate was forfeited.
 
-So one side of my family may have lost everything for the King, while [Silas Hathaway](/explorations/ancestry/silas-hathaway/), on another side, was signing a pledge to resist him.
+If he is ours, that branch of my family lost everything for the King.
 
 ## The tree that fell
 
