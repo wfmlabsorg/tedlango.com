@@ -31,7 +31,7 @@ cards:
     cover: "/img/coffee/coffee-cover.webp"
   - title: "Colombia"
     url: "/explorations/colombia/"
-    description: "Places in Colombia I keep going back to — where to eat, drink coffee, stay and look around."
+    description: "The finca we are turning into a garden, and the places I keep going back to."
     cover: "/img/colombia/colombia-cover.jpg"
   - title: "Claude"
     url: "/explorations/claude/"

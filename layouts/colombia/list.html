@@ -24,17 +24,32 @@
   .place-card-kicker i { width:.55rem; height:.55rem; border-radius:50%; display:inline-block; }
   .place-card h3 { font-size:1.05rem; margin:.3rem 0 .25rem; color:var(--text); }
   .place-card p { font-size:.85rem; color:var(--text-muted); margin:0; }
+  .finca-banner { display:grid; grid-template-columns:3fr 2fr; margin:2rem 0 2.5rem; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--bg-secondary); color:var(--text); }
+  .finca-banner:hover { border-color:#7fca5b; color:var(--text); }
+  .finca-banner img { display:block; width:100%; height:300px; object-fit:cover; }
+  .finca-banner div { padding:1.5rem; align-self:center; }
+  .finca-banner p { color:#a5a5a5; margin-top:.5rem; }
+  @media (max-width:640px) { .finca-banner { grid-template-columns:1fr; } .finca-banner img { height:210px; } }
   [hidden] { display:none !important; }
 </style>
 {{ end }}
 
 {{ define "main" }}
 {{ $cats := site.Data.places.categories }}
-{{ $pages := .RegularPagesRecursive }}
+{{/* The finca has its own section and layout; it is not a place on the map. */}}
+{{ $pages := where .RegularPagesRecursive "Type" "colombia" }}
 <header class="list-header">
   <h1>{{ .Title }}</h1>
   {{ with .Content }}<div class="list-intro">{{ . }}</div>{{ end }}
 </header>
+
+{{ with site.GetPage "/explorations/colombia/finca" }}
+<a class="finca-banner" href="{{ .RelPermalink }}">
+  <img src="{{ .Params.cover }}" alt="Artist's impression of raised vegetable beds beside a hedge" width="1400" height="939">
+  <div><h2>{{ .Title }}</h2><p>{{ .Description }}</p></div>
+</a>
+<h2 class="places-head">Places I keep going back to</h2>
+{{ end }}
 
 {{ $mapURL := "" }}{{ with .OutputFormats.Get "PlacesMap" }}{{ $mapURL = .RelPermalink }}{{ end }}
 <div id="places-map" data-geojson="{{ $mapURL }}">

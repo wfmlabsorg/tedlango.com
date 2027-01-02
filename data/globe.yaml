@@ -1,0 +1,63 @@
+# The globe on the home page. Most places come from the site's own pages (observatories, coffee,
+# Colombia); the ones below are added by hand. layouts/partials/home/places.html joins them up.
+# The repository is public: the finca is marked only at the middle of its department.
+kinds:
+  - { key: sky, label: "Telescopes", color: "#fbbf24" }
+  - { key: birds, label: "Birds", color: "#fb7185" }
+  - { key: finca, label: "The finca", color: "#7fca5b" }
+  - { key: family, label: "Family history", color: "#c4b5fd" }
+  - { key: coffee, label: "Coffee", color: "#e0a96d" }
+  - { key: colombia, label: "Colombia", color: "#38bdf8" }
+places:
+  - kind: finca
+    title: "The finca"
+    where: "Antioquia, Colombia"
+    lat: 7.0
+    lon: -75.5
+    url: "/explorations/colombia/finca/"
+    text: "Nineteen garden beds, hens and a fruit cabinet, all designed with Claude before anyone picks up a shovel."
+  # Birds: `birds` lists the life-list locations counted for this marker.
+  - kind: birds
+    title: "Birds of Antioquia"
+    where: "Antioquia, Colombia"
+    lat: 6.4
+    lon: -75.7
+    url: "/photography/birds/"
+    birds: ["Antioquia, Colombia"]
+  - kind: birds
+    title: "Birds of Florida"
+    where: "Florida, USA"
+    lat: 26.1
+    lon: -80.3
+    url: "/photography/birds/"
+    birds: ["Florida, USA", "South Florida"]
+  - kind: family
+    title: "Vincent Paul Lango"
+    where: "Meuse-Argonne, France"
+    lat: 49.3
+    lon: 5.0
+    page: "/explorations/ancestry/vincent-lango"
+  - kind: family
+    title: "Peder Kjølhede"
+    where: "Western Jutland, Denmark"
+    lat: 56.1
+    lon: 8.5
+    page: "/explorations/ancestry/peder-kjolhede"
+  - kind: family
+    title: "Abner Hathaway and Marie Maillet"
+    where: "Detroit, Michigan"
+    lat: 42.33
+    lon: -83.05
+    page: "/explorations/ancestry/abner-hathaway-marie-maillet"
+  - kind: family
+    title: "Arthur C. Patch"
+    where: "Pontiac, Michigan"
+    lat: 42.64
+    lon: -83.29
+    page: "/explorations/ancestry/arthur-patch"
+  - kind: family
+    title: "Sylvanus Thayer"
+    where: "Braintree, Massachusetts"
+    lat: 42.2
+    lon: -71.0
+    page: "/explorations/ancestry/sylvanus-thayer"

@@ -1,0 +1,48 @@
+# The garden plan shown at /explorations/colombia/finca/planner/.
+# The repository is public: keep positions relative to each garden. No map coordinates, no buildings
+# or boundary, and no costs.
+# x and z are metres from the middle of the garden.
+# plan: crop group for cycles 1 to 4 (about four months each). Groups are at the end of this file.
+gardens:
+  - key: main
+    name: Main garden
+    ground: [13, 21]
+    note: Ten beds in two columns beside a hedge. The ground is rocky, so the beds are built up, not dug.
+    beds:
+      - { id: R1, x: -2.2, z: -7, w: 3, l: 1.2, plan: [beans, leaves, roots, fruit], now: Red bush beans }
+      - { id: R2, x: 2.2, z: -7, w: 3, l: 1.2, plan: [beans, leaves, roots, fruit], now: Red bush beans for drying }
+      - { id: R3, x: -2.2, z: -3.5, w: 3, l: 1.2, plan: [leaves, roots, fruit, beans], now: Kale and greens }
+      - { id: R4, x: 2.2, z: -3.5, w: 3, l: 1.2, plan: [roots, fruit, beans, leaves], now: Carrot and beet }
+      - { id: R5, x: -2.2, z: 0, w: 3, l: 1.2, plan: [squash, beans, leaves, roots], now: Zucchini }
+      - { id: R6, x: 2.2, z: 0, w: 3, l: 1.2, plan: [beans, leaves, roots, fruit], now: Red bush beans }
+      - { id: R7, x: -2.2, z: 3.5, w: 3, l: 1.2, plan: [fruit, beans, leaves, roots], now: Staked tomato }
+      - { id: R8, x: 2.2, z: 3.5, w: 3, l: 1.2, plan: [roots, fruit, beans, leaves], now: Carrot and radish }
+      - { id: R9, x: -2.2, z: 7, w: 3, l: 1.2, plan: [pepper, beans, leaves, roots], now: Sweet pepper and ají }
+      - { id: R10, x: 2.2, z: 7, w: 3, l: 1.2, plan: [ginger, ginger, ginger, beans], now: Ginger and turmeric }
+  - key: lawn
+    name: Lawn garden
+    ground: [14, 9]
+    note: Five beds side by side on the old volleyball lawn, with room for more.
+    beds:
+      - { id: B1, x: -4, z: 0, w: 1.2, l: 3, plan: [beans, leaves, roots, pepper], now: Red bush beans }
+      - { id: B2, x: -2, z: 0, w: 1.2, l: 3, plan: [beans, leaves, roots, pepper], now: "Red bush beans, sown four weeks later" }
+      - { id: B3, x: 0, z: 0, w: 1.2, l: 3, plan: [pepper, beans, leaves, roots], now: Sweet pepper and ají }
+      - { id: B4, x: 2, z: 0, w: 1.2, l: 3, plan: [roots, pepper, beans, leaves], now: "Carrot, beet and radish" }
+      - { id: B5, x: 4, z: 0, w: 1.2, l: 3, plan: [squash, beans, leaves, roots], now: Zucchini }
+  - key: kitchen
+    name: Kitchen garden
+    ground: [9, 7]
+    note: Four beds a few steps from the stove, for what gets picked every day.
+    beds:
+      - { id: A1, x: -1.8, z: -1, w: 2.7, l: 1.2, plan: [leaves, roots, fruit, beans], now: "Lettuce, cilantro and herbs" }
+      - { id: A2, x: 1.8, z: -1, w: 2.7, l: 1.2, plan: [fruit, beans, leaves, roots], now: Staked tomato with basil }
+      - { id: A3, x: -1.8, z: 1.1, w: 2.7, l: 1.2, plan: [leaves, roots, fruit, beans], now: Kale and lettuce }
+      - { id: A4, x: 1.8, z: 1.1, w: 2.7, l: 1.2, plan: [pepper, beans, leaves, roots], now: Sweet pepper and ají }
+groups:
+  fruit: { name: "Tomatoes", color: "#e2553d" }
+  pepper: { name: "Peppers and ají", color: "#f0a429" }
+  squash: { name: "Zucchini", color: "#d9c93a" }
+  beans: { name: "Red bush beans", color: "#b0577c" }
+  leaves: { name: "Leaves and herbs", color: "#7fca5b" }
+  roots: { name: "Carrot, beet, radish", color: "#e9813a" }
+  ginger: { name: "Ginger and turmeric", color: "#c9a26b" }

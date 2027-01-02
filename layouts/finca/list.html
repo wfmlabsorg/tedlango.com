@@ -1,0 +1,14 @@
+{{ define "head" }}<link rel="stylesheet" href="/css/finca.css?v={{ now.Unix }}">{{ end }}
+{{ define "main" }}
+<div class="fin">
+  <a class="fin-back" href="/explorations/colombia/">← Colombia</a>
+  <h1>{{ .Title }}</h1>
+  <div class="fin-lead">{{ .Content }}</div>
+  <div class="fin-cards">
+    {{ range .Params.cards }}
+    <a class="fin-card" href="{{ .url }}"><img src="{{ .cover }}" alt="" loading="lazy"><div><h2>{{ .title }}</h2><p>{{ .description }}</p></div></a>
+    {{ end }}
+  </div>
+  <p class="fin-note">The garden and cabinet pictures are artist's impressions. The cabinet is on order; the garden work has not started.</p>
+</div>
+{{ end }}

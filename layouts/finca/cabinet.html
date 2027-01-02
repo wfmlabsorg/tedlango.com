@@ -1,0 +1,32 @@
+{{ define "head" }}<link rel="stylesheet" href="/css/finca.css?v={{ now.Unix }}">{{ end }}
+{{ define "main" }}
+<div class="fin">
+  <a class="fin-back" href="{{ .Parent.RelPermalink }}">← The Finca</a>
+  <h1>{{ .Title }}</h1>
+  <div class="fin-lead"><p>Our kitchen has a corner where the fruit piles up: plantains by the bunch, pineapples, papayas, mangoes, lulo, granadilla. One evening in December I asked Claude to design somewhere for it to live. By the next afternoon a carpenter had the plans.</p></div>
+
+  <div class="stage" style="margin-top:2rem" data-stl="/models/fruit-cabinet.stl" data-color="#a9733f"><div class="stage-msg">Loading the model…</div></div>
+  <p class="fin-note" style="margin-top:.75rem">The cabinet as designed: 125 cm wide, 55 cm deep and 200 cm tall, with the plantain bar pulled out.</p>
+
+  <div class="cab-steps">
+    <section><figure><img src="/img/finca/cabinet-now.webp" alt="A bare kitchen corner with a wooden bench and baskets of fruit" loading="lazy"></figure><time datetime="2026-12-22">22 December, evening</time><h2>A corner and an idea</h2><p>I described the problem: keep insects out, let air through, and always use the oldest fruit first.</p></section>
+    <section><figure><img class="fit" src="/img/finca/cabinet-model.webp" alt="The 3D model with its doors open, showing fruit lanes, crates and a root drawer" loading="lazy"></figure><time datetime="2026-12-23">Overnight and the next morning</time><h2>A model to argue with</h2><p>The first draft had twelve small compartments, and a pineapple doesn't fit in a small compartment. I measured the corner and we redrew it around the fruit that grows here.</p></section>
+    <section><figure><img src="/img/finca/cabinet-workshop.webp" alt="A hand with a pencil pointing at the 3D model on a computer in a furniture workshop" loading="lazy"></figure><time datetime="2026-12-23">23 December, afternoon</time><h2>Onto the carpenter's screen</h2><p>Claude turned the design into Spanish, in centimetres. The workshop turned the model around on screen, then redrew it by hand.</p></section>
+    <section><figure><img src="/img/finca/cabinet-plan.webp" alt="Artist's impression of the finished cabinet with plantains hanging from its bar" loading="lazy"></figure><time>Early 2027</time><h2>What we're expecting</h2><p>This one is an artist's impression. The cabinet is on order, and I'll add real photos when it arrives.</p></section>
+  </div>
+
+  <div class="fin-text">
+    <h2>What's clever about it</h2>
+    <ul>
+      <li><strong>Rolling lanes.</strong> Round fruit goes in at the top, rolls to the back, and comes out below. The oldest is always the next one you pick up.</li>
+      <li><strong>A sliding plantain bar.</strong> It pulls out of the side so a whole bunch can hang in the open air, then slides away when it's empty.</li>
+      <li><strong>Mesh all round.</strong> Air moves through and insects stay out.</li>
+      <li><strong>Dark drawers at the bottom</strong> for potatoes, onions and yuca.</li>
+    </ul>
+    <h2>Who did what</h2>
+    <p>Claude drew the model, worked out the cutting list and assembly steps, estimated the loads and wrote the Spanish. I measured, pushed back and decided. The carpenter knows wood and joints, and has the last word.</p>
+    <p><a class="btn" href="/explorations/colombia/mesones-fabrica-de-muebles-amaga/">Read the full story and see the plans →</a></p>
+  </div>
+</div>
+<script type="module" src="/js/model-viewer.js?v={{ now.Unix }}"></script>
+{{ end }}

@@ -1,0 +1,40 @@
+{{ define "head" }}<link rel="stylesheet" href="/css/finca.css?v={{ now.Unix }}">{{ end }}
+{{ define "main" }}
+{{ $d := site.Data.finca_garden }}
+<div class="fin">
+  <a class="fin-back" href="{{ .Parent.RelPermalink }}">← The Finca</a>
+  <h1>{{ .Title }}</h1>
+  <div class="fin-lead"><p>Nineteen raised beds in three gardens. The idea is rotation: each bed moves to a different crop group after every harvest, so food keeps coming and no plant family follows itself. Press play to run the plan through its first sixteen months.</p></div>
+
+  <div id="planner" data-src="garden-data">
+    <div class="plan-bar">
+      <span role="group" aria-label="Garden" id="p-gardens" style="display:contents"></span>
+      <span class="gap"></span>
+      <button type="button" id="p-move" aria-pressed="false">Move beds</button>
+      <button type="button" id="p-add">Add a bed</button>
+      <button type="button" id="p-reset">Back to our plan</button>
+    </div>
+    <div class="stage" id="p-stage"><div class="stage-msg">Loading the garden…</div></div>
+    <div class="plan-time">
+      <button type="button" id="p-play">Play</button>
+      <input type="range" id="p-month" min="0" max="16" step="0.05" value="3" aria-label="Month of the plan">
+      <output id="p-when" for="p-month"></output>
+    </div>
+    <div class="plan-side">
+      <section><h2 id="p-name"></h2><p class="fin-note" id="p-note"></p><div class="plan-beds" id="p-beds" role="group" aria-label="Beds"></div></section>
+      <section id="p-bed" aria-live="polite"></section>
+    </div>
+  </div>
+  <script type="application/json" id="garden-data">{{ $d | jsonify | safeJS }}</script>
+
+  <details>
+    <summary>The whole rotation as a table</summary>
+    <div class="table-scroll"><table class="plan-table">
+      <thead><tr><th>Bed</th><th>First planting</th><th>Cycle 2</th><th>Cycle 3</th><th>Cycle 4</th></tr></thead>
+      <tbody>{{ range $d.gardens }}{{ range .beds }}<tr><td>{{ .id }}</td><td>{{ .now }}</td>{{ range after 1 .plan }}<td>{{ (index $d.groups .).name }}</td>{{ end }}</tr>{{ end }}{{ end }}</tbody>
+    </table></div>
+  </details>
+  <p class="fin-note">This is a simplified public version of the planner we use at home. Bed sizes and crops follow our first draft from December 2026. The three gardens are not shown where they really stand, and the trees around them are only scenery. Changes you make stay in your own browser.</p>
+</div>
+<script type="module" src="/js/garden-planner.js?v={{ now.Unix }}"></script>
+{{ end }}

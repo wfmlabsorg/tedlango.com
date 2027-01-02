@@ -78,7 +78,7 @@ ignoreLogs = ['warning-frontmatter-params-overrides']
 
 [[menus.main]]
   name = "Resume API"
-  url = "/#api"
+  url = "/work/#api"
   weight = 4
 
 [[menus.main]]

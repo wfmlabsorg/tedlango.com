@@ -1,0 +1,25 @@
+{{ define "head" }}<link rel="stylesheet" href="/css/finca.css?v={{ now.Unix }}">{{ end }}
+{{ define "main" }}
+<div class="fin">
+  <a class="fin-back" href="{{ .Parent.RelPermalink }}">← The Finca</a>
+  <h1>{{ .Title }}</h1>
+  <div class="fin-lead">{{ .Content }}</div>
+  {{ range $i, $p := .Params.pairs }}
+  <section class="ba-item">
+    <h2>{{ .title }}</h2>
+    <div class="fin-lead"><p>{{ .text }}</p></div>
+    <div class="ba">
+      <img src="/img/finca/{{ .key }}-now.webp" alt="{{ .title }} now" width="{{ index .size 0 }}" height="{{ index .size 1 }}"{{ if $i }} loading="lazy"{{ end }}>
+      <img class="ba-plan" src="/img/finca/{{ .key }}-plan.webp" alt="{{ .title }} as planned, artist's impression" width="{{ index .size 0 }}" height="{{ index .size 1 }}"{{ if $i }} loading="lazy"{{ end }}>
+      <input type="range" min="0" max="100" value="50" aria-label="{{ .title }}: slide between now and planned" oninput="this.parentNode.style.setProperty('--at',this.value+'%')">
+      <span class="ba-knob" aria-hidden="true">↔</span>
+      <b class="l">Now</b><b class="r">Planned</b>
+    </div>
+  </section>
+  {{ end }}
+  <div class="fin-cards">
+    <a class="fin-card" href="/explorations/colombia/finca/planner/"><img src="/img/finca/kitchen-plan.webp" alt="" loading="lazy"><div><h2>Walk the garden plan</h2><p>The same beds in 3D, with what grows in each one.</p></div></a>
+    <a class="fin-card" href="/explorations/colombia/finca/fruit-cabinet/"><img src="/img/finca/cabinet-plan.webp" alt="" loading="lazy"><div><h2>The fruit cabinet</h2><p>Where the harvest goes.</p></div></a>
+  </div>
+</div>
+{{ end }}
