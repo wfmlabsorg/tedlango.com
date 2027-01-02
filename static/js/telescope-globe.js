@@ -136,6 +136,8 @@
     el.addEventListener("globe:show", function (e) { fly(e.detail, 1); });
     el.addEventListener("globe:tint", function (e) { tint(e.detail); });
 
+    el.dispatchEvent(new CustomEvent("globe:ready"));
+
     new ResizeObserver(resize).observe(canvas);
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(canvas);
     resize();

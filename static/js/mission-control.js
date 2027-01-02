@@ -5,6 +5,7 @@
   var bet = document.getElementById("mc-bet"), tonight = document.getElementById("mc-tonight"), globe = document.querySelector(".mc .tel-globe");
   var sites = JSON.parse(globe.dataset.sites), info = JSON.parse(document.getElementById("mc-data").textContent);
   var buttons = Array.from(document.querySelectorAll(".mc-site")), all = null;
+  var chosen = -1, shown = -1, tint = null; // chosen: by the visitor; shown: on the page now
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -90,9 +91,11 @@
     if (next) box.appendChild(el("span", "", "New moon around " + new Date(next).toLocaleDateString("en-US", { month: "long", day: "numeric" }) + ", when faint targets are easiest"));
   }
 
+  function aim() { globe.dispatchEvent(new CustomEvent("globe:show", { detail: shown })); }
   function pick(i, turn) {
+    shown = i;
     buttons.forEach(function (b, j) { b.setAttribute("aria-pressed", String(i === j)); });
-    if (turn) globe.dispatchEvent(new CustomEvent("globe:show", { detail: i }));
+    if (turn) aim();
     if (!all) return;
     var o = all[i], n = o.nights[0], box = tonight.querySelector(".mc-targets");
     if (!n) { tonight.hidden = true; return; }
@@ -108,7 +111,7 @@
 
   function show(data) {
     all = data;
-    var tint = [];
+    tint = [];
     data.forEach(function (o, i) {
       var s = o.status, k = !s.open ? "no" : s.dark ? "go" : "wait", b = buttons[i], n = o.nights[0];
       b.querySelector(".mc-dot").classList.add(k);
@@ -118,11 +121,16 @@
       tint.push({ go: "#22c55e", wait: "#fbbf24", no: "#9ca3af" }[k]);
     });
     globe.dispatchEvent(new CustomEvent("globe:tint", { detail: tint }));
-    var b = best(); showBet(b); pick(b ? b.i : 0, true);
+    var b = best(); showBet(b); pick(chosen >= 0 ? chosen : b ? b.i : 0, true);
   }
 
-  buttons.forEach(function (b, i) { b.addEventListener("click", function () { pick(i, true); }); });
-  globe.addEventListener("globe:pick", function (e) { pick(e.detail, false); });
+  buttons.forEach(function (b, i) { b.addEventListener("click", function () { chosen = i; pick(i, true); }); });
+  globe.addEventListener("globe:pick", function (e) { chosen = e.detail; pick(chosen, false); });
+  // The world map can arrive after the forecast, so send the globe what it missed.
+  globe.addEventListener("globe:ready", function () {
+    if (tint) globe.dispatchEvent(new CustomEvent("globe:tint", { detail: tint }));
+    if (shown >= 0) aim();
+  });
   document.querySelectorAll(".obs-status").forEach(function (e) {
     var now = Date.now(), k = now < Date.parse(e.dataset.start) ? ["Scheduled", ""] : now < Date.parse(e.dataset.end) ? ["In its time slot now", "live"] : ["Awaiting data and processing", "wait"];
     e.textContent = k[0]; if (k[1]) e.classList.add(k[1]);

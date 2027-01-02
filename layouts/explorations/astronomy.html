@@ -26,8 +26,8 @@
         </div>
         <div>
             <div class="mc-sites">
-                {{ range $i, $s := $live }}
-                <button type="button" class="mc-site" data-i="{{ $i }}" aria-pressed="false">
+                {{ range $live }}
+                <button type="button" class="mc-site" id="{{ .key }}" aria-pressed="false">
                     <span class="mc-dot" aria-hidden="true"></span>
                     <span class="mc-name"><strong>{{ .short }}</strong><span class="mc-state">{{ .name }}</span></span>
                     <span class="mc-time" data-tz="{{ .tz }}"></span>
