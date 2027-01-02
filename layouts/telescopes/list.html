@@ -1,34 +1,68 @@
+{{ define "head" }}<link rel="stylesheet" href="/css/telescopes.css?v={{ now.Unix }}">{{ end }}
 {{ define "main" }}
-<article class="article">
-    <header class="article-header">
+{{ $scopes := .Pages.ByWeight }}
+{{ $messier := site.GetPage "/photography/messier-catalog" }}
+{{ $groups := slice }}{{ $pins := slice }}
+{{ range site.Data.observatories }}
+    {{ $o := . }}{{ $cards := slice }}{{ $shots := 0 }}
+    {{ range $scopes }}
+        {{ if in .Params.locations $o.key }}
+        {{ $photos := partial "telescopes/photos.html" (dict "scope" .Params.telescopeId "site" $o.key) }}
+        {{/* Messier catalog photos are all from 2014, at the last site listed */}}
+        {{ $m := slice }}{{ if eq $o.key (index (last 1 .Params.locations) 0) }}{{ $m = where $messier.Pages "Params.telescope" .Params.telescopeId }}{{ end }}
+        {{ if or $photos $m }}{{ $cards = $cards | append (dict "page" . "photos" $photos "messier" $m) }}{{ $shots = add $shots (len $photos) }}{{ end }}
+        {{ end }}
+    {{ end }}
+    {{ if $cards }}
+    {{ $groups = $groups | append (dict "site" $o "cards" $cards "shots" $shots) }}
+    {{ $pins = $pins | append (dict "key" $o.key "name" $o.short "lat" $o.lat "lon" $o.lon "url" (printf "#%s" $o.key)) }}
+    {{ end }}
+{{ end }}
+<article class="tel-page">
+    <header class="tel-top">
         <h1>{{ .Title }}</h1>
-        {{ with .Description }}<p class="article-desc">{{ . }}</p>{{ end }}
+        {{ with .Description }}<p class="tel-lede">{{ . }}</p>{{ end }}
         {{ with .Params.navLinks }}<div class="reference-nav">{{ range . }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}</div>{{ end }}
     </header>
-    <div class="article-content">
-        {{ .Content }}
-    </div>
 
-    {{ if .Pages }}
-    <div class="telescope-grid">
-        {{ range .Pages.ByWeight }}
-        <a href="{{ .RelPermalink }}" class="telescope-card">
-            {{ with .Params.image }}
-            <img src="{{ . }}" alt="{{ $.Title }}" class="telescope-thumb" loading="lazy">
+    <section class="tel-where">
+        <div class="tel-globe" data-sites="{{ $pins | jsonify }}" data-spin="true">
+            <canvas role="img" aria-label="Globe showing the {{ len $pins }} observatories listed beside it"></canvas>
+            <p class="tel-hint">Drag to turn. Choose a dot to jump to its telescopes.</p>
+        </div>
+        <div class="tel-sites" role="navigation" aria-label="Observatories">
+            {{ range $i, $g := $groups }}
+            <a href="#{{ .site.key }}" data-site="{{ $i }}">
+                <strong>{{ .site.name }}</strong>
+                <span>{{ .site.place }}</span>
+                <small>{{ len .cards }} {{ cond (eq (len .cards) 1) "telescope" "telescopes" }}{{ with .shots }} · {{ . }} gallery {{ cond (eq . 1) "photo" "photos" }}{{ end }}</small>
+            </a>
             {{ end }}
-            <div class="telescope-card-info">
-                <span class="telescope-id">{{ .Params.telescopeId }}</span>
-                <h4>{{ .Params.telescopeName }}</h4>
-                <p class="telescope-type">{{ .Params.telescopeType }}</p>
-                <ul class="telescope-specs">
-                    <li><strong>Aperture:</strong> {{ .Params.aperture }}</li>
-                    <li><strong>CCD:</strong> {{ .Params.ccd }}</li>
-                    <li><strong>Resolution:</strong> {{ .Params.resolution }}</li>
-                </ul>
-            </div>
-        </a>
-        {{ end }}
-    </div>
+        </div>
+    </section>
+
+    {{ range $groups }}
+    <section class="tel-site" id="{{ .site.key }}">
+        <h2>{{ .site.name }}</h2>
+        <p class="tel-place">{{ .site.place }}</p>
+        <p>{{ .site.blurb }}</p>
+        <div class="tel-cards">
+            {{ range .cards }}
+            {{ $img := .page.Params.image }}{{ $alt := .page.Params.telescopeName }}
+            {{ if .photos }}{{ $img = (index .photos 0).thumb }}{{ $alt = (index .photos 0).title }}
+            {{ else if .messier }}{{ $mp := index .messier 0 }}{{ $img = $mp.Params.image }}{{ $alt = $mp.Title }}{{ end }}
+            <a href="{{ .page.RelPermalink }}" class="tel-card">
+                <img src="{{ $img }}" alt="{{ $alt }}" loading="lazy">
+                <span class="tel-card-text">
+                    <strong><b>{{ .page.Params.telescopeId }}</b> {{ .page.Params.telescopeName }}</strong>
+                    <span>{{ with .photos }}{{ len . }} gallery {{ cond (eq (len .) 1) "photo" "photos" }}{{ end }}{{ if and .photos .messier }} · {{ end }}{{ with .messier }}{{ len . }} in the Messier catalog{{ end }}</span>
+                </span>
+            </a>
+            {{ end }}
+        </div>
+    </section>
     {{ end }}
+    <div class="tel-about">{{ .Content }}</div>
 </article>
+{{ partial "telescopes/globe-scripts.html" . }}
 {{ end }}

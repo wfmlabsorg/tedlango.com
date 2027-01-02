@@ -1,0 +1,9 @@
+{{- /* Link from a photo to its telescope page. Pass dict "scope" "T73" "site" "rio-hurtado" "class" "...". Prints nothing without a scope. */ -}}
+{{- with .scope -}}
+  {{- $page := site.GetPage (printf "/photography/telescopes/%s" (lower .)) -}}
+  {{- $place := "" -}}
+  {{- range where site.Data.observatories "key" $.site -}}{{- $place = .short -}}{{- end -}}
+  {{- if $page -}}
+<a href="{{ $page.RelPermalink }}" class="scope-link {{ $.class }}">{{ . }}{{ with $place }} &middot; {{ . }}{{ end }}</a>
+  {{- else -}}{{- warnf "No telescope page for %s" . -}}{{- end -}}
+{{- end -}}

@@ -1,0 +1,2 @@
+{{- $ns := cond (lt .lat 0.0) "S" "N" -}}{{- $ew := cond (lt .lon 0.0) "W" "E" -}}
+{{- printf "%.2f° %s, %.2f° %s" (math.Abs .lat) $ns (math.Abs .lon) $ew -}}
