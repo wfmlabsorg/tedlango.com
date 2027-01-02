@@ -14,15 +14,17 @@ line:
   - { name: "Thomas Barnum", years: "died 1695", grade: likely, note: "One of Danbury's first settlers, and P. T. Barnum's ancestor. Most American Barnums trace back to him." }
   - { name: "Judah's father", years: "unknown", grade: open, note: "The missing link. Three of the first Thomas's five sons are now ruled out by their own wills; John and Ebenezer remain. Danbury's land records burned in 1777." }
   - { name: "Judah Barnum", years: "about 1717–1790", grade: proven, note: "His 1774 will names “Aaron Barnum my youngest son,” and a 1791 agreement lists Aaron as his heir." }
-  - { name: "Aaron Barnum", years: "about 1756 – after 1815", grade: likely, note: "Named as Judah's youngest son in the 1774 will. Moved from Danbury to Ballston, New York, and on to New Lisbon, where he mortgaged his farm and then vanishes. The Revolutionary service printed for him is not in the Connecticut rolls." }
-  - { name: "Joshua Barnum", years: "1782 – about 1858", grade: likely, note: "No record calls him Aaron's son. He lived beside Aaron at New Lisbon, and later two miles from a Judah Barnum at Newstead — Judah being Aaron's own father's name." }
+  - { name: "Aaron Barnum", years: "about 1756 – after 1815?", grade: likely, note: "Named as Judah's youngest son in the 1774 will. Moved from Danbury to Ballston, New York, sold land at New Lisbon from 1806 to 1809 — and then heads no household anywhere in Otsego County in 1810. The Revolutionary service printed for him is not in the Connecticut rolls." }
+  - { name: "Joshua Barnum", years: "about 1784–1857", grade: likely, note: "Born in New York, not Connecticut — his own line in the 1850 census says so. No record calls him Aaron's son. He farmed at Newstead within a page of a Judah Barnum, Judah being Aaron's own father's name." }
   - { name: "Calvin Barnum", years: "1836–1891", grade: likely, note: "Named in Joshua's will. He farmed in Michigan." }
   - { name: "Ida Mae Barnum", years: "1874–1959", grade: proven, note: "My great-grandmother." }
 next:
   - "The estates of John Barnum, born 1677, and Ebenezer Barnum, born 1682, in the Fairfield probate district. These are the last two candidates and nobody appears ever to have looked for them. A distribution naming a son Judah would settle this outright."
   - "Danbury Deeds 3:109–110, August 27, 1784, in which Judah sold land to both his sons. Researchers cite it; none of them seems to have read it. A deed made after the fire had to recite how he held the land, which is the one place his father's name might still appear."
   - "The survey returns the town made under the act of January 1778, in the first two volumes of the rebuilt land records. They will not give a chain of title, but read beside the other Danbury Barnums' surveys they show out of whose land Judah's was carved."
-  - "An administration of Aaron Barnum's estate in the Otsego County Surrogate's Court at Cooperstown, after 1815. Nobody has looked, and it is the cheapest decisive document on this page: an administration names the next of kin."
+  - "An administration of Aaron Barnum's estate in the Otsego County Surrogate's Court at Cooperstown. This has become the most urgent item on the page, because he heads no household in the county in 1810, five years before the deed that is supposed to show him alive."
+  - "The Otsego deed of 1815 itself, read rather than cited. If Aaron was already gone by 1810, it may be a conveyance by his heirs — and heirs are names."
+  - "The page of the 1855 New York state census for Newstead. It is the only source that says Joshua was born in Connecticut, and nobody has ever looked at the image."
   - "Joshua's article of agreement with the Holland Land Company for his Newstead lot, in the company's archive at Reed Library in Fredonia. The articles record where a buyer came from, and assignments between relatives are common. There is no name index, so it has to be searched by township and range."
   - "Otsego County deeds of 1806 to 1815, to see whether Joshua witnessed any of his supposed father's conveyances. Witnesses are not indexed, which is why nobody has found this either way."
   - "Joshua's will of October 31, 1857 and the whole probate packet, Erie County Surrogate's Court at Buffalo."
@@ -35,7 +37,7 @@ sources:
   - "[*Public Records of the State of Connecticut*, vol. 1](https://archive.org/details/publicrecordsofs01hoad), pp. 466 and 479–480, for the destruction of Danbury's records and the act ordering them remade."
   - "Donald Lines Jacobus's abstracts of the Fairfield probate district, for the wills of Thomas Barnum Jr. (1730), Richard Barnum (1739) and the conveyance of Francis Barnum."
   - "The Barbour Collection of Connecticut vital records, Danbury, 1685–1847."
-  - "1820 census of Clarence, Niagara County, New York, read on the page."
+  - "1820 census of Clarence, Niagara County; 1840 and 1850 censuses of Newstead, Erie County; 1810 census of Otsego County entire — all read on the page."
   - "[Holland Land Company deed tables](https://repository.upenn.edu/handle/20.500.14332/59793), transcribed from the New York State Archives."
   - "[*Record of Service of Connecticut Men in the Revolution*](https://archive.org/details/recordofservice00conn), 1889."
   - "Hurd, *History of Otsego County, New York*, 1878, and Johnson, *Centennial History of Erie County*, 1876."
@@ -91,6 +93,18 @@ So I went looking, and the honest result is that the parentage is no better prov
 
 A Joshua and a Judah settling two miles apart in a raw township, with Judah being the name of Aaron's own father, is exactly what two brothers look like. It is a pattern, not a proof, and it is probably why everyone has assumed this link rather than checked it.
 
+**New, and it settles a question I had been treating as decisive.** Joshua's own line in the 1850 census of Newstead reads: *Joshua Barnum, 66, farmer, real estate $1,800, born **New York***. Age 66 in mid-1850 puts his birth in 1783 or 1784. His household holds his son Joshua, 28, with a wife and two small children, and Calvin, 14 — and five ditto marks under New York beneath him. The enumerator's column alignment was checked against the name column rather than assumed, because a half-row offset is the standard trap on these pages.
+
+I had told myself, and said out loud, that a New York birth would sink Aaron. **That was sloppy, and I want to correct it rather than quietly drop it.** Barnums were already at Ballston before 1780 — one of them was carried off in the 1780 raid. A Danbury man settled in Saratoga County by the mid-1780s would naturally have a son born in New York. What dies is only the version where Joshua was born in Connecticut before the family moved. Aaron himself is untouched by this, and I had set up a test that could not have told me what I wanted to know.
+
+**Genuinely helpful.** There is a Barnum of exactly the right age heading a household at New Lisbon in 1810 — a man of 26 to 45 with a young wife and two small daughters, married around 1803. The name is written as an initial, "J. Barnum," so it is not proof of Joshua. But it is the first document made at the time that puts a plausible Joshua in Otsego County at all.
+
+**And genuinely harmful, which is the finding that matters most.** Every page of the 1810 census of Otsego County has now been read — all eighteen towns, about a hundred and fifty-eight pages. **There are exactly two Barnum households in the entire county, and neither head is over 45.** One is the "J. Barnum" above. The other, at Middlefield, is almost certainly Abijah.
+
+**Aaron is not there.** Not at New Lisbon, not anywhere in the county, in the summer of 1810 — despite selling land there from 1806 to 1809 and despite a deed of 1815 that is supposed to show him still living. And the thing I was hoping for, two Barnum households side by side at New Lisbon, father and son, is simply not on the page. There is one.
+
+That has an implication worth stating: if Aaron had no household in Otsego by 1810, the 1815 deed may not be his at all but a conveyance **by his heirs** — which would be the best possible outcome, because heirs are named. Nobody has read that deed; it has only ever been cited.
+
 **Weaker, and both of these corrections are to my own reasoning.** This page used to say that no other Barnum family lived near Aaron in Otsego County. That is not true: **Abijah Barnum of Danbury was an overseer of highways at the very first town meeting of Middlefield, Otsego County, on April 4, 1797** — three years before Aaron got there. Middlefield is about twenty miles from New Lisbon, so Aaron remains the better candidate, but the argument from uniqueness is gone.
 
 And this page credited Aaron with Revolutionary service. The 1912 genealogy prints him in its roll of honour as enlisting in September 1777 in Captain Hart's company of the 5th Connecticut Line. **There is no Aaron Barnum in the Connecticut record of service at all**, under any spelling, among twenty-two Barnums who are there. A neighbour's affidavit in another man's pension file does say he enlisted at Danbury, so I am not calling it invented — but the regiment and the date should come off, and the service as a whole is unproven.
@@ -98,3 +112,5 @@ And this page credited Aaron with Revolutionary service. The 1912 genealogy prin
 One small consolation hidden in that same bad entry: it is a second, independent place where the 1912 book calls the Aaron at Ballston in 1790 the son of Judah. The compilers were wrong about his war, and consistent about his father.
 
 And one more thing burned. **Newstead's own town records were destroyed by fire.** That is the second set of town records lost on this one line, after Danbury in 1777.
+
+One loose thread I am not going to tidy away. In 1840 Joshua and Judah appear on the **same page** of Newstead, Joshua with a man of 50 to 60 in the house, Judah with one of 40 to 50 — a decade apart, which is what brothers born about 1784 and about 1792 should look like. But in **1830 neither of them is in the town at all.** Every page was read. They are in Clarence in 1820 and in Newstead in 1840, and absent in between. That is probably an enumerator's omission or a reel filmed out of order, and it may be nothing. But nobody should build an argument on the 1830 silence, in either direction.
