@@ -383,5 +383,28 @@
     "processed": "2027-01-01",
     "image": "Bubble-NGC3199-HOO-T59-2027-01-01-preview.jpg",
     "learned": "The full round bubble shows, not only its bright western crescent, even with the Moon up."
+  },
+  {
+    "id": "2027-01-02-T73-NGC2207-LRGB",
+    "target": "NGC 2207",
+    "nickname": "Colliding Galaxies",
+    "scope": "T73",
+    "telescope": "PlaneWave 14\" CDK",
+    "site": "Rio Hurtado, Chile",
+    "filters": [
+      "Luminance",
+      "Red",
+      "Green",
+      "Blue"
+    ],
+    "exposure": "Luminance 12 × 180 s, Red, Green and Blue 4 × 180 s each",
+    "minutes": 72,
+    "start": "2027-01-02T05:19:35Z",
+    "end": "2027-01-02T06:45:12Z",
+    "why": "Two spiral galaxies, NGC 2207 and IC 2163, caught in the middle of a collision.",
+    "link": "https://en.wikipedia.org/wiki/NGC_2207_and_IC_2163",
+    "processed": "2027-01-02",
+    "image": "CollidingGalaxies-NGC2207-LRGB-T73-2027-01-02-preview.jpg",
+    "learned": "Steady air in Chile showed the spiral arms, pink star-forming spots and the smaller galaxy's stretched tail."
   }
 ]

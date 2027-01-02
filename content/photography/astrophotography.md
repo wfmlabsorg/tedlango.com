@@ -15,6 +15,10 @@ navLinks:
     url: "/photography/messier-catalog/"
 imageBase: "/img/photography/astrophotography"
 images:
+  - src: "NGC2207_T73_20270102.jpg"
+    title: "Colliding Galaxies - NGC 2207 and IC 2163"
+    caption: "Two spiral galaxies in Canis Major in the middle of a collision. The larger one's pull has stretched the smaller one into a long tail, and young blue stars and pink star-forming clouds line the arms. Natural color. Planewave 14\" CDK, Rio Hurtado, Chile. January 2027."
+    link: "https://en.wikipedia.org/wiki/NGC_2207_and_IC_2163"
   - src: "LMC_T8_20270101.jpg"
     title: "Large Magellanic Cloud"
     caption: "A small galaxy next to our own, with the Tarantula Nebula at left, the long bar of older stars, blue star clusters and dozens of pink star-forming clouds. Natural color plus hydrogen light. Takahashi FSQ 106, Siding Spring Observatory, Australia. January 2027."
