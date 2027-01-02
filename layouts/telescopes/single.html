@@ -74,6 +74,7 @@
         {{ with .Params.specsYear }}<p class="tel-place">Details as they were in {{ . }}.</p>{{ end }}
         {{ with .Params.image }}<img src="{{ . }}" alt="The {{ $.Params.telescopeName }}, {{ $id }}" loading="lazy" class="tel-side-img">{{ end }}
         {{ .Content }}
+        {{ with .Params.minElevation }}<div class="spec-grid"><div class="spec-item"><strong>Lowest target height</strong><span>{{ . }}</span></div></div>{{ end }}
     </section>
 
     {{ $here := index $sites 0 }}

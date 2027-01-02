@@ -25,6 +25,7 @@ main{max-width:1240px}
 .tel-actions{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center;font-size:.9rem}
 .tel-turn{font:inherit;color:var(--text);background:var(--bg-secondary);border:1px solid #3a3a3a;border-radius:4px;padding:.35rem .8rem;cursor:pointer}
 .tel-turn:hover{border-color:var(--accent)}
+.tel-page .reference-nav{flex-wrap:wrap}
 .tel-sites{display:grid}
 .tel-sites a{display:block;padding:.8rem 1rem;border-bottom:1px solid var(--border);color:var(--text);transition:background .2s}
 .tel-sites a:last-child{border-bottom:0}
