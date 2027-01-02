@@ -20,6 +20,7 @@ main:has(.home) { max-width: none; padding: 0; }
 .hero-live::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 0 #4ade8088; animation: beat 2.4s ease-out infinite; transform: translateY(-.08rem); }
 @keyframes beat { to { box-shadow: 0 0 0 .6rem #4ade8000; } }
 .kinds { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 33rem; }
+.kinds[hidden], .hero-hint[hidden] { display: none; }
 .kinds button { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; padding: 0 .95rem; border-radius: 999px; border: 1px solid #27303c; background: rgba(12, 17, 25, .72); color: #d5dbe3; font: inherit; font-size: .88rem; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
 .kinds button:hover { border-color: #4b5a6e; color: #fff; }
 .kinds button[aria-pressed="true"] { background: #f4f4f1; border-color: #f4f4f1; color: #0a0d12; }

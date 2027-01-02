@@ -57,7 +57,14 @@ async function landPoints(url) {
 
 function start() {
   let r;
-  try { r = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch { stage.classList.add("no-gl"); return; }
+  try { r = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch {
+    // No 3D here: drop the controls that need the globe and open the plain list of places instead.
+    stage.classList.add("no-gl");
+    document.getElementById("globe-kinds").hidden = true;
+    document.querySelector(".hero-hint").hidden = true;
+    const list = document.querySelector("details.places"); if (list) list.open = true;
+    return;
+  }
   r.setPixelRatio(Math.min(devicePixelRatio, 2));
   const el = r.domElement, scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .1, 200), globe = new T.Group(), marks = new T.Group();
   const sun = { value: new T.Vector3(1, 0, 0) }, scale = { value: 1 }, grow = { value: calm ? 1 : 0 };
