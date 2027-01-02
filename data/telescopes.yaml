@@ -1,0 +1,398 @@
+# The telescopes themselves. `now` is the equipment today, from iTelescope's public pages (read January 2027).
+# `then` is for telescopes whose 2014 equipment took the photos on their page; its full details are in the page body.
+# `fov` is the view in arcminutes, longest side first. Pictures in telescopes/now/ are from iTelescope.Net.
+T3:
+  then:
+    name: "Takahashi TOA-150"
+    summary: "A refractor with a one-shot color camera, part of a public outreach program. I used it for bright galaxies and the Crab Nebula."
+    picture: "T3a.jpg"
+    w: 399
+    h: 459
+    fov: [56.3, 42.4]
+T5:
+  now:
+    name: "Takahashi Epsilon 250"
+    summary: "A short, fast mirror telescope. It gathers light quickly across a view two full Moons wide, which suits nebulae like the Horsehead, and it also does a lot of science work."
+    picture: "now/T5.jpg"
+    w: 500
+    h: 667
+    source: "https://support.itelescope.net/support/solutions/articles/231902-telescope-5"
+    fov: [60.6, 40.8]
+    facts:
+      - ["Main mirror", "9.8 in (250 mm)"]
+      - ["Focal length", "850 mm (f/3.4)"]
+      - ["Design", "Hyperbolic astrograph (flat field)"]
+      - ["Camera", "SBIG ST-10XME"]
+      - ["Picture size", "2,184 × 1,472 pixels"]
+      - ["Detail", "1.65 arcseconds per pixel"]
+      - ["Filters", "Red, green, blue, clear, hydrogen-alpha, sulfur, oxygen, B, V, I"]
+      - ["Mount", "Paramount ME"]
+      - ["Guiding", "Mount model, no guide camera"]
+      - ["Lowest target height", "15°, higher to the southwest"]
+T7:
+  then:
+    name: "Planewave 17\" CDK"
+    summary: "A large mirror in Spain that shared its time between pictures and science."
+    picture: "T7a.jpg"
+    w: 398
+    h: 500
+    fov: [42.3, 28.2]
+T8:
+  now:
+    name: "Takahashi FSQ-106"
+    summary: "A small refractor with an enormous view: eight full Moons across. It takes in the heart of the Large Magellanic Cloud, or a wide sweep of the Vela Supernova Remnant, in one frame."
+    picture: "now/T8.jpg"
+    w: 350
+    h: 467
+    source: "https://support.itelescope.net/support/solutions/articles/231911-telescope-8"
+    fov: [238.8, 238.8]
+    facts:
+      - ["Main lens", "4.2 in (106 mm)"]
+      - ["Focal length", "530 mm (f/5.0)"]
+      - ["Design", "Petzval refractor (four lenses)"]
+      - ["Camera", "FLI Microline 16803"]
+      - ["Picture size", "4,096 × 4,096 pixels"]
+      - ["Detail", "3.5 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen, exoplanet"]
+      - ["Mount", "Paramount PME"]
+      - ["Guiding", "Separate guide camera"]
+      - ["Lowest target height", "About 20°, much higher to the north"]
+T9:
+  now:
+    name: "Tele Vue NP127"
+    summary: "The telescope called T9 today is a wide-field refractor that sees about six full Moons across."
+    picture: "now/T9.jpg"
+    w: 350
+    h: 467
+    source: "https://support.itelescope.net/support/solutions/articles/231912-telescope-9"
+    fov: [188, 188]
+    facts:
+      - ["Main lens", "5 in (127 mm)"]
+      - ["Focal length", "680 mm (f/5.3)"]
+      - ["Design", "Petzval refractor (four lenses)"]
+      - ["Camera", "FLI Proline 16803"]
+      - ["Picture size", "4,096 × 4,096 pixels"]
+      - ["Detail", "2.75 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen"]
+      - ["Mount", "10Micron 2000 HPS"]
+      - ["Guiding", "None needed"]
+      - ["Lowest target height", "15° west to 45° north"]
+  then:
+    name: "RCOS 12.5\" RC"
+    summary: "A medium-size mirror telescope. It took all of my T9 photos, before a different telescope was given the name."
+    picture: "T9a.jpg"
+    w: 450
+    h: 600
+    fov: [20.4, 13.6]
+T10:
+  now:
+    name: "Takahashi TOA-130"
+    summary: "A sharp refractor with a view more than five full Moons across. That was enough to show the whole Carina Nebula in one picture."
+    picture: "now/T10.jpg"
+    w: 825
+    h: 1100
+    source: "https://support.itelescope.net/support/solutions/articles/248501-telescope-10"
+    fov: [166, 166]
+    facts:
+      - ["Main lens", "5.1 in (130 mm)"]
+      - ["Focal length", "762 mm (f/5.9)"]
+      - ["Design", "Apochromatic refractor with a 0.75x reducer"]
+      - ["Camera", "SBIG STX-16803"]
+      - ["Picture size", "4,096 × 4,096 pixels"]
+      - ["Detail", "2.44 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen (all three narrow filters 3 nm)"]
+      - ["Mount", "Paramount ME"]
+      - ["Guiding", "Separate guide camera"]
+      - ["Lowest target height", "15° east to 33° west"]
+T11:
+  now:
+    name: "Planewave 20\" CDK"
+    summary: "A big half-meter mirror that reaches very faint targets, with a view nearly two full Moons wide. It follows the sky so precisely that it needs no guide camera."
+    picture: "now/T11.jpg"
+    w: 500
+    h: 667
+    source: "https://support.itelescope.net/support/solutions/articles/231903-telescope-11"
+    fov: [54.3, 36.2]
+    facts:
+      - ["Main mirror", "20.1 in (510 mm)"]
+      - ["Focal length", "2,280 mm (f/4.5)"]
+      - ["Design", "Corrected Dall-Kirkham reflector with a 0.66x reducer"]
+      - ["Camera", "FLI ProLine PL11002M"]
+      - ["Picture size", "4,008 × 2,672 pixels"]
+      - ["Detail", "0.81 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen (3 nm), U, B, V, R, I"]
+      - ["Mount", "Planewave Ascension 200HR"]
+      - ["Guiding", "None needed"]
+      - ["Lowest target height", "15°"]
+T12:
+  then:
+    name: "Takahashi FSQ ED"
+    summary: "A small refractor with a very wide view, more than seven full Moons across. It took more of my southern Messier photos than any other telescope."
+    picture: "T12a.jpg"
+    w: 500
+    h: 577
+    fov: [233.7, 155.8]
+T13:
+  then:
+    name: "Takahashi SKY90"
+    summary: "A little refractor with a color camera, made for easy wide-field pictures."
+    picture: "T13a.jpg"
+    w: 450
+    h: 459
+    fov: [100.4, 75.3]
+T14:
+  now:
+    name: "Takahashi FSQ Fluorite"
+    summary: "A small refractor for very wide scenes: big nebulae, star clusters and comets. Scientists also use it to hunt for asteroids."
+    picture: "now/T14.jpg"
+    w: 500
+    h: 667
+    source: "https://support.itelescope.net/support/solutions/articles/231904-telescope-14"
+    fov: [238.8, 238.8]
+    facts:
+      - ["Main lens", "4.2 in (106 mm)"]
+      - ["Focal length", "530 mm (f/5.0)"]
+      - ["Design", "Petzval refractor (four lenses)"]
+      - ["Camera", "SBIG STX-16803"]
+      - ["Picture size", "4,096 × 4,096 pixels"]
+      - ["Detail", "3.5 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen (5 nm)"]
+      - ["Mount", "Paramount ME"]
+      - ["Guiding", "None, 600 seconds at most"]
+      - ["Lowest target height", "15°"]
+T16:
+  then:
+    name: "Takahashi TOA-150"
+    summary: "A large, very sharp refractor, and the telescope behind more of my Messier catalog than any other."
+    picture: "T16a.jpg"
+    w: 600
+    h: 401
+    fov: [113.1, 75.4]
+T17:
+  now:
+    name: "Planewave 17\" CDK"
+    summary: "A large mirror for close views of galaxies and small nebulae, built up from many short exposures."
+    picture: "T17a.jpg"
+    w: 349
+    h: 475
+    source: "https://support.itelescope.net/support/solutions/articles/231915-telescope-17"
+    fov: [42.4, 28.3]
+    facts:
+      - ["Main mirror", "17 in (432 mm)"]
+      - ["Focal length", "2,939 mm (f/6.8)"]
+      - ["Design", "Corrected Dall-Kirkham reflector"]
+      - ["Camera", "ZWO ASI6200MM Pro"]
+      - ["Picture size", "4,788 × 3,194 (binned 2 × 2) pixels"]
+      - ["Detail", "0.53 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen (5 nm), clear"]
+      - ["Mount", "Paramount PME"]
+      - ["Guiding", "None, 240 seconds at most"]
+      - ["Lowest target height", "20° west to 55° east"]
+T18:
+  now:
+    name: "Planewave 12\" CDK"
+    summary: "A medium-size mirror with a generous view, more than two full Moons wide. It works well on both galaxies and nebulae."
+    picture: "now/T18.jpg"
+    w: 1100
+    h: 522
+    source: "https://support.itelescope.net/support/solutions/articles/231910-telescope-18"
+    fov: [73.6, 49.1]
+    facts:
+      - ["Main mirror", "12.5 in (318 mm)"]
+      - ["Focal length", "1,683 mm (f/5.3)"]
+      - ["Design", "Corrected Dall-Kirkham reflector"]
+      - ["Camera", "Player One Zeus 455M Pro"]
+      - ["Picture size", "9,576 × 6,388 pixels"]
+      - ["Detail", "0.46 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen (5 nm), V, I"]
+      - ["Mount", "Paramount ME"]
+      - ["Guiding", "Separate guide camera"]
+      - ["Lowest target height", "About 30 to 40°"]
+T20:
+  now:
+    name: "Takahashi FSQ-106ED"
+    summary: "A wide-field refractor that now has a color camera, so every exposure is a full color picture."
+    picture: "now/T20.jpg"
+    w: 1100
+    h: 825
+    source: "https://support.itelescope.net/support/solutions/articles/231905-telescope-20"
+    fov: [233.7, 155.8]
+    facts:
+      - ["Main lens", "4.2 in (106 mm)"]
+      - ["Focal length", "530 mm (f/5.0)"]
+      - ["Design", "Petzval refractor (four lenses)"]
+      - ["Camera", "ZWO ASI2400C (color)"]
+      - ["Picture size", "6,072 × 4,042 pixels"]
+      - ["Detail", "2.32 arcseconds per pixel"]
+      - ["Filters", "L-Pro and L-Ultimate light pollution filters, hydrogen-alpha, sulfur, oxygen"]
+      - ["Mount", "Paramount ME"]
+      - ["Guiding", "None, 600 seconds at most"]
+      - ["Lowest target height", "15°"]
+T21:
+  now:
+    name: "Planewave 17\" CDK"
+    summary: "An all-rounder. It takes deep pictures of nebulae and galaxies, and measures the brightness of stars for science."
+    picture: "now/T21.jpg"
+    w: 500
+    h: 667
+    source: "https://support.itelescope.net/support/solutions/articles/231906-telescope-21"
+    fov: [49.2, 32.8]
+    facts:
+      - ["Main mirror", "17 in (431 mm)"]
+      - ["Focal length", "1,940 mm (f/4.5)"]
+      - ["Design", "Corrected Dall-Kirkham reflector with a 0.66x reducer"]
+      - ["Camera", "FLI ProLine PL6303E"]
+      - ["Picture size", "3,072 × 2,048 pixels"]
+      - ["Detail", "0.96 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen (5 nm), U, B, V, R, I"]
+      - ["Mount", "Planewave Ascension 200HR"]
+      - ["Guiding", "None needed"]
+      - ["Lowest target height", "15°, a little higher to the east"]
+T24:
+  now:
+    name: "Planewave 24\" CDK"
+    summary: "The biggest mirror on the network today, more than half a meter across. It gives close, detailed views about as wide as the full Moon."
+    picture: "T24a.jpg"
+    w: 300
+    h: 533
+    source: "https://support.itelescope.net/support/solutions/articles/231907-telescope-24"
+    fov: [31.6, 21.1]
+    facts:
+      - ["Main mirror", "24 in (610 mm)"]
+      - ["Focal length", "3,962 mm (f/6.5)"]
+      - ["Design", "Corrected Dall-Kirkham reflector"]
+      - ["Camera", "Player One Zeus 455M Pro"]
+      - ["Picture size", "4,788 × 3,194 (binned 2 × 2) pixels"]
+      - ["Detail", "0.40 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen (3 nm), V, I"]
+      - ["Mount", "Planewave Ascension 200HR"]
+      - ["Guiding", "None needed"]
+      - ["Lowest target height", "About 25°"]
+T27:
+  then:
+    name: "Planewave 27\" CDK700"
+    summary: "The giant of the network in 2014, with a mirror 0.7 meters across. It was named for three women who shaped astronomy: Jocelyn Bell Burnell, Annie Jump Cannon and Henrietta Swan Leavitt."
+    picture: "T27a.jpg"
+    w: 319
+    h: 425
+    fov: [27.1, 27.1]
+T30:
+  now:
+    name: "Planewave 20\" CDK"
+    summary: "A half-meter mirror with a very sensitive camera, at its best on faint targets. Bright stars can spill light across the picture, so they need short exposures."
+    picture: "T30a.jpg"
+    w: 350
+    h: 527
+    source: "https://support.itelescope.net/support/solutions/articles/231917-telescope-30"
+    fov: [41.6, 27.8]
+    facts:
+      - ["Main mirror", "20 in (508 mm)"]
+      - ["Focal length", "2,262 mm (f/4.5)"]
+      - ["Design", "Corrected Dall-Kirkham reflector with a 0.66x reducer"]
+      - ["Camera", "FLI ProLine PL6303E"]
+      - ["Picture size", "3,072 × 2,048 pixels"]
+      - ["Detail", "0.81 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen (5 nm), U, B, V, R, I"]
+      - ["Mount", "Planewave Ascension 200HR"]
+      - ["Guiding", "None needed"]
+      - ["Lowest target height", "22° south to 36° west"]
+T31:
+  now:
+    name: "Planewave 20\" CDK"
+    summary: "A half-meter mirror with a modern 61-megapixel camera. It combines fine detail with a view nearly two full Moons wide."
+    picture: "T31a.jpg"
+    w: 350
+    h: 474
+    source: "https://support.itelescope.net/support/solutions/articles/231918-telescope-31"
+    fov: [54.8, 36.5]
+    facts:
+      - ["Main mirror", "20.1 in (510 mm)"]
+      - ["Focal length", "2,259 mm (f/4.4)"]
+      - ["Design", "Corrected Dall-Kirkham reflector with a reducer"]
+      - ["Camera", "Player One Zeus 455 Pro"]
+      - ["Picture size", "9,576 × 6,388 pixels"]
+      - ["Detail", "0.34 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen (5 nm), V, R, I"]
+      - ["Mount", "Planewave Ascension 200HR"]
+      - ["Guiding", "None needed"]
+      - ["Lowest target height", "15° south to 50° north"]
+T32:
+  now:
+    name: "Planewave 17\" CDK"
+    summary: "Close, detailed views of bright nebulae and galaxies. I used this one for the heart of the Carina Nebula, the Orion Nebula and the Bean Nebula."
+    picture: "now/T32.jpg"
+    w: 314
+    h: 425
+    source: "https://support.itelescope.net/support/solutions/articles/231919-telescope-32"
+    fov: [42.4, 28.3]
+    facts:
+      - ["Main mirror", "17 in (431 mm)"]
+      - ["Focal length", "2,912 mm (f/6.8)"]
+      - ["Design", "Corrected Dall-Kirkham reflector"]
+      - ["Camera", "ZWO ASI6200MM Pro"]
+      - ["Picture size", "4,788 × 3,194 (binned 2 × 2) pixels"]
+      - ["Detail", "0.53 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen (5 nm), V, I"]
+      - ["Mount", "Planewave Ascension 200HR"]
+      - ["Guiding", "None needed"]
+      - ["Lowest target height", "18°, and 38° to the west"]
+T33:
+  now:
+    name: "RCOS 12.5\" RC"
+    summary: "A long carbon-fiber tube with a square view a little wider than the full Moon. It is a good match for compact, bright nebulae like the Tarantula."
+    picture: "now/T33.jpg"
+    w: 640
+    h: 480
+    source: "https://support.itelescope.net/support/solutions/articles/231920-telescope-33"
+    fov: [37, 37]
+    facts:
+      - ["Main mirror", "12.6 in (320 mm)"]
+      - ["Focal length", "2,885 mm (f/9.0)"]
+      - ["Design", "Ritchey-Chrétien reflector"]
+      - ["Camera", "Apogee Alta U16"]
+      - ["Picture size", "4,096 × 4,096 pixels"]
+      - ["Detail", "0.66 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen"]
+      - ["Mount", "Paramount ME"]
+      - ["Guiding", "Separate guide camera"]
+      - ["Lowest target height", "15° south and east, 50° north"]
+T59:
+  now:
+    name: "Planewave 20\" CDK"
+    summary: "Fine detail across a square view a little wider than the full Moon. I use it with filters that pick out the glow of hydrogen, oxygen and sulfur, which work even when the Moon is up."
+    picture: "now/T59.jpg"
+    w: 733
+    h: 1100
+    source: "https://support.itelescope.net/support/solutions/articles/254307-telescope-59"
+    fov: [37.2, 37.2]
+    facts:
+      - ["Main mirror", "20.1 in (510 mm)"]
+      - ["Focal length", "3,411 mm (f/6.8)"]
+      - ["Design", "Corrected Dall-Kirkham reflector"]
+      - ["Camera", "FLI Proline 16803"]
+      - ["Picture size", "4,096 × 4,096 pixels"]
+      - ["Detail", "0.54 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen (5 nm), photometric"]
+      - ["Mount", "Planewave Ascension 200HR"]
+      - ["Guiding", "None needed"]
+      - ["Lowest target height", "15° west to 36° north"]
+T73:
+  now:
+    name: "Planewave 14\" CDK"
+    summary: "A narrow, sharp view that suits small galaxies. On my first night with it, the stars kept getting sharper as the air settled."
+    picture: "now/T73.jpg"
+    w: 619
+    h: 1100
+    source: "https://support.itelescope.net/support/solutions/articles/261371-telescope-t73"
+    fov: [31.8, 21]
+    facts:
+      - ["Main mirror", "14 in (356 mm)"]
+      - ["Focal length", "2,563 mm (f/7.2)"]
+      - ["Design", "Corrected Dall-Kirkham reflector"]
+      - ["Camera", "ZWO ASI2600MM Pro"]
+      - ["Picture size", "6,248 × 4,176 pixels"]
+      - ["Detail", "0.30 arcseconds per pixel"]
+      - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen (3 nm)"]
+      - ["Mount", "Planewave L-350"]
+      - ["Guiding", "None, 300 seconds at most"]
+      - ["Lowest target height", "About 15°"]

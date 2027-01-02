@@ -1,0 +1,17 @@
+{{- /* Picture, description, view and facts for one telescope. Pass dict "gear" (from data/telescopes.yaml) "id" "T73". */ -}}
+{{- $g := .gear -}}
+<div class="tel-kit">
+    <figure class="tel-pic">
+        <a href="/img/photography/telescopes/{{ $g.picture }}"><img src="/img/photography/telescopes/{{ $g.picture }}" alt="{{ .id }}, {{ $g.name }}" width="{{ $g.w }}" height="{{ $g.h }}"></a>
+        {{ with $g.source }}<figcaption>Picture: <a href="{{ . }}" target="_blank" rel="noopener">iTelescope.Net</a></figcaption>{{ end }}
+    </figure>
+    <div>
+        <p class="tel-say">{{ $g.summary }}</p>
+        {{ partial "telescopes/sky-view.html" $g.fov }}
+        {{ with $g.facts }}
+        <dl class="tel-specsheet">
+            {{ range . }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}
+        </dl>
+        {{ end }}
+    </div>
+</div>
