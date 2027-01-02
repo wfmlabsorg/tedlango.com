@@ -1,0 +1,31 @@
+{{- /* Every place on the home page's globe, as a slice of dicts: kind, title, where, lat, lon, url, text.
+       Observatories, coffee and Colombia come from their own pages; the rest from data/globe.yaml. */ -}}
+{{- $places := slice -}}
+{{- range site.Data.observatories -}}
+  {{- $places = $places | append (dict "kind" "sky" "title" .name "where" .short "lat" .lat "lon" .lon "url" "/explorations/astronomy/" "text" .blurb "sky" true) -}}
+{{- end -}}
+{{- range site.Data.globe.places -}}
+  {{- $p := . -}}
+  {{- with .birds -}}
+    {{- $n := len (where site.Data.birds.lifelist "location" "in" .) -}}
+    {{- $p = merge $p (dict "text" (printf "%d species photographed here so far." $n)) -}}
+  {{- end -}}
+  {{- with .page -}}{{- with site.GetPage . -}}
+    {{- $p = merge $p (dict "url" .RelPermalink "text" (printf "%s. %s" .Params.relation .Description)) -}}
+  {{- end -}}{{- end -}}
+  {{- $places = $places | append (dict "kind" $p.kind "title" $p.title "where" $p.where "lat" $p.lat "lon" $p.lon "url" $p.url "text" $p.text) -}}
+{{- end -}}
+{{- with site.GetPage "/explorations/coffee" -}}{{- range .RegularPagesRecursive -}}
+  {{- $page := . -}}
+  {{- with .Params.geo -}}
+    {{- $where := delimit (slice ($page.Params.city | default $page.Params.region) $page.Params.country | complement (slice nil)) ", " -}}
+    {{- $places = $places | append (dict "kind" "coffee" "title" $page.Title "where" $where "lat" .lat "lon" .lng "url" $page.RelPermalink "text" $page.Description) -}}
+  {{- end -}}
+{{- end -}}{{- end -}}
+{{- with site.GetPage "/explorations/colombia" -}}{{- range where .RegularPagesRecursive "Type" "colombia" -}}
+  {{- $page := . -}}
+  {{- with .Params.geo -}}
+    {{- $places = $places | append (dict "kind" "colombia" "title" $page.Title "where" (printf "%s, %s" $page.Params.city $page.Params.department) "lat" .lat "lon" .lng "url" $page.RelPermalink "text" $page.Description) -}}
+  {{- end -}}
+{{- end -}}{{- end -}}
+{{- return $places -}}
