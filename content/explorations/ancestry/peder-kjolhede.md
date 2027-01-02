@@ -3,24 +3,31 @@ title: "Peder Kjølhede"
 weight: 2
 years: "1844–1937"
 relation: "My great-great-grandfather"
-description: "The farm boy from western Jutland who led the Danish Lutheran church in America, and ordained 87 pastors."
+description: "The farm boy from western Jutland who led the Danish Lutheran church in America, and ordained 87 pastors. He was not born with the name."
 date: 2026-12-31
 grade: proven
 cover: "/img/ancestry/peder-kjolhede.jpg"
 cover_alt: "Peder Kjølhede in the 1890s, with a full dark beard, in a suit"
 cover_caption: "Peder Kjølhede in the 1890s. Family collection."
-verdict: "Denmark's national biography matches our family's dates."
+verdict: "Denmark's national biography matches our family's dates, and the Danish censuses put him on the farm he took his name from."
 line:
-  - { name: "Peder Kjølhede", years: "1844–1937", grade: proven, note: "Married Caroline Amalie Brandt at Muskegon, Michigan, on October 19, 1880." }
+  - { name: "Johan Christensen and Birgitte Kirstine Christensdatter", years: "of Kjølhedegård", grade: likely, note: "The grandparents who raised him. Johan was a landholding farmer, parish constable and churchwarden at Kjølhedegård; Birgitte Kirstine came from Nees." }
+  - { name: "Marie Johansdatter", years: "born 1824", grade: open, note: "Probably his mother, a daughter of Johan and Birgitte Kirstine. The church book has not been opened." }
+  - { name: "Peder Kjølhede", years: "1844–1937", grade: proven, note: "Born Peder Christensen. Married Caroline Amalie Brandt at Muskegon, Michigan, on October 19, 1880." }
   - { name: "Theodor Brandt Kjolhede", years: "1886–1974", grade: proven, note: "Born at Sheffield, Illinois, where his father was pastor." }
   - { name: "Elizabeth Kjolhede", years: "1909–1981", grade: proven, note: "My grandmother. Peder signed her 1934 marriage record as the pastor." }
 next:
+  - "The Bøvling church book for 1844, both the minister's copy and the clerk's. It will name his mother outright and probably his father, and settle whether he was baptized as Peder Christensen."
+  - "His confirmation, about 1858, in the same register. Confirmation entries in Denmark name the parents."
+  - "His own papers, at the Bentley Historical Library in Michigan. Michigan, not Nebraska, holds most of his American record."
   - "His life in Minnesota, where the family moved after Nebraska and he became a citizen in 1897."
   - "A copy of his 1920 passport photograph."
-  - "His letters, some of which are in the Danish emigration archive."
+  - "Which Karoline. Two Copenhagen records nine years apart give his second wife ages that run backwards by fourteen years. Either a clerk erred or two women shared the name."
   - "The memories of his youth that he published in 1931."
 sources:
   - "[*Dansk Biografisk Leksikon*: Peder Kjølhede](https://biografiskleksikon.lex.dk/Peder_Kj%C3%B8lhede) (in Danish)."
+  - "Danish censuses of Bøvling parish, 1845, 1850, 1855 and 1870. The 1870 return is Skodborg herred, district D4014, household 15, person 369."
+  - "Copenhagen police emigration protocols, entry of 1909, giving his birthplace as Bøvling."
   - "[Lemvig local archive, file U1603](https://arkiv.dk/vis/2462644)."
   - "“Looking Glass, Nebraska,” a great-grandchild's account of a visit in 2008, which draws on his letter of September 29, 1897."
   - "Margaret Curry, *The History of Platte County, Nebraska*, 1950, pp. 263–264, for St. Ansgar's church."
@@ -33,6 +40,24 @@ sources:
 Peder took his name from a farm. He was born on March 16, 1844, at Kjølhedegård in Bøvling, near Denmark's west coast, and raised there by his mother's parents.
 
 He studied at a teachers' college, sailed from Hamburg on the *Suevia* in May 1880, and was ordained at Cedar Falls, Iowa, that same year. His first church was in Muskegon, Michigan. Others followed in Sheffield, Illinois; Looking Glass, Nebraska; and Newell, Iowa.
+
+## The name was the farm's, not his father's
+
+He was born Peder Christensen. Kjølhede is a place, and he took it, as Danish farm people often did when a patronymic stopped being enough to tell one man from another.
+
+The Danish censuses put him there in plain sight. In 1845, 1850, 1855 and again in 1870 he is on the farm Kjølhede in Bøvling parish, Skodborg district — in 1870 written down as "Peder Kjølhede, 25, servant, born in Bøvling," working on the land he had grown up on. The household head is his grandfather, **Johan Christensen**: a landholding farmer, the parish constable, and one of the churchwardens. His grandmother, **Birgitte Kirstine Christensdatter**, came from Nees, the parish next door.
+
+So the biography's line about being raised by his mother's parents is literally true, and those grandparents had standing. A churchwarden's grandson with a teachers' college behind him is a believable beginning for a man who would end up running a church.
+
+His mother was probably their daughter **Marie Johansdatter**, born in May 1824, which would make her nineteen. His father was a Christen — that much is in the surname he was born with — and the Danish article about him names a place that reads as "Skovhede" in one telling and "Skarhede" in another. Neither exists. **Skadhede**, in Bøvling, does. I think the name got garbled somewhere between a memory and a printer.
+
+The church book will say. It has not been opened.
+
+## He did not leave through Copenhagen
+
+This is a small thing that took a while to learn, and it is the reason his emigration was hard to find. Denmark's police kept emigration protocols that genealogists lean on heavily, and there are four entries for him in them — 1890, 1903, 1909 and 1913. Not one is his departure. They are *return visits*, recorded as he passed back through. The protocols do not reach back to 1880 at all.
+
+He sailed from Hamburg, not Copenhagen, which is why the Danish record of his leaving does not exist. But the 1909 entry is worth having anyway: it gives his birthplace, in his own hearing, as **Bøvling**. That single line is what anchored everything above.
 
 ## Looking Glass
 
