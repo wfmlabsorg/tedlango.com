@@ -6,7 +6,7 @@ relation: "Possibly a distant cousin"
 description: "Our Barnums came from the same Connecticut town as the showman. The deed that would have joined us was burned by the British in 1777."
 date: 2026-12-31
 grade: open
-verdict: "Good evidence back to Judah Barnum of Danbury. His father is unknown, and the Danbury land records that would have named him no longer exist."
+verdict: "Good evidence back to Judah Barnum of Danbury, whose father is unknown and whose records were burned. The weaker link is nearer: nothing documents Joshua as Aaron's son."
 cover: "/img/ancestry/pt-barnum.jpg"
 cover_alt: "Photograph of P. T. Barnum in a dark suit and bow tie"
 cover_caption: "P. T. Barnum, about 1855–1865. Brady-Handy Collection, Library of Congress. Public domain."
@@ -14,15 +14,18 @@ line:
   - { name: "Thomas Barnum", years: "died 1695", grade: likely, note: "One of Danbury's first settlers, and P. T. Barnum's ancestor. Most American Barnums trace back to him." }
   - { name: "Judah's father", years: "unknown", grade: open, note: "The missing link. Three of the first Thomas's five sons are now ruled out by their own wills; John and Ebenezer remain. Danbury's land records burned in 1777." }
   - { name: "Judah Barnum", years: "about 1717–1790", grade: proven, note: "His 1774 will names “Aaron Barnum my youngest son,” and a 1791 agreement lists Aaron as his heir." }
-  - { name: "Aaron Barnum", years: "about 1756 – after 1815", grade: likely, note: "Moved from Danbury to Balltown, New York, and probably on to New Lisbon. A neighbor swore that he enlisted in the Revolution." }
-  - { name: "Joshua Barnum", years: "1782 – about 1858", grade: likely, note: "No record calls him Aaron's son, but no other Barnum family lived nearby, and they shared a neighbor." }
+  - { name: "Aaron Barnum", years: "about 1756 – after 1815", grade: likely, note: "Named as Judah's youngest son in the 1774 will. Moved from Danbury to Ballston, New York, and on to New Lisbon, where he mortgaged his farm and then vanishes. The Revolutionary service printed for him is not in the Connecticut rolls." }
+  - { name: "Joshua Barnum", years: "1782 – about 1858", grade: likely, note: "No record calls him Aaron's son. He lived beside Aaron at New Lisbon, and later two miles from a Judah Barnum at Newstead — Judah being Aaron's own father's name." }
   - { name: "Calvin Barnum", years: "1836–1891", grade: likely, note: "Named in Joshua's will. He farmed in Michigan." }
   - { name: "Ida Mae Barnum", years: "1874–1959", grade: proven, note: "My great-grandmother." }
 next:
   - "The estates of John Barnum, born 1677, and Ebenezer Barnum, born 1682, in the Fairfield probate district. These are the last two candidates and nobody appears ever to have looked for them. A distribution naming a son Judah would settle this outright."
   - "Danbury Deeds 3:109–110, August 27, 1784, in which Judah sold land to both his sons. Researchers cite it; none of them seems to have read it. A deed made after the fire had to recite how he held the land, which is the one place his father's name might still appear."
   - "The survey returns the town made under the act of January 1778, in the first two volumes of the rebuilt land records. They will not give a chain of title, but read beside the other Danbury Barnums' surveys they show out of whose land Judah's was carved."
-  - "Otsego County deeds that name Aaron and Joshua together."
+  - "An administration of Aaron Barnum's estate in the Otsego County Surrogate's Court at Cooperstown, after 1815. Nobody has looked, and it is the cheapest decisive document on this page: an administration names the next of kin."
+  - "Joshua's article of agreement with the Holland Land Company for his Newstead lot, in the company's archive at Reed Library in Fredonia. The articles record where a buyer came from, and assignments between relatives are common. There is no name index, so it has to be searched by township and range."
+  - "Otsego County deeds of 1806 to 1815, to see whether Joshua witnessed any of his supposed father's conveyances. Witnesses are not indexed, which is why nobody has found this either way."
+  - "Joshua's will of October 31, 1857 and the whole probate packet, Erie County Surrogate's Court at Buffalo."
 sources:
   - "[*History of Danbury, Connecticut*](https://archive.org/details/historyofdanbury00bail), 1896."
   - "[*Genealogical Record of the Barnum Family*](https://archive.org/details/genealogicalreco00barn), 1912. Some of its dates for our line are wrong."
@@ -32,6 +35,10 @@ sources:
   - "[*Public Records of the State of Connecticut*, vol. 1](https://archive.org/details/publicrecordsofs01hoad), pp. 466 and 479–480, for the destruction of Danbury's records and the act ordering them remade."
   - "Donald Lines Jacobus's abstracts of the Fairfield probate district, for the wills of Thomas Barnum Jr. (1730), Richard Barnum (1739) and the conveyance of Francis Barnum."
   - "The Barbour Collection of Connecticut vital records, Danbury, 1685–1847."
+  - "1820 census of Clarence, Niagara County, New York, read on the page."
+  - "[Holland Land Company deed tables](https://repository.upenn.edu/handle/20.500.14332/59793), transcribed from the New York State Archives."
+  - "[*Record of Service of Connecticut Men in the Revolution*](https://archive.org/details/recordofservice00conn), 1889."
+  - "Hurd, *History of Otsego County, New York*, 1878, and Johnson, *Centennial History of Erie County*, 1876."
 ---
 
 Phineas Taylor Barnum was born on July 5, 1810, in Bethel, Connecticut, then part of Danbury. He gave America Tom Thumb, Jenny Lind's concert tour and the circus that became Barnum & Bailey.
@@ -71,3 +78,23 @@ There is no help from the vital records either. The Barbour Collection's Danbury
 This part is now settled, even though the link isn't. P. T. Barnum's own descent runs Philo, Captain Ephraim, Ephraim, Thomas Jr., Thomas — and Thomas Jr.'s will is one of the three that excludes Judah. So whatever Judah's father turns out to be, **the nearest ancestor we can possibly share with the showman is the immigrant Thomas himself**, and nobody closer. The relationship has a ceiling, and we have found it.
 
 The honest version, for anyone who asks: our Barnums came from Danbury and share P. T. Barnum's immigrant ancestor. The exact link has not been found, and the deeds that would have shown it were burned by the British in 1777.
+
+## The weak link is further down than I thought
+
+All of the above is about a cousinhood. None of it touches the one step in my own descent that nobody has ever documented, and which I had been walking straight past: **whether Joshua Barnum was Aaron's son.**
+
+Everything above Aaron is solid — Judah's 1774 will names him as the youngest son, and Judah sold land to both his sons in 1784. Everything below Joshua is solid. But no record anywhere says the two men were father and son. Everyone who asserts it, including me until recently, is reasoning from the fact that they lived near each other.
+
+So I went looking, and the honest result is that the parentage is no better proved than it was, while the frame around it is firmer in two places and weaker in two others.
+
+**Firmer.** Joshua and a Judah Barnum are both on the 1820 census of **Clarence, Niagara County** — the town Newstead was set off from three years later — eight pages apart, among neighbours who match the Holland Land Company's purchasers in the same township. I have read both pages. That settles a disputed point: Joshua was in western New York by 1820, so the note in circulation that he arrived from Pennsylvania in 1830 is simply wrong. And the Holland Land Company's own deed tables, now transcribed from the state archives, carry **"Judah Barnaum, 5 April 1832, Township 12, Range 5, 29.5 acres, $96.00"** — Township 12 Range 5 being Newstead. Joshua is not in those tables, but that proves little: the Newstead town history says settlers took an "article" rather than a deed, and "not one man in twenty paid cash and took a deed."
+
+A Joshua and a Judah settling two miles apart in a raw township, with Judah being the name of Aaron's own father, is exactly what two brothers look like. It is a pattern, not a proof, and it is probably why everyone has assumed this link rather than checked it.
+
+**Weaker, and both of these corrections are to my own reasoning.** This page used to say that no other Barnum family lived near Aaron in Otsego County. That is not true: **Abijah Barnum of Danbury was an overseer of highways at the very first town meeting of Middlefield, Otsego County, on April 4, 1797** — three years before Aaron got there. Middlefield is about twenty miles from New Lisbon, so Aaron remains the better candidate, but the argument from uniqueness is gone.
+
+And this page credited Aaron with Revolutionary service. The 1912 genealogy prints him in its roll of honour as enlisting in September 1777 in Captain Hart's company of the 5th Connecticut Line. **There is no Aaron Barnum in the Connecticut record of service at all**, under any spelling, among twenty-two Barnums who are there. A neighbour's affidavit in another man's pension file does say he enlisted at Danbury, so I am not calling it invented — but the regiment and the date should come off, and the service as a whole is unproven.
+
+One small consolation hidden in that same bad entry: it is a second, independent place where the 1912 book calls the Aaron at Ballston in 1790 the son of Judah. The compilers were wrong about his war, and consistent about his father.
+
+And one more thing burned. **Newstead's own town records were destroyed by fire.** That is the second set of town records lost on this one line, after Danbury in 1777.
