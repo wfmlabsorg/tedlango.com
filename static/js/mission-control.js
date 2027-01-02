@@ -111,19 +111,19 @@
   // The chosen row opens to show the sky there: the live camera, if the site has one, and the weather
   var open = document.querySelector(".mc-open");
   function look(i) {
-    var o = all[i], n = o.nights[0], cam = sites[i].camera, text = el("div");
+    var o = all && all[i], n = o && o.nights[0], tz = sites[i].tz, cam = sites[i].camera, text = el("div");
     open.textContent = "";
     if (cam) {
       // iTelescope adds the time in two-minute steps to get the newest picture
       var url = cam + "?v=" + Math.floor(Date.now() / 120000), a = el("a", "mc-cam"), img = el("img");
       a.href = url; a.target = "_blank"; a.rel = "noopener";
-      img.alt = "The whole sky over " + o.site.name + " from the observatory's camera";
+      img.alt = "The whole sky over " + sites[i].name + " from the observatory's camera";
       img.onerror = function () { a.textContent = "Open the sky camera"; a.classList.add("off"); };
       img.src = url; a.appendChild(img); open.appendChild(a);
     }
     text.appendChild(el("strong", "", cam ? "The sky there now" : "The weather there now"));
-    text.appendChild(el("p", "", Sky.now(o.status).rest + "."));
-    if (n) text.appendChild(el("p", "", n.best ? weekday(n.date) + " night looks best from " + Sky.clock(n.best.start, o.site.tz) + " to " + Sky.clock(n.best.end, o.site.tz) + "." : "No reliable stretch " + weekday(n.date) + " night."));
+    text.appendChild(el("p", "", o ? Sky.now(o.status).rest + "." : "The forecast isn't loaded."));
+    if (o) text.appendChild(el("p", "", !n ? "No forecast for the coming nights." : n.best ? weekday(n.date) + " night looks best from " + Sky.clock(n.best.start, tz) + " to " + Sky.clock(n.best.end, tz) + "." : "No reliable stretch " + weekday(n.date) + " night."));
     if (cam) text.appendChild(el("p", "mc-credit", "Live camera: iTelescope.Net. Click it to enlarge."));
     open.appendChild(text);
     buttons[i].after(open); open.hidden = false;
@@ -134,8 +134,8 @@
     shown = i;
     buttons.forEach(function (b, j) { b.setAttribute("aria-pressed", String(i === j)); });
     if (turn) aim();
-    if (!all) return;
     look(i); link();
+    if (!all) return;
     var o = all[i], n = o.nights[0], box = tonight.querySelector(".mc-targets");
     if (!n) { tonight.hidden = true; return; }
     tonight.querySelector("h2").textContent = weekday(n.date) + " night in " + o.site.name;

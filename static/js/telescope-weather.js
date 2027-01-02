@@ -21,10 +21,10 @@
   var loading = {};
   function load(sites) {
     var key = "sky:" + sites.map(function (s) { return s.key; }).join(), old = null;
-    try { old = JSON.parse(sessionStorage.getItem(key)); } catch (e) { /* storage is off */ }
+    try { old = JSON.parse(localStorage.getItem(key)); } catch (e) { /* storage is off */ }
     if (old && Date.now() - old.at < KEEP) return Promise.resolve(old.data);
     return loading[key] = loading[key] || O.outlook(sites).then(function (data) {
-      try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data: data })); } catch (e) { /* storage is off */ }
+      try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), data: data })); } catch (e) { /* storage is off */ }
       return data;
     });
   }
