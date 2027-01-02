@@ -1,6 +1,8 @@
 {{ define "head" }}<link rel="stylesheet" href="/css/telescopes.css?v={{ now.Unix }}">{{ end }}
 {{ define "main" }}
 {{ $id := .Params.telescopeId }}
+{{ $gear := index site.Data.telescopes $id }}
+{{ if not $gear }}{{ warnf "No entry for %s in data/telescopes.yaml" $id }}{{ $gear = dict }}{{ end }}
 {{ $sites := slice }}{{ $pins := slice }}
 {{ range .Params.locations }}{{ range where site.Data.observatories "key" . }}{{ $sites = $sites | append . }}{{ $pins = $pins | append (dict "key" .key "name" .short "lat" .lat "lon" .lon) }}{{ end }}{{ end }}
 {{ $moved := gt (len $sites) 1 }}
@@ -37,6 +39,20 @@
         </div>
     </section>
 
+    {{ with $gear.then }}
+    <section>
+        <h2>The telescope</h2>
+        <p class="tel-place">{{ .name }}, as it was in {{ $.Params.specsYear }}</p>
+        {{ partial "telescopes/gear.html" (dict "gear" . "id" $id) }}
+    </section>
+    {{ else }}{{ with $gear.now }}
+    <section>
+        <h2>The telescope</h2>
+        <p class="tel-place">{{ .name }}, as it is today</p>
+        {{ partial "telescopes/gear.html" (dict "gear" . "id" $id) }}
+    </section>
+    {{ end }}{{ end }}
+
     {{ with $photos }}
     <section class="tel-photos">
         <h2>{{ if gt (len .) 1 }}My best photos from {{ $id }}{{ else }}My photo from {{ $id }}{{ end }}</h2>
@@ -69,13 +85,29 @@
     </section>
     {{ end }}
 
+    {{ with .Content }}
     <section class="tel-specs article-content">
-        <h2>The telescope</h2>
-        {{ with .Params.specsYear }}<p class="tel-place">Details as they were in {{ . }}.</p>{{ end }}
-        {{ with .Params.image }}<img src="{{ . }}" alt="The {{ $.Params.telescopeName }}, {{ $id }}" loading="lazy" class="tel-side-img">{{ end }}
-        {{ .Content }}
-        {{ with .Params.minElevation }}<div class="spec-grid"><div class="spec-item"><strong>Lowest target height</strong><span>{{ . }}</span></div></div>{{ end }}
+        <h2>{{ if $gear.now }}{{ $id }} in {{ $.Params.specsYear }}{{ else }}Full details from {{ $.Params.specsYear }}{{ end }}</h2>
+        {{ if $gear.now }}<p class="tel-place">The equipment I used then. Cameras and some telescopes have changed since.</p>{{ end }}
+        {{ with $.Params.image }}{{ if and $gear.now (not $gear.then) (ne (path.Base .) (path.Base $gear.now.picture)) }}<img src="{{ . }}" alt="{{ $id }} in {{ $.Params.specsYear }}" loading="lazy" class="tel-side-img">{{ end }}{{ end }}
+        {{ . }}
+        {{ with $.Params.minElevation }}<div class="spec-grid"><div class="spec-item"><strong>Lowest target height</strong><span>{{ . }}</span></div></div>{{ end }}
     </section>
+    {{ end }}
+
+    {{ if and $gear.then $gear.now }}{{ with $gear.now }}
+    <section>
+        <h2>{{ $id }} today: {{ .name }}</h2>
+        {{ partial "telescopes/gear.html" (dict "gear" . "id" $id) }}
+    </section>
+    {{ end }}{{ end }}
+
+    {{ if eq $id "T24" }}
+    <figure class="tel-site-pic">
+        <img src="/img/photography/telescopes/now/T24-site.jpg" alt="Rows of small observatory buildings with open roofs among the trees" width="650" height="319" loading="lazy">
+        <figcaption>Sierra Remote Observatory from above, with the roofs open. Picture: <a href="{{ $gear.now.source }}" target="_blank" rel="noopener">iTelescope.Net</a></figcaption>
+    </figure>
+    {{ end }}
 
     {{ $here := index $sites 0 }}
     {{ $near := slice }}{{ range .CurrentSection.Pages.ByWeight }}{{ if and (ne .RelPermalink $.RelPermalink) (in .Params.locations $here.key) }}{{ $near = $near | append . }}{{ end }}{{ end }}

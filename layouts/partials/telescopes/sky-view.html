@@ -1,0 +1,20 @@
+{{- /* Drawing of a telescope's view beside the full Moon, to scale. Pass the fov pair in arcminutes, longest side first. */ -}}
+{{- $w := float (index . 0) -}}{{- $h := float (index . 1) -}}{{- $moon := 31.0 -}}
+{{- $k := div 200.0 (math.Max $w (mul $moon 1.1)) -}}
+{{- $bw := mul $w $k -}}{{- $bh := mul $h $k -}}{{- $r := div (mul $moon $k) 2.0 -}}
+{{- $vh := math.Max $bh (mul $r 2.0) -}}{{- $cy := add 6.0 (div $vh 2.0) -}}
+{{- $n := div $w $moon -}}
+{{- $words := "About as wide as the full Moon" -}}
+{{- if ge $n 2.5 -}}{{- $words = printf "About %.0f full Moons wide" $n -}}
+{{- else if gt $n 1.15 -}}{{- $words = printf "About %.1f times as wide as the full Moon" $n -}}
+{{- else if lt $n 0.85 -}}{{- $words = "Narrower than the full Moon" -}}{{- end -}}
+<figure class="tel-sky">
+    <svg viewBox="0 0 212 {{ printf "%.1f" (add $vh 12.0) }}" role="img" aria-label="{{ $words }}">
+        <circle cx="106" cy="{{ printf "%.1f" $cy }}" r="{{ printf "%.1f" $r }}" fill="#d9d5c8"/>
+        {{- range (slice (slice -0.3 -0.35 0.26) (slice 0.28 -0.2 0.2) (slice -0.12 0.16 0.17) (slice 0.34 0.3 0.12)) }}
+        <circle cx="{{ printf "%.1f" (add 106.0 (mul (index . 0) $r)) }}" cy="{{ printf "%.1f" (add $cy (mul (index . 1) $r)) }}" r="{{ printf "%.1f" (mul (index . 2) $r) }}" fill="#b3aea0"/>
+        {{- end }}
+        <rect x="{{ printf "%.1f" (sub 106.0 (div $bw 2.0)) }}" y="{{ printf "%.1f" (sub $cy (div $bh 2.0)) }}" width="{{ printf "%.1f" $bw }}" height="{{ printf "%.1f" $bh }}" fill="rgba(96,165,250,.12)" stroke="#fbbf24" stroke-width="1.5"/>
+    </svg>
+    <figcaption><strong>{{ $words }}</strong><span>The gold frame is what it sees, with the Moon drawn to scale. {{ $w }} × {{ $h }} arcminutes.</span></figcaption>
+</figure>

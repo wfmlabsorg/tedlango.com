@@ -53,6 +53,7 @@
             {{ else if .messier }}{{ $mp := index .messier 0 }}{{ $img = $mp.Params.image }}{{ $alt = $mp.Title }}{{ end }}
             <a href="{{ .page.RelPermalink }}" class="tel-card">
                 <img src="{{ $img }}" alt="{{ $alt }}" loading="lazy">
+                {{ $th := printf "/img/photography/telescopes/thumb/%s.jpg" .page.Params.telescopeId }}{{ if fileExists (printf "static%s" $th) }}<img src="{{ $th }}" alt="" class="tel-card-scope" width="180" height="180" loading="lazy">{{ end }}
                 <span class="tel-card-text">
                     <strong><b>{{ .page.Params.telescopeId }}</b> {{ .page.Params.telescopeName }}</strong>
                     <span>{{ with .photos }}{{ len . }} gallery {{ cond (eq (len .) 1) "photo" "photos" }}{{ end }}{{ if and .photos .messier }} · {{ end }}{{ with .messier }}{{ len . }} in the Messier catalog{{ end }}</span>
