@@ -178,7 +178,7 @@
 <section id="showcase" class="section">
     <h2>Behind the Lens</h2>
     <p>Away from work, I photograph birds in Colombia's cloud forests and nebulae through remote telescopes.</p>
-    <div class="home-wall">
+    <div class="home-wall" data-shuffle>
         {{ $page := . }}
         {{ range where .Params.images "home" true }}
         <a href="{{ $page.RelPermalink }}" style="--r:{{ div (float .w) .h | printf "%.4f" | safeCSS }}">
@@ -186,6 +186,7 @@
         </a>
         {{ end }}
     </div>
+    {{ partial "shuffle.html" . }}
     <div class="book-links">
         <a href="{{ .RelPermalink }}" class="btn">See the Showcase →</a>
     </div>
