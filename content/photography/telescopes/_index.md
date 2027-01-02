@@ -7,6 +7,8 @@ type: telescopes
 cascade:
   type: telescopes
 navLinks:
+  - label: "Astronomy"
+    url: "/explorations/astronomy/"
   - label: "My Observations"
     url: "/photography/observations/"
   - label: "Gallery"

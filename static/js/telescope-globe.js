@@ -67,8 +67,8 @@
       sites.forEach(function (p, i) {
         if (!front(p)) return;
         var q = proj([p.lon, p.lat]), on = i === hot || (hot < 0 && !el.dataset.spin && i === 0), k = on ? 6.5 : 5;
-        c.beginPath(); c.arc(q[0], q[1], k + 7, 0, 7); c.fillStyle = on ? "rgba(251,191,36,.35)" : "rgba(251,191,36,.18)"; c.fill();
-        c.beginPath(); c.arc(q[0], q[1], k, 0, 7); c.fillStyle = "#fbbf24"; c.fill(); c.strokeStyle = "#1a1200"; c.lineWidth = 1.5; c.stroke();
+        c.beginPath(); c.arc(q[0], q[1], k + 7, 0, 7); c.fillStyle = p.tint || "#fbbf24"; c.globalAlpha = on ? 0.35 : 0.18; c.fill(); c.globalAlpha = 1;
+        c.beginPath(); c.arc(q[0], q[1], k, 0, 7); c.fillStyle = p.tint || "#fbbf24"; c.fill(); c.strokeStyle = "#1a1200"; c.lineWidth = 1.5; c.stroke();
         if (on) {
           c.font = "600 14px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
           var w = c.measureText(p.name).width + 20, x = Math.max(4, Math.min(size - w - 4, q[0] - w / 2)), y = q[1] - 46;
@@ -115,7 +115,7 @@
     function end(ev) {
       if (from && !from.moved && ev.type === "pointerup") {
         var i = at(ev);
-        if (i >= 0) { fly(i, scale); if (sites[i].url) location.hash = sites[i].url; }
+        if (i >= 0) { fly(i, scale); el.dispatchEvent(new CustomEvent("globe:pick", { detail: i })); if (sites[i].url) location.hash = sites[i].url; }
       }
       from = null; canvas.classList.remove("turning");
     }
@@ -130,6 +130,11 @@
       var b = f.querySelector(".tel-turn");
       if (b) b.addEventListener("click", function () { fly(i, scale); if (innerWidth <= 800) canvas.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); });
     });
+
+    // The Astronomy page colors the dots by weather and turns the globe to a chosen site.
+    function tint(t) { sites.forEach(function (p, i) { p.tint = t[i]; }); draw(); }
+    el.addEventListener("globe:show", function (e) { fly(e.detail, 1); });
+    el.addEventListener("globe:tint", function (e) { tint(e.detail); });
 
     new ResizeObserver(resize).observe(canvas);
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(canvas);

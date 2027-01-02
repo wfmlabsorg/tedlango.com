@@ -7,6 +7,8 @@ cover: "/img/photography/observations/NGC281-Ha-T11-2026-12-23-preview.jpg"
 section_card: true
 weight: 0
 navLinks:
+  - label: "Astronomy"
+    url: "/explorations/astronomy/"
   - label: "Gallery"
     url: "/photography/astrophotography/"
   - label: "Telescopes"
