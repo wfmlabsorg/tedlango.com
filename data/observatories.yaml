@@ -1,5 +1,6 @@
 # Where the telescopes are. Telescope pages (`locations`), gallery photos and showcase
-# photos (`site`) refer to these keys. Listed in the order the Telescopes page shows them.
+# photos (`site`) refer to these keys. `camera` is the live view of the whole sky there, shown on the Astronomy page.
+# Listed in the order the Telescopes page shows them.
 - key: siding-spring
   name: "Siding Spring Observatory"
   place: "Coonabarabran, New South Wales, Australia"
@@ -7,6 +8,7 @@
   lat: -31.2733
   lon: 149.0644
   elevation: 1165
+  camera: "https://go.itelescope.net/images/allsky/AllSky_SSO.jpg"
   mpc: "Q62"
   tz: "Australia/Sydney"
   blurb: "The far southern sky passes high overhead here. The Magellanic Clouds and the Carina Nebula, out of sight from most of North America, are easy targets."
@@ -17,6 +19,7 @@
   lat: -30.5264
   lon: -70.8533
   elevation: 1710
+  camera: "https://go.itelescope.net/images/allsky/AllSky_DSC.jpg"
   mpc: "X07"
   tz: "America/Santiago"
   blurb: "Dry, dark foothills of the Andes. My first photo from here showed how steady the air can be."
@@ -27,6 +30,7 @@
   lat: 37.7378
   lon: -113.6975
   elevation: 1570
+  camera: "https://go.itelescope.net/images/allsky/AllSky_UDRO.jpg"
   mpc: "U94"
   tz: "America/Denver"
   blurb: "High desert in southwestern Utah. Several of the telescopes I used in New Mexico in 2014 now work from here."
@@ -37,6 +41,7 @@
   lat: 37.07
   lon: -119.4
   elevation: 1405
+  camera: "https://go.itelescope.net/images/allsky/AllSky_SRO.jpg"
   mpc: "U69"
   tz: "America/Los_Angeles"
   blurb: "In the foothills of the Sierra Nevada, and home to the largest telescope I use in the northern sky."
@@ -57,6 +62,7 @@
   lat: 38.15
   lon: -2.3167
   elevation: 1650
+  camera: "https://go.itelescope.net/images/allsky/AllSky_AC.jpg"
   mpc: "I89"
   tz: "Europe/Madrid"
   blurb: "Mountains in southeastern Spain. Spring nights here are good for the galaxies of the Messier catalog."

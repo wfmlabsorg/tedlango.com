@@ -7,7 +7,7 @@
 {{ $scopes = $scopes | append (dict "id" $p.Params.telescopeId "site" $at "fov" .fov "url" $p.RelPermalink) }}
 {{ end }}{{ end }}{{ end }}
 {{ $live := where site.Data.observatories "key" "in" $inUse }}
-{{ $pins := slice }}{{ range $live }}{{ $pins = $pins | append (dict "key" .key "name" .short "lat" .lat "lon" .lon "tz" .tz) }}{{ end }}
+{{ $pins := slice }}{{ range $live }}{{ $pins = $pins | append (dict "key" .key "name" .short "lat" .lat "lon" .lon "tz" .tz "camera" .camera) }}{{ end }}
 {{ $runs := site.Data.observations }}
 {{ $active := sort (where $runs "processed" "==" nil) "start" }}
 {{ $done := first 6 (sort (where $runs "processed" "!=" nil) "start" "desc") }}
@@ -22,7 +22,7 @@
     <section class="tel-where mc-board" aria-label="Observatories right now">
         <div class="tel-globe" data-sites="{{ $pins | jsonify }}" data-spin="true">
             <canvas role="img" aria-label="Globe showing the {{ len $live }} observatories listed beside it, and which side of the Earth is dark"></canvas>
-            <p class="tel-hint">Drag to turn. The shaded side is in darkness right now.</p>
+            <p class="tel-hint">Drag to turn. Choose a dot to see its sky. The shaded side is in darkness right now.</p>
         </div>
         <div>
             <div class="mc-sites">
@@ -35,8 +35,10 @@
                 </button>
                 {{ end }}
             </div>
+            <div class="mc-open" hidden></div>
             <ul class="mc-key"><li><span class="mc-dot go"></span>Dark with a good sky</li><li><span class="mc-dot wait"></span>Good sky, not dark yet</li><li><span class="mc-dot no"></span>Bad weather</li></ul>
         </div>
+        <svg class="mc-line" aria-hidden="true"><path fill="none"/></svg>
     </section>
 
     <section id="mc-tonight" hidden>

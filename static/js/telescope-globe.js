@@ -69,13 +69,22 @@
         var q = proj([p.lon, p.lat]), on = i === hot || (hot < 0 && !el.dataset.spin && i === 0), k = on ? 6.5 : 5;
         c.beginPath(); c.arc(q[0], q[1], k + 7, 0, 7); c.fillStyle = p.tint || "#fbbf24"; c.globalAlpha = on ? 0.35 : 0.18; c.fill(); c.globalAlpha = 1;
         c.beginPath(); c.arc(q[0], q[1], k, 0, 7); c.fillStyle = p.tint || "#fbbf24"; c.fill(); c.strokeStyle = "#1a1200"; c.lineWidth = 1.5; c.stroke();
+        if (p.note && !on) { // its chance, on the side away from a close neighbor
+          var side = sites.some(function (o) { if (o === p || !front(o)) return false; var z = proj([o.lon, o.lat]); return z[0] > q[0] && Math.hypot(z[0] - q[0], z[1] - q[1]) < 70; }) ? -1 : 1;
+          c.font = "600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"; c.textBaseline = "middle"; c.textAlign = side > 0 ? "left" : "right";
+          c.lineWidth = 3; c.strokeStyle = "rgba(8,12,22,.85)"; c.strokeText(p.note, q[0] + side * 15, q[1]); c.fillStyle = "#fff"; c.fillText(p.note, q[0] + side * 15, q[1]); c.textAlign = "left";
+        }
         if (on) {
           c.font = "600 14px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif";
-          var w = c.measureText(p.name).width + 20, x = Math.max(4, Math.min(size - w - 4, q[0] - w / 2)), y = q[1] - 46;
+          var label = p.name + (p.note ? "  " + p.note : ""), w = c.measureText(label).width + 20, x = Math.max(4, Math.min(size - w - 4, q[0] - w / 2)), y = q[1] - 46;
           c.beginPath(); c.roundRect ? c.roundRect(x, y, w, 28, 6) : c.rect(x, y, w, 28);
-          c.fillStyle = "rgba(8,12,22,.92)"; c.fill(); c.fillStyle = "#fff"; c.textBaseline = "middle"; c.fillText(p.name, x + 10, y + 14.5);
+          c.fillStyle = "rgba(8,12,22,.92)"; c.fill(); c.fillStyle = "#fff"; c.textBaseline = "middle"; c.fillText(label, x + 10, y + 14.5);
         }
       });
+      if (hot >= 0) { // lets the page draw a line from the chosen dot
+        var h = proj([sites[hot].lon, sites[hot].lat]);
+        el.dispatchEvent(new CustomEvent("globe:spot", { detail: { x: h[0], y: h[1], front: front(sites[hot]) } }));
+      }
     }
 
     function fly(i, zoom) {
@@ -132,7 +141,7 @@
     });
 
     // The Astronomy page colors the dots by weather and turns the globe to a chosen site.
-    function tint(t) { sites.forEach(function (p, i) { p.tint = t[i]; }); draw(); }
+    function tint(t) { sites.forEach(function (p, i) { p.tint = t[i].color; p.note = t[i].note; }); draw(); }
     el.addEventListener("globe:show", function (e) { fly(e.detail, 1); });
     el.addEventListener("globe:tint", function (e) { tint(e.detail); });
 
