@@ -1,13 +1,14 @@
 {{ define "head" }}<link rel="stylesheet" href="/css/telescopes.css?v={{ now.Unix }}"><link rel="stylesheet" href="/css/astronomy.css?v={{ now.Unix }}">{{ end }}
 {{ define "main" }}
 {{- /* Telescopes still in service, and the observatories they stand at today */ -}}
-{{ $scopes := slice }}{{ $inUse := slice }}
+{{ $scopes := slice }}{{ $inUse := slice }}{{ $off := slice }}{{ $status := site.Data.telescope_status }}
 {{ with site.GetPage "/photography/telescopes" }}{{ range .Pages.ByWeight }}{{ $p := . }}{{ with (index site.Data.telescopes .Params.telescopeId).now }}
 {{ $at := index $p.Params.locations 0 }}{{ $inUse = $inUse | append $at }}
-{{ $scopes = $scopes | append (dict "id" $p.Params.telescopeId "site" $at "fov" .fov "url" $p.RelPermalink) }}
+{{ if isset $status.offline $p.Params.telescopeId }}{{ $off = $off | append (dict "id" $p.Params.telescopeId "url" $p.RelPermalink "why" (index $status.offline $p.Params.telescopeId)) }}
+{{ else }}{{ $scopes = $scopes | append (dict "id" $p.Params.telescopeId "site" $at "fov" .fov "url" $p.RelPermalink) }}{{ end }}
 {{ end }}{{ end }}{{ end }}
 {{ $live := where site.Data.observatories "key" "in" $inUse }}
-{{ $pins := slice }}{{ range $live }}{{ $pins = $pins | append (dict "key" .key "name" .short "lat" .lat "lon" .lon "tz" .tz) }}{{ end }}
+{{ $pins := slice }}{{ range $live }}{{ $pins = $pins | append (dict "key" .key "name" .short "lat" .lat "lon" .lon "tz" .tz "camera" .camera) }}{{ end }}
 {{ $runs := site.Data.observations }}
 {{ $active := sort (where $runs "processed" "==" nil) "start" }}
 {{ $done := first 6 (sort (where $runs "processed" "!=" nil) "start" "desc") }}
@@ -22,7 +23,7 @@
     <section class="tel-where mc-board" aria-label="Observatories right now">
         <div class="tel-globe" data-sites="{{ $pins | jsonify }}" data-spin="true">
             <canvas role="img" aria-label="Globe showing the {{ len $live }} observatories listed beside it, and which side of the Earth is dark"></canvas>
-            <p class="tel-hint">Drag to turn. The shaded side is in darkness right now.</p>
+            <p class="tel-hint">Drag to turn. Choose a dot to see its sky. The shaded side is in darkness right now.</p>
         </div>
         <div>
             <div class="mc-sites">
@@ -35,8 +36,11 @@
                 </button>
                 {{ end }}
             </div>
-            <ul class="mc-key"><li><span class="mc-dot go"></span>Dark with a good sky</li><li><span class="mc-dot wait"></span>Good sky, not dark yet</li><li><span class="mc-dot no"></span>Bad weather</li></ul>
+            <div class="mc-open" hidden></div>
+            <ul class="mc-key"><li><span class="mc-dot go"></span>Dark with a good sky</li><li><span class="mc-dot wait"></span>Not dark yet, or forecasts disagree</li><li><span class="mc-dot no"></span>Bad weather</li></ul>
+            {{ with $off }}<p class="mc-off">Offline on {{ (time.AsTime $status.asOf).Format "January 2, 2006" }}: {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ .url }}">{{ .id }}</a>{{ with .why }} ({{ . }}){{ end }}{{ end }}.</p>{{ end }}
         </div>
+        <svg class="mc-line" aria-hidden="true"><path fill="none"/></svg>
     </section>
 
     <section id="mc-tonight" hidden>

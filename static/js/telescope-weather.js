@@ -20,19 +20,19 @@
 
   var loading = {};
   function load(sites) {
-    var key = "sky:" + sites.map(function (s) { return s.key; }).join(), old = null;
-    try { old = JSON.parse(sessionStorage.getItem(key)); } catch (e) { /* storage is off */ }
+    var key = "sky2:" + sites.map(function (s) { return s.key; }).join(), old = null;
+    try { old = JSON.parse(localStorage.getItem(key)); } catch (e) { /* storage is off */ }
     if (old && Date.now() - old.at < KEEP) return Promise.resolve(old.data);
     return loading[key] = loading[key] || O.outlook(sites).then(function (data) {
-      try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data: data })); } catch (e) { /* storage is off */ }
+      try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), data: data })); } catch (e) { /* storage is off */ }
       return data;
     });
   }
 
   function nowText(s) {
-    var w = s.weather, sky = s.open ? "good sky" : s.problem === "cloud" ? "too cloudy" : s.problem === "rain" ? "rain or snow" : s.problem === "wind" ? "too windy" : "too damp";
+    var w = s.weather, sky = s.split ? "forecasts disagree" : s.open ? "good sky" : s.problem === "cloud" ? "too cloudy" : s.problem === "rain" ? "rain or snow" : s.problem === "wind" ? "too windy" : "too damp";
     var when = s.dark ? "Dark now" : s.sun > -0.8 ? "Daytime now" : "Twilight now";
-    return { head: when + ", " + sky, rest: "Cloud " + Math.round(w.cloud) + "%, gusts " + Math.round(w.gust) + " km/h, humidity " + Math.round(w.humidity) + "%" };
+    return { head: when + ", " + sky, rest: "Cloud " + (s.split ? Math.round(s.clouds[0]) + "% to " + Math.round(s.clouds[1]) : Math.round(w.cloud)) + "%, gusts " + Math.round(w.gust) + " km/h, humidity " + Math.round(w.humidity) + "%" };
   }
 
   function detail(box, night, tz) {

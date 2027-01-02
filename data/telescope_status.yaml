@@ -1,0 +1,8 @@
+# Telescopes iTelescope lists as offline, read by hand from a screenshot of its Launchpad. Update both parts together.
+# The Astronomy page does not suggest these. An empty reason means the Launchpad gives none.
+asOf: "2027-01-02"
+offline:
+  T10: "calibrating its camera"
+  T17: ""
+  T18: ""
+  T24: "mount repair"

@@ -4,8 +4,11 @@
   var HOUR = 3600000;
   var LIMITS = { cloud: 30, rain: 0.1, gust: 50, humidity: 90 };
   var DARK = -18;
-  var MODELS = "ecmwf_ifs025,gfs025";
-  var RUNS = 82;
+  var MODELS = "ecmwf_ifs025,gfs025,icon_global";
+  var RUNS = 122;
+  var ICON = "icon_global";
+  var NOW_MODELS = ["ecmwf_ifs025", "gfs_global", "icon_global", "jma_gsm"];
+  var SPLIT = 25;
   var VARS = { cloud: "cloud_cover", rain: "precipitation", gust: "wind_gusts_10m", humidity: "relative_humidity_2m" };
   var rad = Math.PI / 180;
   function problem(w) {
@@ -20,6 +23,7 @@
   var where = (s) => `latitude=${s.map((x) => x.lat).join(",")}&longitude=${s.map((x) => x.lon).join(",")}`;
   var list = Object.values(VARS).join(",");
   var nowUrl = (s) => `https://api.open-meteo.com/v1/forecast?${where(s)}&current=${list}&timeformat=unixtime`;
+  var cloudUrl = (s) => `https://api.open-meteo.com/v1/forecast?${where(s)}&hourly=${VARS.cloud}&models=${NOW_MODELS.join(",")}&forecast_hours=1&timeformat=unixtime`;
   var ensembleUrl = (s, pastDays = 0) => `https://ensemble-api.open-meteo.com/v1/ensemble?${where(s)}&hourly=${list}` + `&models=${MODELS}&forecast_days=9&temporal_resolution=hourly_3&timeformat=unixtime${pastDays ? `&past_days=${pastDays}` : ""}`;
   function height(ra, dec, d, lat, lon) {
     const h = (280.46061837 + 360.98564736629 * d + lon) * rad - ra;
@@ -56,12 +60,16 @@
     const d = days(t), [l, b] = moonAt(d);
     return (1 - Math.cos(b) * Math.cos(l - sunLon(d))) / 2;
   }
-  function status(current, site, now) {
-    const weather = { cloud: current[VARS.cloud], rain: current[VARS.rain], gust: current[VARS.gust], humidity: current[VARS.humidity] };
+  function status(current, models, site, now) {
+    if (!models.length || models.some((v) => typeof v !== "number"))
+      throw new Error(`cloud right now is incomplete for ${site.key}`);
+    const c = models.toSorted((a, b) => a - b), low = c[0], high = c[c.length - 1];
+    const weather = { cloud: (c[c.length - 1 >> 1] + c[c.length >> 1]) / 2, rain: current[VARS.rain], gust: current[VARS.gust], humidity: current[VARS.humidity] };
     if (Object.values(weather).some((v) => typeof v !== "number"))
       throw new Error(`current weather is incomplete for ${site.key}`);
-    const sun = sunHeight(now, site.lat, site.lon), p = problem(weather);
-    return { open: p === null, dark: sun < DARK, problem: p, weather, sun };
+    const sun = sunHeight(now, site.lat, site.lon), other = problem({ ...weather, cloud: 0 });
+    const split = !other && low <= LIMITS.cloud && high > LIMITS.cloud && high - low >= SPLIT, p = split ? null : problem(weather);
+    return { open: p === null && !split, dark: sun < DARK, problem: p, split, weather, clouds: [low, high], sun };
   }
   function members(hourly, key0) {
     const out = [];
@@ -71,9 +79,12 @@
       const tail = key.slice(VARS.cloud.length), m = {};
       for (const v of Object.keys(VARS))
         m[v] = hourly[VARS[v] + tail];
+      const icon = tail.includes(ICON);
+      if (icon && m.gust?.every((x) => x === null))
+        m.gust = out.filter((r) => !r.icon)[out.filter((r) => r.icon).length % out.filter((r) => !r.icon).length]?.data.gust;
       if (!Object.values(m).every((s) => s?.some((x) => x !== null)))
         throw new Error(`incomplete forecast run for ${key0}: ${key}`);
-      out.push(m);
+      out.push({ data: m, icon, end: icon ? m.cloud.findLastIndex((x) => x !== null) : Infinity });
     }
     return out;
   }
@@ -81,10 +92,15 @@
     const times = hourly.time.map((t) => t * 1000), runs = members(hourly, site.key);
     if (!runs.length)
       throw new Error(`no usable forecast for ${site.key}`);
+    const ends = new Set(runs.filter((r) => r.icon).map((r) => r.end));
+    if (ends.size > 1 || [...ends].some((e) => times[e] < now + 120 * HOUR))
+      throw new Error(`gap in the forecast for ${site.key}`);
     const steps = times.map((t, i) => {
       const bad = { rain: 0, cloud: 0, wind: 0, humidity: 0 }, clouds = [];
       let ok = 0;
-      for (const r of runs) {
+      for (const { data: r, end } of runs) {
+        if (i > end)
+          continue;
         const w = { cloud: r.cloud[i], rain: r.rain[i], gust: r.gust[i], humidity: r.humidity[i] };
         if (Object.values(w).some((v) => v === null || v === undefined))
           return null;
@@ -96,9 +112,9 @@
           ok++;
       }
       clouds.sort((a, b) => a - b);
-      return { t, chance: ok / runs.length, cloud: clouds[runs.length >> 1], bad };
+      return { t, chance: ok / clouds.length, cloud: clouds[clouds.length >> 1], bad };
     });
-    const end = times.findLastIndex((_, i) => runs.some((r) => Object.values(r).some((s) => s[i] !== null && s[i] !== undefined)));
+    const end = times.findLastIndex((_, i) => runs.some((r) => Object.values(r.data).some((s) => s[i] !== null && s[i] !== undefined)));
     if (end < 1 || steps.slice(0, end + 1).includes(null))
       throw new Error(`gap in the forecast for ${site.key}`);
     const found = new Map;
@@ -153,12 +169,12 @@
     return Array.isArray(j) ? j : [j];
   }
   async function outlook(sites, now = Date.now()) {
-    const [cur, ens] = await Promise.all([get(nowUrl(sites)), get(ensembleUrl(sites))]);
+    const [cur, cloud, ens] = await Promise.all([get(nowUrl(sites)), get(cloudUrl(sites)), get(ensembleUrl(sites))]);
     return sites.map((site, i) => {
       const got = Object.keys(ens[i].hourly).filter((k) => k.startsWith(VARS.cloud)).length;
       if (got !== RUNS)
         throw new Error(`expected ${RUNS} forecast runs for ${site.key}, got ${got}`);
-      return { site, status: status(cur[i].current, site, now), nights: nights(ens[i].hourly, site, now) };
+      return { site, status: status(cur[i].current, NOW_MODELS.map((m) => cloud[i].hourly[`${VARS.cloud}_${m}`]?.[0]), site, now), nights: nights(ens[i].hourly, site, now) };
     });
   }
 

@@ -97,3 +97,4 @@ main{max-width:1240px}
 @media(max-width:800px){.sky-row{grid-template-columns:minmax(0,1fr)}.tel-kit{grid-template-columns:minmax(0,1fr);gap:1.5rem}.tel-pic img{width:auto;max-width:100%;max-height:520px}.tel-where{grid-template-columns:minmax(0,1fr);gap:1.25rem}.tel-globe canvas{max-width:440px;margin:0 auto}}
 @media(max-width:520px){.sky-nights{gap:3px}.sky-night span{font-size:.7rem}.sky-night strong{font-size:.95rem}.sky-detail{padding:.9rem .75rem}.sky-bars li:nth-child(even) .sky-hour{visibility:hidden}.tel-sky{gap:1rem}.tel-sky svg{width:130px}.tel-specsheet div{grid-template-columns:8.5rem 1fr}.tel-side-img{float:none;width:100%;max-width:320px;margin:0 0 1rem}}
 @media(prefers-reduced-motion:reduce){.tel-card img{transition:none}}
+.tel-off{display:inline-block;margin:.5rem 0 0;padding:.4rem .75rem;border-left:3px solid #fbbf24;background:#1b1a14;color:#e8dfc4}
