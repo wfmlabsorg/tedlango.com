@@ -20,7 +20,8 @@ main{max-width:none;padding:0}
 .sc-cap{padding:.9rem 4.5rem 1.2rem;text-align:center;font-size:.95rem}
 .sc-cap strong{font-size:1.1rem}
 .sc-cap p{color:#b5b5b5;margin:.2rem 0}
-.sc-cap a{color:var(--accent-hover)}
+.sc-cap a{color:var(--accent-hover);margin:0 .6rem}
+.sc-cap a[hidden]{display:none}
 .sc-btn{position:absolute;z-index:1;width:48px;height:48px;border:0;border-radius:50%;background:rgba(20,20,20,.65);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
 .sc-btn:hover{background:rgba(70,70,70,.85)}
 .sc-btn:focus-visible{outline:3px solid var(--accent)}
@@ -44,7 +45,7 @@ main{max-width:none;padding:0}
         {{ with .heading }}<h2>{{ . }}</h2>{{ end }}
         <div class="sc-wall{{ if .large }} sc-wall--large{{ end }}">
         {{ end }}
-        <button type="button" class="sc-tile" style="--r:{{ div (float .w) .h | printf "%.4f" | safeCSS }}" data-full="{{ $base }}/{{ .src }}" data-title="{{ .title }}" data-caption="{{ .caption }}" data-link="{{ .link }}">
+        <button type="button" class="sc-tile" style="--r:{{ div (float .w) .h | printf "%.4f" | safeCSS }}" data-full="{{ $base }}/{{ .src }}" data-title="{{ .title }}" data-caption="{{ .caption }}" data-link="{{ .link }}"{{ with .scope }}{{ with site.GetPage (printf "/photography/telescopes/%s" (lower .)) }} data-scope="{{ $p.scope }}" data-scope-url="{{ .RelPermalink }}"{{ end }}{{ end }}>
             <img src="{{ $base }}/thumb/{{ .src }}" alt="{{ .title }}" width="{{ .w }}" height="{{ .h }}"{{ if gt $i 3 }} loading="lazy"{{ end }}>
             <span class="sc-name" aria-hidden="true">{{ .title }}</span>
         </button>
@@ -53,7 +54,7 @@ main{max-width:none;padding:0}
 </article>
 <dialog class="sc-box" aria-label="Photo viewer">
     <img src="data:," alt="">
-    <div class="sc-cap" aria-live="polite"><strong></strong><p></p><a>Learn more</a></div>
+    <div class="sc-cap" aria-live="polite"><strong></strong><p></p><a class="sc-learn">Learn more</a><a class="sc-scope"></a></div>
     <button type="button" class="sc-btn sc-prev" aria-label="Previous photo">&#8249;</button>
     <button type="button" autofocus class="sc-btn sc-next" aria-label="Next photo">&#8250;</button>
     <button type="button" class="sc-btn sc-close" aria-label="Close">&times;</button>
@@ -61,13 +62,14 @@ main{max-width:none;padding:0}
 <script>
 (function () {
     var tiles = Array.from(document.querySelectorAll('.sc-tile')), box = document.querySelector('.sc-box');
-    var img = box.querySelector('img'), name = box.querySelector('strong'), cap = box.querySelector('p'), link = box.querySelector('a');
+    var img = box.querySelector('img'), name = box.querySelector('strong'), cap = box.querySelector('p'), link = box.querySelector('.sc-learn'), scope = box.querySelector('.sc-scope');
     var at = 0, x0 = null;
     function show(i) {
         at = (i + tiles.length) % tiles.length;
         var d = tiles[at].dataset;
         img.src = d.full; img.alt = d.title; name.textContent = d.title; cap.textContent = d.caption;
         link.href = d.link; link.hidden = !d.link;
+        scope.hidden = !d.scope; if (d.scope) { scope.href = d.scopeUrl; scope.textContent = 'See telescope ' + d.scope + ' and where it is'; }
         var out = /^https?:/.test(d.link); link.target = out ? '_blank' : ''; link.rel = out ? 'noopener' : '';
         new Image().src = tiles[(at + 1) % tiles.length].dataset.full;
     }
