@@ -1456,6 +1456,10 @@ h4.chat-h {
     color: var(--accent);
 }
 
+.gallery-link + .gallery-link {
+    margin-left: 0.9rem;
+}
+
 /* Lightbox */
 .lightbox {
     display: none;

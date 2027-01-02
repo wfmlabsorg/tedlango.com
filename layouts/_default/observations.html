@@ -21,7 +21,7 @@
                 <p>{{ .why }}</p>
                 <dl>
                     <dt>When</dt><dd><time datetime="{{ .start }}">{{ (time.AsTime .start).Format "Jan 2, 2006, 15:04" }} UTC</time></dd>
-                    <dt>Telescope</dt><dd>{{ .scope }}, {{ .telescope }}</dd>
+                    <dt>Telescope</dt><dd>{{ $r := . }}{{ with site.GetPage (printf "/photography/telescopes/%s" (lower .scope)) }}<a href="{{ .RelPermalink }}">{{ $r.scope }}, {{ $r.telescope }}</a>{{ else }}{{ .scope }}, {{ .telescope }}{{ end }}</dd>
                     <dt>Site</dt><dd>{{ .site }}</dd>
                     <dt>Filters</dt><dd>{{ delimit .filters ", " }}</dd>
                     <dt>Exposures</dt><dd>{{ .exposure }} ({{ .minutes }} min)</dd>
@@ -43,7 +43,7 @@
                 {{ with .learned }}<p>{{ . }}</p>{{ end }}
                 <dl>
                     <dt>Shot</dt><dd><time datetime="{{ .start }}">{{ (time.AsTime .start).Format "Jan 2, 2006, 15:04" }} UTC</time></dd>
-                    <dt>Telescope</dt><dd>{{ .scope }}, {{ .telescope }}</dd>
+                    <dt>Telescope</dt><dd>{{ $r := . }}{{ with site.GetPage (printf "/photography/telescopes/%s" (lower .scope)) }}<a href="{{ .RelPermalink }}">{{ $r.scope }}, {{ $r.telescope }}</a>{{ else }}{{ .scope }}, {{ .telescope }}{{ end }}</dd>
                     <dt>Site</dt><dd>{{ .site }}</dd>
                     <dt>Filters</dt><dd>{{ delimit .filters ", " }}</dd>
                     <dt>Exposures</dt><dd>{{ .exposure }} ({{ .minutes }} min)</dd>

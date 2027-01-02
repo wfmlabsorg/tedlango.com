@@ -1,0 +1,62 @@
+# Where the telescopes are. Telescope pages (`locations`), gallery photos and showcase
+# photos (`site`) refer to these keys. Listed in the order the Telescopes page shows them.
+- key: siding-spring
+  name: "Siding Spring Observatory"
+  place: "Coonabarabran, New South Wales, Australia"
+  short: "Siding Spring, Australia"
+  lat: -31.2733
+  lon: 149.0644
+  elevation: 1165
+  mpc: "Q62"
+  tz: "Australia/Sydney"
+  blurb: "The far southern sky passes high overhead here. The Magellanic Clouds and the Carina Nebula, out of sight from most of North America, are easy targets."
+- key: rio-hurtado
+  name: "Deep Sky Chile"
+  place: "Río Hurtado Valley, Chile"
+  short: "Río Hurtado, Chile"
+  lat: -30.5264
+  lon: -70.8533
+  elevation: 1710
+  mpc: "X07"
+  tz: "America/Santiago"
+  blurb: "Dry, dark foothills of the Andes. My first photo from here showed how steady the air can be."
+- key: utah
+  name: "Utah Desert Remote Observatory"
+  place: "Beryl Junction, Utah, USA"
+  short: "Utah, USA"
+  lat: 37.7378
+  lon: -113.6975
+  elevation: 1570
+  mpc: "U94"
+  tz: "America/Denver"
+  blurb: "High desert in southwestern Utah. Several of the telescopes I used in New Mexico in 2014 now work from here."
+- key: california
+  name: "Sierra Remote Observatory"
+  place: "Auberry, California, USA"
+  short: "California, USA"
+  lat: 37.07
+  lon: -119.4
+  elevation: 1405
+  mpc: "U69"
+  tz: "America/Los_Angeles"
+  blurb: "In the foothills of the Sierra Nevada, and home to the largest telescope I use in the northern sky."
+- key: new-mexico
+  name: "New Mexico Skies Observatory"
+  place: "Mayhill, New Mexico, USA"
+  short: "New Mexico, USA"
+  lat: 32.9
+  lon: -105.5167
+  elevation: 2225
+  mpc: "H06"
+  tz: "America/Denver"
+  blurb: "High in the Sacramento Mountains, and where I took many of my photos in 2014."
+- key: nerpio
+  name: "AstroCamp Observatory"
+  place: "Nerpio, Spain"
+  short: "Nerpio, Spain"
+  lat: 38.15
+  lon: -2.3167
+  elevation: 1650
+  mpc: "I89"
+  tz: "Europe/Madrid"
+  blurb: "Mountains in southeastern Spain. Spring nights here are good for the galaxies of the Messier catalog."

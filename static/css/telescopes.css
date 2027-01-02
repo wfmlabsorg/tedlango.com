@@ -1,0 +1,58 @@
+/* Telescope pages: globe, observatory facts, photo wall. */
+main{max-width:1240px}
+.tel-page h2{font-size:1.5rem;margin:0 0 .4rem}
+.tel-page section,.tel-near{margin-bottom:3.5rem}
+.tel-top{margin-bottom:1.5rem}
+.tel-top h1{font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:-.02em;line-height:1.15}
+.tel-badge{color:#fbbf24}
+.tel-lede{color:#a8a8a8;font-size:1.1rem;max-width:42rem;margin-top:.5rem}
+.tel-crumb{font-size:.9rem;margin-bottom:.5rem}
+.tel-place{color:#a8a8a8;margin-bottom:.75rem}
+.tel-where{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+.tel-globe{position:relative}
+.tel-globe canvas{display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:pan-y}
+.tel-globe canvas.turning{cursor:grabbing}
+.tel-hint{text-align:center;font-size:.8rem;color:#a8a8a8}
+.tel-fact+.tel-fact{margin-top:1.75rem;padding-top:1.75rem;border-top:1px solid var(--border)}
+.tel-fact h2 a{color:var(--text)}
+.tel-fact h2 a:hover{color:var(--accent-hover)}
+.tel-era{color:#fbbf24;font-size:.85rem;font-weight:600}
+.tel-now{display:inline-block;padding:.3rem .8rem;border-radius:99px;background:#142036;color:#cfe0ff;font-size:.9rem;margin-bottom:.9rem}
+.tel-now[hidden]{display:none}
+.tel-now.day{background:#33280d;color:#fde29a}
+.tel-fact dl{display:flex;flex-wrap:wrap;gap:.75rem 2rem;margin:1rem 0}
+.tel-fact dt{font-size:.8rem;color:#a8a8a8}
+.tel-actions{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center;font-size:.9rem}
+.tel-turn{font:inherit;color:var(--text);background:var(--bg-secondary);border:1px solid #3a3a3a;border-radius:4px;padding:.35rem .8rem;cursor:pointer}
+.tel-turn:hover{border-color:var(--accent)}
+.tel-page .reference-nav{flex-wrap:wrap}
+.tel-sites{display:grid}
+.tel-sites a{display:block;padding:.8rem 1rem;border-bottom:1px solid var(--border);color:var(--text);transition:background .2s}
+.tel-sites a:last-child{border-bottom:0}
+.tel-sites a:hover,.tel-sites a:focus-visible,.tel-sites a.on{background:#151d2b}
+.tel-sites strong,.tel-sites span,.tel-sites small{display:block}
+.tel-sites span,.tel-sites small{color:#a8a8a8;font-size:.875rem}
+.tel-site{scroll-margin-top:90px}
+.tel-site>p:not(.tel-place){max-width:42rem}
+.tel-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;margin-top:1.25rem}
+.tel-card{position:relative;display:block;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#111;color:#fff}
+.tel-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.tel-card:hover img{transform:scale(1.04)}
+.tel-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.tel-card:focus-visible,.tel-open:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.tel-card-text{position:absolute;inset:auto 0 0;padding:3rem 1rem .8rem;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+.tel-card-text strong,.tel-card-text span{display:block}
+.tel-card-text b{color:#fbbf24}
+.tel-card-text span{font-size:.85rem;color:#d0d0d0}
+.tel-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-top:1.1rem}
+.tel-wall .gallery-item:first-child{grid-column:1/-1}
+.tel-wall .gallery-item:first-child img{aspect-ratio:auto;max-height:78vh;object-fit:contain;background:#000}
+.tel-wall .gallery-item:first-child figcaption strong{font-size:1.1rem}
+.tel-wall .gallery-item:first-child figcaption p{font-size:.95rem;display:block;max-width:60rem}
+.tel-specs .telescope-detail h2{font-size:1.15rem;margin-top:1.25rem}
+.tel-specs::after{content:"";display:block;clear:both}
+.tel-side-img{float:right;width:min(280px,42%);border-radius:6px;margin:.25rem 0 1rem 1.5rem}
+.tel-about{color:#a8a8a8;max-width:46rem}
+@media(max-width:800px){.tel-where{grid-template-columns:minmax(0,1fr);gap:1.25rem}.tel-globe canvas{max-width:440px;margin:0 auto}}
+@media(max-width:520px){.tel-side-img{float:none;width:100%;max-width:320px;margin:0 0 1rem}}
+@media(prefers-reduced-motion:reduce){.tel-card img{transition:none}}

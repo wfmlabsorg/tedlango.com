@@ -1,0 +1,91 @@
+{{ define "head" }}<link rel="stylesheet" href="/css/telescopes.css?v={{ now.Unix }}">{{ end }}
+{{ define "main" }}
+{{ $id := .Params.telescopeId }}
+{{ $sites := slice }}{{ $pins := slice }}
+{{ range .Params.locations }}{{ range where site.Data.observatories "key" . }}{{ $sites = $sites | append . }}{{ $pins = $pins | append (dict "key" .key "name" .short "lat" .lat "lon" .lon) }}{{ end }}{{ end }}
+{{ $moved := gt (len $sites) 1 }}
+{{ $photos := partial "telescopes/photos.html" (dict "scope" $id) }}
+{{ $messier := slice }}{{ with site.GetPage "/photography/messier-catalog" }}{{ $messier = where .Pages.ByWeight "Params.telescope" $id }}{{ end }}
+<article class="tel-page">
+    <header class="tel-top">
+        <p class="tel-crumb"><a href="/photography/telescopes/">All telescopes</a></p>
+        <h1><span class="tel-badge">{{ $id }}</span> {{ .Params.telescopeName }}</h1>
+        {{ with .Description }}<p class="tel-lede">{{ . }}</p>{{ end }}
+    </header>
+
+    <section class="tel-where" aria-label="Where it is">
+        <div class="tel-globe" data-sites="{{ $pins | jsonify }}">
+            <canvas role="img" aria-label="Globe showing {{ range $i, $s := $sites }}{{ if $i }} and {{ end }}{{ $s.place }}{{ end }}"></canvas>
+            <p class="tel-hint">Drag to turn. The shaded side is in darkness right now.</p>
+        </div>
+        <div class="tel-facts">
+            {{ range $i, $s := $sites }}
+            <div class="tel-fact" data-site="{{ $i }}" data-lat="{{ .lat }}" data-lon="{{ .lon }}" data-tz="{{ .tz }}">
+                {{ if $moved }}<p class="tel-era">{{ if $i }}Where it was in 2014{{ else }}Where it is now{{ end }}</p>{{ end }}
+                <h2><a href="/photography/telescopes/#{{ .key }}">{{ .name }}</a></h2>
+                <p class="tel-place">{{ .place }}</p>
+                <p class="tel-now" hidden></p>
+                <p>{{ .blurb }}</p>
+                <dl>
+                    <div><dt>Coordinates</dt><dd>{{ partial "telescopes/coords.html" . }}</dd></div>
+                    <div><dt>Elevation</dt><dd>{{ lang.FormatNumber 0 .elevation }} m</dd></div>
+                    <div><dt>Observatory code</dt><dd>{{ .mpc }}</dd></div>
+                </dl>
+                <p class="tel-actions">{{ if $moved }}<button type="button" class="tel-turn">Show on the globe</button>{{ end }}<a href="https://www.google.com/maps?q={{ .lat }},{{ .lon }}&amp;t=k&amp;z=14" target="_blank" rel="noopener">See it from above on Google Maps</a></p>
+            </div>
+            {{ end }}
+        </div>
+    </section>
+
+    {{ with $photos }}
+    <section class="tel-photos">
+        <h2>{{ if gt (len .) 1 }}My best photos from {{ $id }}{{ else }}My photo from {{ $id }}{{ end }}</h2>
+        <div class="tel-wall{{ if eq (len .) 1 }} tel-wall--one{{ end }}">
+            {{ range $i, $p := . }}
+            <figure class="gallery-item" data-full="{{ .full }}">
+                <button type="button" class="tel-open" aria-label="Enlarge {{ .title }}"><img src="{{ if $i }}{{ .thumb }}{{ else }}{{ .full }}{{ end }}" alt="{{ .title }}"{{ if $i }} loading="lazy"{{ end }}></button>
+                <figcaption>
+                    <strong>{{ .title }}</strong>
+                    {{ with .caption }}<p>{{ . }}</p>{{ end }}
+                    {{ with .link }}<a href="{{ . }}" target="_blank" rel="noopener" class="gallery-link">Learn more</a>{{ end }}
+                </figcaption>
+            </figure>
+            {{ end }}
+        </div>
+    </section>
+    {{ end }}
+
+    {{ with $messier }}
+    <section class="tel-messier">
+        <h2>In my Messier catalog</h2>
+        <div class="messier-grid">
+            {{ range . }}
+            <a href="{{ .RelPermalink }}" class="messier-card">
+                {{ with .Params.image }}<img src="{{ replace . "/messier/" "/messier/thumbs/" }}" alt="" class="messier-thumb" loading="lazy">{{ end }}
+                <div class="messier-card-info"><strong>{{ .Title }}</strong><span class="messier-type">{{ .Params.objectType }}</span></div>
+            </a>
+            {{ end }}
+        </div>
+    </section>
+    {{ end }}
+
+    <section class="tel-specs article-content">
+        <h2>The telescope</h2>
+        {{ with .Params.specsYear }}<p class="tel-place">Details as they were in {{ . }}.</p>{{ end }}
+        {{ with .Params.image }}<img src="{{ . }}" alt="The {{ $.Params.telescopeName }}, {{ $id }}" loading="lazy" class="tel-side-img">{{ end }}
+        {{ .Content }}
+        {{ with .Params.minElevation }}<div class="spec-grid"><div class="spec-item"><strong>Lowest target height</strong><span>{{ . }}</span></div></div>{{ end }}
+    </section>
+
+    {{ $here := index $sites 0 }}
+    {{ $near := slice }}{{ range .CurrentSection.Pages.ByWeight }}{{ if and (ne .RelPermalink $.RelPermalink) (in .Params.locations $here.key) }}{{ $near = $near | append . }}{{ end }}{{ end }}
+    {{ with $near }}
+    <div class="tel-near" role="navigation" aria-label="Other telescopes">
+        <h2>Also at {{ $here.short }}</h2>
+        <div class="reference-nav">{{ range . }}<a href="{{ .RelPermalink }}"><b>{{ .Params.telescopeId }}</b> {{ .Params.telescopeName }}</a>{{ end }}</div>
+    </div>
+    {{ end }}
+</article>
+{{ if $photos }}{{ partial "photo-lightbox.html" . }}{{ end }}
+{{ partial "telescopes/globe-scripts.html" . }}
+{{ end }}

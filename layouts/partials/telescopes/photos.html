@@ -1,0 +1,16 @@
+{{- /* Gallery photos taken with one telescope, in gallery order. Pass dict "scope" "T73" and, to limit it to one place, "site" "utah". */ -}}
+{{- $out := slice -}}{{- $best := slice -}}
+{{- with site.GetPage "/photography/astrophotography" -}}
+  {{- $base := .Params.imageBase -}}
+  {{- range .Params.images -}}
+    {{- if and (eq .scope $.scope) (or (not $.site) (eq .site $.site)) -}}
+      {{- $full := printf "%s/%s" $base .src -}}
+      {{- $thumb := printf "%s/thumb/%s" $base .src -}}
+      {{- if not (fileExists (printf "static%s" $thumb)) -}}{{- $thumb = $full -}}{{- end -}}
+      {{- $d := dict "full" $full "thumb" $thumb "title" .title "caption" .caption "link" .link "site" .site -}}
+      {{- if .best -}}{{- $best = $best | append $d -}}{{- else -}}{{- $out = $out | append $d -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $out -}}{{- $best = $best | append . -}}{{- end -}}
+{{- return $best -}}

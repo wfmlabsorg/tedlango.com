@@ -17,6 +17,7 @@ imageBase: "/img/photography/showcase"
 # the same name, and edit the entry here. w and h are the size of the large file.
 # `heading` on a photo starts a new section there; `large: true` beside it makes
 # that section's photos bigger.
+# `scope` and `site` link a space photo to its telescope page (see astrophotography.md).
 # `home: true` also shows the photo on the home page; four looks best.
 images:
   - src: "andean-cock-of-the-rock.jpg"
@@ -83,36 +84,48 @@ images:
     title: "Carina Nebula, Wide Field"
     caption: "The whole nebula, in a view about five full moons wide. Sulfur, hydrogen and oxygen light mapped to orange and teal. Remote telescope, Australia, December 2026."
     link: "https://en.wikipedia.org/wiki/Carina_Nebula"
+    scope: "T10"
+    site: "siding-spring"
     w: 2200
     h: 2200
   - src: "statue-of-liberty-nebula.jpg"
     title: "Statue of Liberty Nebula"
     caption: "Loops of glowing gas around a shape like the statue, torch raised, with the star cluster NGC 3603 at left. Sulfur, hydrogen and oxygen light mapped to gold and pale blue. Remote telescope, Australia, December 2026."
     link: "https://en.wikipedia.org/wiki/NGC_3576"
+    scope: "T59"
+    site: "siding-spring"
     w: 1966
     h: 1984
   - src: "great-barred-spiral-galaxy.jpg"
     title: "Great Barred Spiral Galaxy"
     caption: "A whole galaxy, NGC 1365 in Fornax, with a golden bar at its center, blue star clusters along its arms and pink clouds where stars are forming. Natural color. Remote telescope, Australia, January 2027."
     link: "https://en.wikipedia.org/wiki/NGC_1365"
+    scope: "T30"
+    site: "siding-spring"
     w: 1480
     h: 1110
   - src: "orion-nebula.jpg"
     title: "Orion Nebula"
     caption: "The nearest large star-forming region, with the four Trapezium stars at its heart and the smaller M43 above. Remote telescope, Australia, December 2026."
     link: "https://en.wikipedia.org/wiki/Orion_Nebula"
+    scope: "T32"
+    site: "siding-spring"
     w: 2200
     h: 1459
   - src: "carina-nebula-center.jpg"
     title: "Carina Nebula, Bright Center"
     caption: "Dark lanes of dust around the brightest gas, from the same wide-field image. Remote telescope, Australia, December 2026."
     link: "https://en.wikipedia.org/wiki/Carina_Nebula"
+    scope: "T10"
+    site: "siding-spring"
     w: 1800
     h: 1200
   - src: "carina-nebula.jpg"
     title: "Carina Nebula, the Keyhole"
     caption: "The heart of the nebula, with the Keyhole and the star Eta Carinae. Sulfur, hydrogen and oxygen light mapped to gold and teal. Remote telescope, Australia, December 2026."
     link: "https://en.wikipedia.org/wiki/Carina_Nebula"
+    scope: "T32"
+    site: "siding-spring"
     w: 2200
     h: 1456
   - src: "pacman-nebula.jpg"
@@ -120,24 +133,40 @@ images:
     title: "Pacman Nebula"
     caption: "A star-forming cloud with a dark lane of dust for a mouth. Sulfur, hydrogen and oxygen light mapped to gold and teal. Remote telescope, Utah, December 2026."
     link: "https://en.wikipedia.org/wiki/NGC_281"
+    scope: "T11"
+    site: "utah"
     w: 2200
     h: 1491
   - src: "rosette-nebula.jpg"
     title: "Rosette Nebula"
     caption: "A cluster of young stars inside the cloud that made them. Remote telescope, New Mexico, March 2014."
     link: "https://en.wikipedia.org/wiki/Rosette_Nebula"
+    scope: "T14"
+    site: "new-mexico"
     w: 954
     h: 768
-  - src: "pleiades.jpg"
-    title: "Pleiades"
-    caption: "The Seven Sisters. Remote telescope, New Mexico, January 2014."
-    link: "https://en.wikipedia.org/wiki/Pleiades"
-    w: 832
-    h: 768
+  - src: "colliding-galaxies.jpg"
+    title: "Colliding Galaxies"
+    caption: "Two spiral galaxies, NGC 2207 and IC 2163, in the middle of a collision. The larger one's pull has stretched the smaller one into a long tail. Natural color. Remote telescope, Chile, January 2027."
+    link: "https://en.wikipedia.org/wiki/NGC_2207_and_IC_2163"
+    scope: "T73"
+    site: "rio-hurtado"
+    w: 1200
+    h: 900
+  - src: "large-magellanic-cloud.jpg"
+    title: "Large Magellanic Cloud"
+    caption: "A small galaxy next to our own, with the Tarantula Nebula at left, the long bar of older stars, blue star clusters and dozens of pink star-forming clouds. Remote telescope, Australia, January 2027."
+    link: "https://en.wikipedia.org/wiki/Large_Magellanic_Cloud"
+    scope: "T8"
+    site: "siding-spring"
+    w: 2008
+    h: 2008
   - src: "tarantula-nebula.jpg"
     title: "Tarantula Nebula"
     caption: "A giant star-forming region in the Large Magellanic Cloud, a neighboring galaxy. Sulfur, hydrogen and oxygen light mapped to orange and teal. Remote telescope, Australia, December 2026."
     link: "https://en.wikipedia.org/wiki/Tarantula_Nebula"
+    scope: "T33"
+    site: "siding-spring"
     w: 1928
     h: 1928
 ---
