@@ -17,10 +17,11 @@ line:
   - { name: "Evaline Jennings", years: "about 1842 – about 1929", grade: likely, note: "Daughter of Charlotte and Joseph Jennings. She married [Calvin Barnum](/explorations/ancestry/pt-barnum/)." }
   - { name: "Ida Mae Barnum", years: "1874–1959", grade: proven, note: "My great-grandmother." }
 next:
-  - "The rest of the 1800 census for the town of Hebron, Washington County, New York, to confirm or kill Ridlon's report of a Rowland Soule there. It is free, and it is the cheapest test of anything on this page."
-  - "Washington County, New York probate and deeds, 1800–1825, at Fort Edward. If Rowland died at Hebron, his estate is there and has never been searched, and a distribution or an heirs' quitclaim naming “Elizabeth, wife of Stephen Husted” would end the question outright."
-  - "Whether Stephen and Elizabeth Husted themselves appear in Washington County between 1798 and 1810. A young couple following her father north would explain the whole shape of this."
-  - "*State Papers of Vermont*, volume 6, on confiscated estates — the one place Rowland's supposed Loyalism might be documented rather than remembered."
+  - "Wills, administrations and deeds in Washington County, New York, 1810–1830, at Fort Edward, for Rowland, Thomas and John Soule. Never searched by anyone. A distribution or an heirs' conveyance naming “Elizabeth, wife of Stephen Husted” would end the question, whether it came from her father's papers or her brother's."
+  - "The 1810 census of Stanford, Dutchess County — the town where she married. It is not on the microfilm reel that archive.org holds, so it has to come from elsewhere, and it is the cheapest test of whether Stephen Husted had left Dutchess County at all by then."
+  - "Oblong Monthly Meeting's register, the one Quaker meeting in the area not yet searched. Hinshaw's volume 3 covers it and archive.org will only lend it."
+  - "*Mayflower Families in Progress: George Soule*, fifth and sixth generations, part 3."
+  - "*State Papers of Vermont*, volume 6, on confiscated estates — the one place Rowland's supposed Loyalism might be documented rather than remembered. It is a lending-only volume and cannot be read online."
   - "The will of Nathan Soule, proved in Dutchess County in May 1806. It is the only Soule will in the whole county before 1814, and Nathan was Rowland's next-door neighbour on the 1790 census page."
   - "Oblong Monthly Meeting's register, the one Quaker meeting in the area not yet searched. Hinshaw's volume 3 covers it and archive.org will only lend it."
   - "*Mayflower Families in Progress: George Soule*, fifth and sixth generations, part 3."
@@ -32,6 +33,7 @@ sources:
   - "[Charlotte Husted, mother of Eveline](https://detourthroughhistory.blogspot.com/2010/11/charlotte-husted-mother-of-eveline.html), a family-history blog that quotes census and death records."
   - "[*Heads of Families at the First Census: Dutchess County*](https://archive.org/details/1790firstfederal00brow), p. 92, and [*Vermont*](https://archive.org/details/headsoffamiliesavt00unit), p. 26."
   - "[*Index of Wills of Dutchess County*, vol. 1](https://archive.org/details/indexofwillsofdu01barb), p. 20."
+  - "1800 and 1810 censuses of the town of Hebron, Washington County, New York, read in full on the original film."
   - "[*Quaker Marriage Intentions and Marriages*](https://archive.org/details/quakermarriagein00fros), Nine Partners Monthly Meeting, for Rowland Soule's marriage and disownment."
   - "G. T. Ridlon, *Contributions to the History of the Soule Family*, vol. 2."
 ---
@@ -84,13 +86,39 @@ The Loyalism, which is the part of this story I liked best, looks thinner than i
 
 If he is ours, that branch of my family lost everything for the King. I would like that to be true and I can't show that it is.
 
-## Where this goes next: Hebron
+## Hebron, and a third mistake of Ridlon's
 
-Ridlon's own abstract of the 1800 census puts a **Rowland Soule at Hebron, in Washington County, New York** — and says elsewhere that Rowland the first "is supposed to have lived in Washington and Hebron." That has never been followed up by anybody.
+Ridlon prints a list of Soule households headed **"Census of 1800,"** and one line of it reads *Rowland Soule, Hebron Town*, in Washington County, New York. He says elsewhere that Rowland the first "is supposed to have lived in Washington and Hebron." Nobody had ever followed it up, and when I first read it I thought it was the best lead on the page.
 
-It is the right place to look for two reasons. If he died at Hebron rather than in Vermont, his estate is in the Washington County Surrogate's Court at Fort Edward, and nobody has ever searched it. And unlike a Vermont estate, **that one could name Elizabeth.**
+The whole Hebron return for 1800 has now been read, from the page where the town begins to the page where its totals are struck. **There is no Soule in it of any forename or spelling.** The nearest things on those pages are a Rowland Carpenter and a Rowland Williams, which is very likely how the error was made in the first place.
 
-There is a version of this story that would explain everything at once: a young couple married at Bangall in 1798 following her father north into Washington County, which is on the way to Elba, where Stephen is found in 1830. That is a guess. It is also a guess that a free census page can test.
+But a Rowland Soule *is* at Hebron — in **1810**. And so is a Thomas Soale on the next page, and a John Soule up at Thurman, which matches another line of the same list. Two of the list's four entries check out against the original film, in the wrong year.
+
+**Ridlon's "Census of 1800" is an abstract of the 1810 census.** That is the third error I have caught in him on this one family, after conflating the two Rowlands and after announcing a chapter on "The Soules of Hebron, New York" that he never wrote. He is the principal published authority on this family, and very little of what he says can be taken on trust.
+
+## What the Hebron household actually says
+
+Here is why the year matters so much, and it is not good news for the simple version of this story.
+
+The 1810 census records ages in brackets. The Rowland Soale at Hebron is in the **26-to-44** column — so he was born somewhere between 1766 and 1784. With him are two boys under ten, a girl under ten, and a woman of his own age. Nobody in the household is 45 or over.
+
+Rowland the first, born in 1733, would have been **seventy-seven** in 1810. He cannot be the man on that page.
+
+So the Hebron Rowland belongs to the younger generation. He is consistent with Rowland the second, though nothing on the page says so, and a man with three children under ten in 1810 sits a little awkwardly beside a son old enough to be remembered by an adult granddaughter. There may well be a third Rowland. That identification stays unproven.
+
+## Why Hebron is still worth pursuing, for a different reason
+
+The lead survives, but it is pointing at something other than what I thought.
+
+If the Hebron man is Rowland the second, he is not Elizabeth's father. **He is her brother** — and that is nearly as useful. When a man of that generation sold land or died intestate, the deed or the distribution named his brothers and sisters. An heirs' conveyance from the children of Rowland the first would list them all, married daughters under their husbands' names. A Washington County record reading *"Elizabeth, wife of Stephen Husted"* would settle this question whether it came from her father's papers or her brother's.
+
+Nobody has ever searched the Washington County Surrogate's Court at Fort Edward, or the county's deed indexes, for any of these three Soules. That is where this now goes.
+
+## Rowland the first simply stops
+
+It should be said plainly. After the Dutchess census of 1790 — and it is still undetermined whether even that household is his rather than his son's — there is no further trace of the man born in 1733. No death date. No place. No will, no administration, no deed, no Loyalist claim, and nothing in the Vermont confiscated-estate papers, which turn out to be unreadable online anyway.
+
+A man can vanish from the record like that without anything being wrong. But it does mean the case for him as Elizabeth's father still rests on one census household in the right town at the right time, and on nothing else.
 
 ## The tree that fell
 
