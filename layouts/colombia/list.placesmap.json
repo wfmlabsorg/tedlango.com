@@ -2,7 +2,7 @@
 {{- $cats := dict -}}
 {{- range site.Data.places.categories -}}{{- $cats = merge $cats (dict .key .) -}}{{- end -}}
 {{- $features := slice -}}
-{{- range .RegularPagesRecursive -}}
+{{- range where .RegularPagesRecursive "Type" "colombia" -}}
   {{- $geo := .Params.geo -}}
   {{- if and $geo (isset $geo "lat") (isset $geo "lng") -}}
     {{- $cat := index $cats (.Params.category | default "") -}}

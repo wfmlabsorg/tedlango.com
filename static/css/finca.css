@@ -1,0 +1,73 @@
+/* The finca section: planner, before-and-after sliders, 3D model viewer. */
+main:has(.fin) { max-width: none; padding: 0; }
+.fin { max-width: 1160px; margin: 0 auto; padding: 7rem 1.5rem 4rem; }
+.fin h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin-bottom: .75rem; }
+.fin h2 { font-size: 1.35rem; margin: 0 0 .5rem; }
+.fin-back { display: inline-block; font-size: .9rem; margin-bottom: 1.25rem; }
+.fin-lead { max-width: 65ch; color: #b5b5b5; }
+.fin-lead p + p { margin-top: 1rem; }
+.fin-note { color: #9a9a9a; font-size: .9rem; max-width: 70ch; }
+.fin-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem; margin: 2.5rem 0; }
+.fin-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg-secondary); color: var(--text); transition: border-color .2s, transform .2s; }
+.fin-card:hover, .fin-card:focus-visible { border-color: #7fca5b; color: var(--text); transform: translateY(-3px); }
+.fin-card img { display: block; width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+.fin-card div { padding: 1rem 1.1rem 1.25rem; }
+.fin-card p { color: #a5a5a5; font-size: .92rem; }
+
+/* 3D stage */
+.stage { position: relative; height: min(68vh, 640px); min-height: 380px; border-radius: 14px; overflow: hidden; background: #b9d3dc; }
+.stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline-offset: -3px; }
+.stage.moving canvas { cursor: move; }
+.stage-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; color: #17301c; }
+.stage-tip { position: absolute; left: .75rem; bottom: .75rem; margin: 0; background: rgba(8,16,10,.78); color: #eef5ea; font-size: .82rem; padding: .3rem .65rem; border-radius: 6px; pointer-events: none; }
+.plan-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.5rem 0 .75rem; }
+.plan-bar button, .plan-side button { font: inherit; font-size: .9rem; min-height: 40px; padding: .35rem .9rem; border-radius: 8px; border: 1px solid #333; background: #161616; color: var(--text); cursor: pointer; }
+.plan-bar button:hover, .plan-side button:hover { border-color: #7fca5b; }
+.plan-bar button[aria-pressed="true"], .plan-beds button[aria-pressed="true"] { background: #24401d; border-color: #7fca5b; color: #fff; }
+.plan-bar button:disabled, .plan-side button:disabled { opacity: .45; cursor: default; }
+.plan-bar .gap { flex: 1; }
+.plan-time { display: grid; grid-template-columns: auto 1fr auto; gap: .9rem; align-items: center; margin: 1rem 0 1.5rem; }
+.plan-time button { font: inherit; min-height: 40px; min-width: 84px; border-radius: 8px; border: 1px solid #7fca5b; background: #24401d; color: #fff; cursor: pointer; }
+.plan-time input { width: 100%; accent-color: #7fca5b; }
+.plan-time output { min-width: 13ch; text-align: right; font-variant-numeric: tabular-nums; }
+.plan-side { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.plan-beds { display: flex; flex-wrap: wrap; gap: .4rem; margin: .75rem 0 1rem; }
+.plan-beds button { display: inline-flex; gap: .45rem; align-items: center; padding: .2rem .7rem; }
+.plan-beds i, .plan-rot i { width: .7rem; height: .7rem; border-radius: 50%; display: inline-block; flex: none; }
+.plan-rot { list-style: none; margin: .75rem 0 1rem; padding: 0; }
+.plan-rot li { display: flex; gap: .6rem; align-items: center; padding: .4rem .6rem; border-radius: 6px; }
+.plan-rot li.on { background: #1b2a17; }
+.plan-rot span { color: #9a9a9a; min-width: 9ch; font-size: .88rem; }
+.plan-edit { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.plan-edit select { font: inherit; min-height: 40px; border-radius: 8px; border: 1px solid #333; background: #161616; color: var(--text); padding: 0 .6rem; }
+.plan-table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 1rem 0; }
+.plan-table th, .plan-table td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--border); }
+.table-scroll { overflow-x: auto; }
+.fin details { margin: 2.5rem 0 1rem; } .fin summary { cursor: pointer; }
+
+/* Before and after */
+.ba-item { margin: 3.5rem 0; }
+.ba { position: relative; overflow: hidden; border-radius: 12px; margin: 1rem 0; --at: 50%; }
+.ba img { display: block; width: 100%; height: auto; }
+.ba .ba-plan { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--at)); }
+.ba::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--at); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
+.ba b { position: absolute; top: .75rem; background: rgba(8,12,10,.8); color: #fff; font-size: .8rem; font-weight: 600; padding: .2rem .6rem; border-radius: 6px; pointer-events: none; }
+.ba b.l { left: .75rem; } .ba b.r { right: .75rem; }
+.ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.ba-knob { position: absolute; top: 50%; left: var(--at); width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #fff; color: #17301c; display: grid; place-items: center; font-weight: 700; pointer-events: none; }
+.ba input:focus-visible ~ .ba-knob { box-shadow: 0 0 0 4px #7fca5b; }
+
+/* Cabinet story */
+.cab-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 2rem; margin: 3rem 0; }
+.cab-steps figure { margin: 0 0 1rem; }
+.cab-steps img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; }
+.cab-steps img.fit { object-fit: contain; background: #fafafa; }
+.cab-steps time { color: #7fca5b; font-size: .88rem; }
+.fin-text { max-width: 65ch; margin: 2.5rem 0; } .fin-text p { margin-bottom: 1rem; }
+.fin-text ul { padding-left: 1.2rem; margin: 0 0 1rem; } .fin-text li { margin-bottom: .6rem; }
+@media (max-width: 720px) {
+  .plan-side, .cab-steps { grid-template-columns: 1fr; }
+  .stage { height: 58vh; } .plan-bar .gap { display: none; }
+  .plan-time { grid-template-columns: auto 1fr; } .plan-time output { grid-column: 1 / -1; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .fin-card { transition: none; } .fin-card:hover { transform: none; } }
