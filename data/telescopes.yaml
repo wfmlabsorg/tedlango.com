@@ -339,19 +339,19 @@ T32:
 T33:
   now:
     name: "RCOS 12.5\" RC"
-    summary: "A long carbon-fiber tube with a square view a little wider than the full Moon. It is a good match for compact, bright nebulae like the Tarantula."
+    summary: "A long carbon-fiber tube with a square view almost one and a half times as wide as the full Moon. It is a good match for compact, bright nebulae like the Tarantula."
     picture: "now/T33.jpg"
     w: 640
     h: 480
     source: "https://support.itelescope.net/support/solutions/articles/231920-telescope-33"
-    fov: [37, 37]
+    fov: [44, 44] # measured from my frames: 4,096 px of 9 µm at 2,857 mm. iTelescope's page says 37
     facts:
       - ["Main mirror", "12.6 in (320 mm)"]
-      - ["Focal length", "2,885 mm (f/9.0)"]
+      - ["Focal length", "2,857 mm (f/9.0)"]
       - ["Design", "Ritchey-Chrétien reflector"]
       - ["Camera", "Apogee Alta U16"]
       - ["Picture size", "4,096 × 4,096 pixels"]
-      - ["Detail", "0.66 arcseconds per pixel"]
+      - ["Detail", "0.65 arcseconds per pixel"]
       - ["Filters", "Luminance, red, green, blue, hydrogen-alpha, sulfur, oxygen"]
       - ["Mount", "Paramount ME"]
       - ["Guiding", "Separate guide camera"]
