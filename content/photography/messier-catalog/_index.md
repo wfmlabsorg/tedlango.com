@@ -6,6 +6,8 @@ tags: ["astrophotography", "messier", "deep sky"]
 cover: "/img/photography/messier/Messier42.jpg"
 type: messier-catalog
 navLinks:
+  - label: "Astronomy"
+    url: "/explorations/astronomy/"
   - label: "Gallery"
     url: "/photography/astrophotography/"
   - label: "Telescopes"

@@ -1,0 +1,53 @@
+# Targets the astronomy page can suggest. Positions in degrees (J2000) from OpenNGC (github.com/mattiaverga/OpenNGC, CC BY-SA 4.0).
+# `size` is the width worth framing, in arcminutes: my own rounded figure, often larger than the catalog's bright core.
+# `image` is my photo of it. Leave it out for something I haven't shot yet.
+- {name: "Andromeda Galaxy", label: "M31", kind: galaxy, ra: 10.685, dec: 41.269, size: 180, image: "/img/photography/astrophotography/thumb/M31_T3_20140115.jpg"}
+- {name: "Triangulum Galaxy", label: "M33", kind: galaxy, ra: 23.462, dec: 30.66, size: 62, image: "/img/photography/messier/Messier33.jpg"}
+- {name: "Orion Nebula", label: "M42", kind: nebula, ra: 83.819, dec: -5.39, size: 60, image: "/img/photography/astrophotography/thumb/M42_T32_20261230.jpg"}
+- {name: "Open cluster M46", label: "M46", kind: cluster, ra: 115.445, dec: -14.81, size: 25, image: "/img/photography/messier/Messier46.jpg"}
+- {name: "Beehive Cluster", label: "M44", kind: cluster, ra: 130.093, dec: 19.672, size: 95}
+- {name: "Crab Nebula", label: "M1", kind: nebula, ra: 83.633, dec: 22.014, size: 8, image: "/img/photography/astrophotography/thumb/M1_T3_20140117.jpg"}
+- {name: "Bode's Galaxy", label: "M81", kind: galaxy, ra: 148.888, dec: 69.065, size: 22, image: "/img/photography/astrophotography/thumb/M81_T3_20140105.jpg"}
+- {name: "Whirlpool Galaxy", label: "M51", kind: galaxy, ra: 202.47, dec: 47.195, size: 14, image: "/img/photography/astrophotography/thumb/M51_T16_20140219a.jpg"}
+- {name: "Pinwheel Galaxy", label: "M101", kind: galaxy, ra: 210.802, dec: 54.349, size: 24, image: "/img/photography/messier/Messier101.jpg"}
+- {name: "Leo Triplet", label: "M65, M66", kind: galaxy, ra: 169.733, dec: 13.092, size: 40, image: "/img/photography/messier/Messier65.jpg"}
+- {name: "Sombrero Galaxy", label: "M104", kind: galaxy, ra: 189.998, dec: -11.623, size: 9, image: "/img/photography/messier/Messier104.jpg"}
+- {name: "Southern Pinwheel", label: "M83", kind: galaxy, ra: 204.254, dec: -29.865, size: 14, image: "/img/photography/messier/Messier83.jpg"}
+- {name: "Owl Nebula", label: "M97", kind: nebula, ra: 168.699, dec: 55.019, size: 4, image: "/img/photography/astrophotography/thumb/M97_T21_20140319.jpg"}
+- {name: "Hercules Cluster", label: "M13", kind: cluster, ra: 250.423, dec: 36.461, size: 17, image: "/img/photography/messier/Messier13.jpg"}
+- {name: "Lagoon Nebula", label: "M8", kind: nebula, ra: 270.922, dec: -24.38, size: 60, image: "/img/photography/astrophotography/thumb/M8_T12_20140312.jpg"}
+- {name: "Eagle Nebula", label: "M16", kind: nebula, ra: 274.701, dec: -13.807, size: 35, image: "/img/photography/messier/Messier16.jpg"}
+- {name: "Omega Nebula", label: "M17", kind: nebula, ra: 275.196, dec: -16.172, size: 35, image: "/img/photography/astrophotography/thumb/M17_T12_20140523.jpg"}
+- {name: "Dumbbell Nebula", label: "M27", kind: nebula, ra: 299.902, dec: 22.721, size: 8, image: "/img/photography/astrophotography/thumb/M27_T24_20140524.jpg"}
+- {name: "Pacman Nebula", label: "NGC 281", kind: nebula, ra: 13.247, dec: 56.622, size: 35, image: "/img/photography/astrophotography/thumb/NGC281_T11_20261225.jpg"}
+- {name: "Sculptor Galaxy", label: "NGC 253", kind: galaxy, ra: 11.888, dec: -25.288, size: 27}
+- {name: "Great Barred Spiral", label: "NGC 1365", kind: galaxy, ra: 53.402, dec: -36.14, size: 12, image: "/img/photography/astrophotography/thumb/NGC1365_T30_20270101.jpg"}
+- {name: "Tarantula Nebula", label: "NGC 2070", kind: nebula, ra: 84.676, dec: -69.101, size: 35, image: "/img/photography/astrophotography/thumb/NGC2070_T33_20261227.jpg"}
+- {name: "Colliding Galaxies", label: "NGC 2207", kind: galaxy, ra: 94.092, dec: -21.373, size: 6, image: "/img/photography/astrophotography/thumb/NGC2207_T73_20270102.jpg"}
+- {name: "Rosette Nebula", label: "NGC 2237", kind: nebula, ra: 97.728, dec: 5.049, size: 80, image: "/img/photography/astrophotography/thumb/NGC2244_T14_20140318v4.jpg"}
+- {name: "Thor's Helmet", label: "NGC 2359", kind: nebula, ra: 109.629, dec: -13.227, size: 20, image: "/img/photography/astrophotography/thumb/NGC2359_T59_20261230.jpg"}
+- {name: "Skull and Crossbones", label: "NGC 2467", kind: nebula, ra: 118.098, dec: -26.443, size: 25, image: "/img/photography/astrophotography/thumb/NGC2467_T59_20261231.jpg"}
+- {name: "Pencil Nebula", label: "NGC 2736", kind: nebula, ra: 135.071, dec: -45.948, size: 30, image: "/img/photography/astrophotography/thumb/NGC2736_T30_20270101.jpg"}
+- {name: "Spiral galaxy NGC 2997", label: "NGC 2997", kind: galaxy, ra: 146.412, dec: -31.191, size: 10}
+- {name: "Bubble nebula NGC 3199", label: "NGC 3199", kind: nebula, ra: 154.352, dec: -57.922, size: 22, image: "/img/photography/astrophotography/thumb/NGC3199_T59_20270101.jpg"}
+- {name: "Carina Nebula", label: "NGC 3372", kind: nebula, ra: 161.286, dec: -59.867, size: 120, image: "/img/photography/astrophotography/thumb/NGC3372_T10_20261227.jpg"}
+- {name: "Statue of Liberty Nebula", label: "NGC 3576", kind: nebula, ra: 167.882, dec: -61.363, size: 30, image: "/img/photography/astrophotography/thumb/NGC3576_T59_20261231.jpg"}
+- {name: "Spiral galaxy NGC 3621", label: "NGC 3621", kind: galaxy, ra: 169.569, dec: -32.814, size: 10}
+- {name: "Centaurus A", label: "NGC 5128", kind: galaxy, ra: 201.365, dec: -43.019, size: 26, image: "/img/photography/astrophotography/thumb/NGC5128_T17_20140521.jpg"}
+- {name: "Omega Centauri", label: "NGC 5139", kind: cluster, ra: 201.691, dec: -47.477, size: 36}
+- {name: "North America Nebula", label: "NGC 7000", kind: nebula, ra: 314.821, dec: 44.529, size: 120}
+- {name: "47 Tucanae", label: "NGC 104", kind: cluster, ra: 6.022, dec: -72.081, size: 32}
+- {name: "California Nebula", label: "NGC 1499", kind: nebula, ra: 60.81, dec: 36.367, size: 150}
+- {name: "Edge-on galaxy NGC 891", label: "NGC 891", kind: galaxy, ra: 35.639, dec: 42.349, size: 13}
+- {name: "Needle Galaxy", label: "NGC 4565", kind: galaxy, ra: 189.087, dec: 25.988, size: 16, image: "/img/photography/astrophotography/thumb/NGC4565_t16_20140306a.jpg"}
+- {name: "Horsehead Nebula", label: "B33", kind: nebula, ra: 85.246, dec: -2.458, size: 45, image: "/img/photography/astrophotography/thumb/IC434_T5_20140111.jpg"}
+- {name: "Heart Nebula", label: "IC 1805", kind: nebula, ra: 38.173, dec: 61.457, size: 110}
+- {name: "Helix Nebula", label: "NGC 7293", kind: nebula, ra: 337.411, dec: -20.837, size: 18}
+- {name: "Bean Nebula", label: "N11", kind: nebula, ra: 74.205, dec: -66.409, size: 30, image: "/img/photography/astrophotography/thumb/N11_T32_20261231.jpg"}
+- {name: "Edge-on galaxy NGC 4945", label: "NGC 4945", kind: galaxy, ra: 196.364, dec: -49.468, size: 20, image: "/img/photography/astrophotography/thumb/NGC4945_T27_20140524b.jpg"}
+- {name: "Barred spiral NGC 2903", label: "NGC 2903", kind: galaxy, ra: 143.042, dec: 21.501, size: 12, image: "/img/photography/astrophotography/thumb/NGC2903_t24_20140306.jpg"}
+- {name: "Large Magellanic Cloud", label: "LMC", kind: galaxy, ra: 80.894, dec: -69.756, size: 240, image: "/img/photography/astrophotography/thumb/LMC_T8_20270101.jpg"}
+- {name: "Spiral galaxy M106", label: "M106", kind: galaxy, ra: 184.74, dec: 47.304, size: 18, image: "/img/photography/astrophotography/thumb/M106_T16_02140223_fa.jpg"}
+- {name: "Veil Nebula", label: "NGC 6992", kind: nebula, ra: 314.079, dec: 31.743, size: 70}
+- {name: "Pleiades", label: "M45", kind: cluster, ra: 56.869, dec: 24.105, size: 110, image: "/img/photography/astrophotography/thumb/M45_T14_20140126.jpg"}
+- {name: "Globular cluster M4", label: "M4", kind: cluster, ra: 245.897, dec: -26.526, size: 28, image: "/img/photography/astrophotography/thumb/M4_T31_20140523.jpg"}

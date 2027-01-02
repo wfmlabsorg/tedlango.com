@@ -1,0 +1,102 @@
+{{ define "head" }}<link rel="stylesheet" href="/css/telescopes.css?v={{ now.Unix }}"><link rel="stylesheet" href="/css/astronomy.css?v={{ now.Unix }}">{{ end }}
+{{ define "main" }}
+{{- /* Telescopes still in service, and the observatories they stand at today */ -}}
+{{ $scopes := slice }}{{ $inUse := slice }}
+{{ with site.GetPage "/photography/telescopes" }}{{ range .Pages.ByWeight }}{{ $p := . }}{{ with (index site.Data.telescopes .Params.telescopeId).now }}
+{{ $at := index $p.Params.locations 0 }}{{ $inUse = $inUse | append $at }}
+{{ $scopes = $scopes | append (dict "id" $p.Params.telescopeId "site" $at "fov" .fov "url" $p.RelPermalink) }}
+{{ end }}{{ end }}{{ end }}
+{{ $live := where site.Data.observatories "key" "in" $inUse }}
+{{ $pins := slice }}{{ range $live }}{{ $pins = $pins | append (dict "key" .key "name" .short "lat" .lat "lon" .lon "tz" .tz) }}{{ end }}
+{{ $runs := site.Data.observations }}
+{{ $active := sort (where $runs "processed" "==" nil) "start" }}
+{{ $done := first 6 (sort (where $runs "processed" "!=" nil) "start" "desc") }}
+<article class="tel-page mc">
+    <header class="tel-top">
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}<p class="tel-lede">{{ . }}</p>{{ end }}
+    </header>
+
+    <p class="mc-bet" id="mc-bet" aria-live="polite">Checking the sky at {{ len $live }} observatories…</p>
+
+    <section class="tel-where mc-board" aria-label="Observatories right now">
+        <div class="tel-globe" data-sites="{{ $pins | jsonify }}" data-spin="true">
+            <canvas role="img" aria-label="Globe showing the {{ len $live }} observatories listed beside it, and which side of the Earth is dark"></canvas>
+            <p class="tel-hint">Drag to turn. The shaded side is in darkness right now.</p>
+        </div>
+        <div>
+            <div class="mc-sites">
+                {{ range $live }}
+                <button type="button" class="mc-site" id="{{ .key }}" aria-pressed="false">
+                    <span class="mc-dot" aria-hidden="true"></span>
+                    <span class="mc-name"><strong>{{ .short }}</strong><span class="mc-state">{{ .name }}</span></span>
+                    <span class="mc-time" data-tz="{{ .tz }}"></span>
+                    <span class="mc-odds"></span>
+                </button>
+                {{ end }}
+            </div>
+            <ul class="mc-key"><li><span class="mc-dot go"></span>Dark with a good sky</li><li><span class="mc-dot wait"></span>Good sky, not dark yet</li><li><span class="mc-dot no"></span>Bad weather</li></ul>
+        </div>
+    </section>
+
+    <section id="mc-tonight" hidden>
+        <h2></h2>
+        <div class="mc-tonight">
+            <div class="sky-detail"></div>
+            <div class="mc-moon"></div>
+        </div>
+        <h3>Good targets that night</h3>
+        <p class="tel-place">Objects that climb above 40° while it's dark, and the telescopes there that frame them well.</p>
+        <div class="mc-targets"></div>
+    </section>
+
+    <section>
+        <h2>The next seven nights</h2>
+        <p class="tel-place">Choose a night to see it hour by hour.</p>
+        {{ partial "telescopes/outlook.html" (dict "sites" $live) }}
+    </section>
+
+    {{ with $active }}
+    <section>
+        <h2>My runs in progress</h2>
+        <div class="obs-grid">
+            {{ range . }}
+            <div class="obs-card">
+                <span class="obs-status" data-start="{{ .start }}" data-end="{{ .end }}">Scheduled</span>
+                <h3>{{ .nickname }}</h3>
+                <p class="obs-target">{{ .target }}, {{ .scope }} in {{ .site }}</p>
+                <p><time datetime="{{ .start }}">{{ (time.AsTime .start).Format "Jan 2, 2006, 15:04" }} UTC</time></p>
+            </div>
+            {{ end }}
+        </div>
+    </section>
+    {{ end }}
+
+    <section>
+        <h2>Just in</h2>
+        <div class="mc-new">
+            {{ range $done }}
+            <a href="/photography/observations/"><img src="/img/photography/observations/{{ .image }}" alt="" loading="lazy"><strong>{{ .nickname }}</strong><span>{{ .scope }}, {{ (time.AsTime .start).Format "January 2" }}</span></a>
+            {{ end }}
+        </div>
+    </section>
+
+    <section>
+        <h2>Explore</h2>
+        <div class="category-grid">
+            {{ range .Params.explore }}
+            <a href="{{ .url }}" class="category-card">
+                <img src="{{ .cover }}" alt="" class="category-cover" loading="lazy">
+                <div class="category-info"><h3>{{ .title }}</h3><p>{{ .description }}</p></div>
+            </a>
+            {{ end }}
+        </div>
+        <p class="tel-place">Observatory picture: <a href="https://www.itelescope.net/" target="_blank" rel="noopener">iTelescope.Net</a>. Target positions: <a href="https://github.com/mattiaverga/OpenNGC" target="_blank" rel="noopener">OpenNGC</a> (CC BY-SA 4.0).</p>
+    </section>
+</article>
+<script type="application/json" id="mc-data">{{ dict "scopes" $scopes "targets" site.Data.targets | jsonify | safeJS }}</script>
+{{ partial "telescopes/globe-scripts.html" . }}
+<script src="/js/shooting-outlook.js?v={{ now.Unix }}" defer></script>
+<script src="/js/telescope-weather.js?v={{ now.Unix }}" defer></script>
+<script src="/js/mission-control.js?v={{ now.Unix }}" defer></script>
+{{ end }}

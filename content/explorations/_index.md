@@ -1,7 +1,7 @@
 ---
 title: "Explorations"
 layout: "landing"
-description: "Where my attention wanders — photography, ancestry, coffee, Colombia, and building with Claude."
+description: "Where my attention wanders — astronomy, photography, ancestry, coffee, Colombia, and building with Claude."
 aliases:
   - "/explorations/physics/"
   - "/explorations/physics/a-live-argument/"
@@ -13,6 +13,10 @@ aliases:
   - "/explorations/physics/the-warp-drive/"
   - "/explorations/physics/the-wormhole/"
 cards:
+  - title: "Astronomy"
+    url: "/explorations/astronomy/"
+    description: "Mission control for remote telescopes around the world — where the sky is clear, and what to shoot tonight."
+    cover: "/img/astronomy/astronomy-cover.webp"
   - title: "Photography"
     url: "/photography/"
     description: "Astrophotography of deep-sky objects and birding from Colombia, South Florida, and beyond."

@@ -51,6 +51,7 @@
     const d = days(t), [ra, dec] = equatorial(...moonAt(d));
     return height(ra, dec, d, lat, lon);
   }
+  var altitude = (ra, dec, t, lat, lon) => height(ra * rad, dec * rad, days(t), lat, lon);
   function moonLit(t) {
     const d = days(t), [l, b] = moonAt(d);
     return (1 - Math.cos(b) * Math.cos(l - sunLon(d))) / 2;
@@ -162,5 +163,5 @@
   }
 
   // src/outlook-browser.ts
-  Object.assign(globalThis, { ShootingOutlook: { grade, HOUR, outlook } });
+  Object.assign(globalThis, { ShootingOutlook: { altitude, grade, HOUR, moonLit, outlook } });
 })();
