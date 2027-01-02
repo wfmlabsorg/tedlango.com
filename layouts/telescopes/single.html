@@ -39,6 +39,14 @@
         </div>
     </section>
 
+    {{ if $gear.now }}
+    <section>
+        <h2>Can it shoot?</h2>
+        <p class="tel-place">The next seven nights at {{ (index $sites 0).name }}</p>
+        {{ partial "telescopes/outlook.html" (dict "sites" (first 1 $sites) "single" true) }}
+    </section>
+    {{ end }}
+
     {{ with $gear.then }}
     <section>
         <h2>The telescope</h2>
@@ -120,4 +128,6 @@
 </article>
 {{ if $photos }}{{ partial "photo-lightbox.html" . }}{{ end }}
 {{ partial "telescopes/globe-scripts.html" . }}
+{{ if $gear.now }}<script src="/js/shooting-outlook.js?v={{ now.Unix }}" defer></script>
+<script src="/js/telescope-weather.js?v={{ now.Unix }}" defer></script>{{ end }}
 {{ end }}
