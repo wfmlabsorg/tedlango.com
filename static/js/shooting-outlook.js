@@ -97,8 +97,8 @@
       clouds.sort((a, b) => a - b);
       return { t, chance: ok / runs.length, cloud: clouds[runs.length >> 1], bad };
     });
-    const end = steps.findLastIndex((s) => s !== null);
-    if (end < 1 || steps.slice(0, end).includes(null))
+    const end = times.findLastIndex((_, i) => runs.some((r) => Object.values(r).some((s) => s[i] !== null && s[i] !== undefined)));
+    if (end < 1 || steps.slice(0, end + 1).includes(null))
       throw new Error(`gap in the forecast for ${site.key}`);
     const found = new Map;
     for (let t = Math.floor(now / HOUR) * HOUR;t <= times[end] + 24 * HOUR; t += HOUR) {
