@@ -13,6 +13,7 @@
         <p class="tel-crumb"><a href="/photography/telescopes/">All telescopes</a></p>
         <h1><span class="tel-badge">{{ $id }}</span> {{ .Params.telescopeName }}</h1>
         {{ with .Description }}<p class="tel-lede">{{ . }}</p>{{ end }}
+        {{ with site.Data.telescope_status }}{{ if isset .offline $id }}<p class="tel-off">Offline when I last checked, on {{ (time.AsTime .asOf).Format "January 2, 2006" }}{{ with index .offline $id }}: {{ . }}{{ end }}.</p>{{ end }}{{ end }}
     </header>
 
     <section class="tel-where" aria-label="Where it is">

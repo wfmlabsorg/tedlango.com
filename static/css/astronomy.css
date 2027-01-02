@@ -52,3 +52,5 @@
 @media(max-width:1000px){.mc-new{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.mc-tonight{grid-template-columns:minmax(0,1fr)}.mc-targets{grid-template-columns:repeat(2,minmax(0,1fr))}.mc-board .tel-globe{max-width:420px;margin:0 auto;width:100%}}
 @media(max-width:520px){.mc-cam{width:130px}.mc-open{align-items:flex-start}.mc-site{grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem}.mc-time{grid-column:2;grid-row:2;margin-top:-.5rem}.mc-odds{grid-row:1/3;grid-column:3}.mc-new{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mc-off{margin:.75rem 0 0;font-size:.85rem;color:#a8a8a8}
+.mc-off a{color:#8ab8ff}

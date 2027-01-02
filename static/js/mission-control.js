@@ -21,10 +21,13 @@
     });
   }
 
+  function working(i) { return info.scopes.some(function (s) { return s.site === sites[i].key; }); }
+
   // The best night that starts within a day, or the best one later in the week if none is any good.
   function best() {
     var soon = null, later = null;
     all.forEach(function (o, i) {
+      if (!working(i)) return; // every telescope there is offline
       o.nights.forEach(function (n) {
         if (!n.best) return;
         var near = n.best.start < Date.now() + 24 * O.HOUR, c = { i: i, site: o.site, night: n };
@@ -36,13 +39,13 @@
   function showBet(b) {
     bet.textContent = "";
     if (!b) { bet.textContent = "No observatory has a good stretch of sky in the next seven nights."; return; }
-    var n = b.night, here = Intl.DateTimeFormat().resolvedOptions().timeZone, live = n.best.start <= Date.now() && all[b.i].status.open && all[b.i].status.dark;
-    bet.appendChild(el("strong", "", live ? "Good sky now: " + b.site.name : "Best bet: " + b.site.name));
-    var t = live ? "Should last until about " + Sky.clock(n.best.end, b.site.tz) + " there (" + Sky.clock(n.best.end, here) + " your time)"
+    var n = b.night, here = Intl.DateTimeFormat().resolvedOptions().timeZone, s = all[b.i].status, now = n.best.start <= Date.now() && s.dark, live = now && s.open, unsure = now && s.split;
+    bet.appendChild(el("strong", "", unsure ? "Check the camera: " + b.site.name : live ? "Good sky now: " + b.site.name : "Best bet: " + b.site.name));
+    var t = unsure ? "Forecasts disagree about the cloud there now: " + Math.round(s.clouds[0]) + "% to " + Math.round(s.clouds[1]) + "%" : live ? "Should last until about " + Sky.clock(n.best.end, b.site.tz) + " there (" + Sky.clock(n.best.end, here) + " your time)"
       : weekday(n.date) + " night, " + Sky.clock(n.best.start, b.site.tz) + " to " + Sky.clock(n.best.end, b.site.tz) + " there (from " +
         new Date(n.best.start).toLocaleTimeString("en-US", { weekday: "short", hour: "numeric", timeZone: here }) + " your time)";
-    bet.appendChild(el("span", "", t + ". " + Sky.pct(n.chance) + " likely."));
-    var roof = el("span", "mc-roof", "Roofs can be closed even under a clear sky. Check "), a = el("a", "", "iTelescope's Launchpad");
+    bet.appendChild(el("span", "", t + ". " + Sky.pct(n.chance) + (unsure ? " likely over the rest of the night." : " likely.")));
+    var roof = el("span", "mc-roof", "The forecast can miss cloud, and roofs can be closed. Check "), a = el("a", "", "iTelescope's Launchpad");
     a.href = "https://go.itelescope.net/"; a.target = "_blank"; a.rel = "noopener";
     roof.appendChild(a); roof.appendChild(document.createTextNode(" first.")); bet.appendChild(roof);
   }
@@ -144,7 +147,7 @@
     box.textContent = "";
     var list = targets(o.site, n).slice(0, 8);
     list.forEach(function (x) { box.appendChild(card(x, o.site.tz)); });
-    if (!list.length) box.appendChild(el("p", "", "Nothing on my list is high enough and the right size for a telescope here that night."));
+    if (!list.length) box.appendChild(el("p", "", working(shown) ? "Nothing on my list is high enough and the right size for a telescope here that night." : "The telescopes here are offline."));
     tonight.hidden = false;
   }
 
@@ -152,9 +155,9 @@
     all = data;
     tint = [];
     data.forEach(function (o, i) {
-      var s = o.status, k = !s.open ? "no" : s.dark ? "go" : "wait", b = buttons[i], n = o.nights[0];
+      var s = o.status, k = s.split ? "wait" : !s.open ? "no" : s.dark ? "go" : "wait", b = buttons[i], n = o.nights[0];
       b.querySelector(".mc-dot").classList.add(k);
-      b.querySelector(".mc-state").textContent = Sky.now(s).head;
+      b.querySelector(".mc-state").textContent = Sky.now(s).head + (working(i) ? "" : ". Telescopes offline");
       b.querySelector(".mc-odds").textContent = "";
       if (n) { b.querySelector(".mc-odds").appendChild(el("strong", "", Sky.pct(n.chance))); b.querySelector(".mc-odds").appendChild(el("span", "", weekday(n.date, "short") + " night")); }
       tint.push({ color: { go: "#22c55e", wait: "#fbbf24", no: "#9ca3af" }[k], note: n ? Sky.pct(n.chance) : "" });

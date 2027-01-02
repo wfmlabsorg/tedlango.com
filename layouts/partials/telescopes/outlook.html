@@ -3,6 +3,6 @@
 {{- range .sites }}{{ $list = $list | append (dict "key" .key "name" .short "lat" .lat "lon" .lon "tz" .tz) }}{{ end -}}
 <div class="sky" data-sites="{{ $list | jsonify }}"{{ if .single }} data-single="true"{{ end }}>
     <div class="sky-rows" aria-live="polite"><p class="sky-wait">Loading the forecast…</p></div>
-    <p class="sky-note">The number is how likely the sky is to be good enough to shoot during the dark hours. I work it out from 82 forecast runs: an hour counts when cloud is 30% or less, with no rain, strong wind or very damp air. It is my estimate from the weather, not iTelescope's roof status. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>
+    <p class="sky-note">The number is how likely the sky is to be good enough to shoot during the dark hours. I work it out from 122 forecast runs from three weather models: an hour counts when cloud is 30% or less, with no rain, strong wind or very damp air. It is my estimate from the weather, not iTelescope's roof status. <a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>
     <noscript><p>The forecast needs JavaScript.</p></noscript>
 </div>
