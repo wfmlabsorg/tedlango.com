@@ -1,0 +1,14 @@
+{{/* Puts the children of every [data-shuffle] in a random order on each visit, before they are painted. Call it right after the list.
+     Rows stretch to fill the width, so an unlucky order can leave one huge photo on a row: it tries 12 orders and keeps the one whose tallest photo is shortest.
+     Without scripts, the order in the content file stands. */}}
+<script>
+document.querySelectorAll('[data-shuffle]').forEach(function (box) {
+    var best = null, least = Infinity;
+    for (var n = 0; n < 12; n++) {
+        for (var i = box.children.length; i > 1; i--) box.appendChild(box.children[Math.floor(Math.random() * i)]);
+        var order = Array.from(box.children), tallest = Math.max.apply(null, order.map(function (c) { return c.offsetHeight; }));
+        if (tallest < least) { least = tallest; best = order; }
+    }
+    if (best) box.append.apply(box, best);
+});
+</script>

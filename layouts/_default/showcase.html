@@ -39,19 +39,23 @@ main{max-width:none;padding:0}
         {{ with .Description }}<p>{{ . }}</p>{{ end }}
         {{ with .Params.navLinks }}<div class="reference-nav">{{ range . }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}</div>{{ end }}
     </header>
+    <div data-shuffle>
     {{ range $i, $p := .Params.images }}
         {{ if or .heading (eq $i 0) }}
-        {{ if $i }}</div>{{ end }}
+        {{ if $i }}</div></div>{{ end }}
+        <div>
         {{ with .heading }}<h2>{{ . }}</h2>{{ end }}
-        <div class="sc-wall{{ if .large }} sc-wall--large{{ end }}">
+        <div class="sc-wall{{ if .large }} sc-wall--large{{ end }}" data-shuffle>
         {{ end }}
         <button type="button" class="sc-tile" style="--r:{{ div (float .w) .h | printf "%.4f" | safeCSS }}" data-full="{{ $base }}/{{ .src }}" data-title="{{ .title }}" data-caption="{{ .caption }}" data-link="{{ .link }}"{{ with .scope }}{{ with site.GetPage (printf "/photography/telescopes/%s" (lower .)) }} data-scope="{{ $p.scope }}" data-scope-url="{{ .RelPermalink }}"{{ end }}{{ end }}>
-            <img src="{{ $base }}/thumb/{{ .src }}" alt="{{ .title }}" width="{{ .w }}" height="{{ .h }}"{{ if gt $i 3 }} loading="lazy"{{ end }}>
+            <img src="{{ $base }}/thumb/{{ .src }}" alt="{{ .title }}" width="{{ .w }}" height="{{ .h }}" loading="lazy">
             <span class="sc-name" aria-hidden="true">{{ .title }}</span>
         </button>
     {{ end }}
-    {{ if .Params.images }}</div>{{ end }}
+    {{ if .Params.images }}</div></div>{{ end }}
+    </div>
 </article>
+{{ partial "shuffle.html" . }}
 <dialog class="sc-box" aria-label="Photo viewer">
     <img src="data:," alt="">
     <div class="sc-cap" aria-live="polite"><strong></strong><p></p><a class="sc-learn">Learn more</a><a class="sc-scope"></a></div>

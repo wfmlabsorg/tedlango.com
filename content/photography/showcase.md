@@ -12,10 +12,11 @@ navLinks:
   - label: "All Astrophotography"
     url: "/photography/astrophotography/"
 imageBase: "/img/photography/showcase"
-# The wall shows photos in this order. To swap one: put a JPG up to 2200 px in
+# Every visit shuffles the sections, and the photos inside each one, so this order
+# does not matter except that a section's photos must stay together. To swap one: put a JPG up to 2200 px in
 # static/img/photography/showcase/, a copy up to 1000 px in showcase/thumb/ with
 # the same name, and edit the entry here. w and h are the size of the large file.
-# `heading` on a photo starts a new section there; `large: true` beside it makes
+# `heading` on a section's first photo starts a new section there; `large: true` beside it makes
 # that section's photos bigger.
 # `scope` and `site` link a space photo to its telescope page (see astrophotography.md).
 # `home: true` also shows the photo on the home page; four looks best.
