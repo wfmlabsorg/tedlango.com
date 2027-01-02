@@ -89,7 +89,7 @@
 
   document.querySelectorAll(".sky").forEach(function (sky) {
     var rows = sky.querySelector(".sky-rows"), sites = JSON.parse(sky.dataset.sites), single = !!sky.dataset.single;
-    load(sites).then(function (data) {
+    Promise.resolve(sites).then(load).then(function (data) { // errors while starting end up below too
       rows.textContent = "";
       data.forEach(function (o) { rows.appendChild(row(o, single)); });
     }).catch(function () {

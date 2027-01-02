@@ -5,6 +5,7 @@
   var LIMITS = { cloud: 30, rain: 0.1, gust: 50, humidity: 90 };
   var DARK = -18;
   var MODELS = "ecmwf_ifs025,gfs025";
+  var RUNS = 82;
   var VARS = { cloud: "cloud_cover", rain: "precipitation", gust: "wind_gusts_10m", humidity: "relative_humidity_2m" };
   var rad = Math.PI / 180;
   function problem(w) {
@@ -61,7 +62,7 @@
     const sun = sunHeight(now, site.lat, site.lon), p = problem(weather);
     return { open: p === null, dark: sun < DARK, problem: p, weather, sun };
   }
-  function members(hourly) {
+  function members(hourly, key0) {
     const out = [];
     for (const key of Object.keys(hourly)) {
       if (!key.startsWith(VARS.cloud))
@@ -69,24 +70,24 @@
       const tail = key.slice(VARS.cloud.length), m = {};
       for (const v of Object.keys(VARS))
         m[v] = hourly[VARS[v] + tail];
-      if (Object.values(m).every((s) => s?.some((x) => x !== null)))
-        out.push(m);
+      if (!Object.values(m).every((s) => s?.some((x) => x !== null)))
+        throw new Error(`incomplete forecast run for ${key0}: ${key}`);
+      out.push(m);
     }
     return out;
   }
   function nights(hourly, site, now, count = 7) {
-    const times = hourly.time.map((t) => t * 1000), runs = members(hourly);
+    const times = hourly.time.map((t) => t * 1000), runs = members(hourly, site.key);
     if (!runs.length)
       throw new Error(`no usable forecast for ${site.key}`);
     const steps = times.map((t, i) => {
       const bad = { rain: 0, cloud: 0, wind: 0, humidity: 0 }, clouds = [];
-      let ok = 0, n = 0;
+      let ok = 0;
       for (const r of runs) {
         const w = { cloud: r.cloud[i], rain: r.rain[i], gust: r.gust[i], humidity: r.humidity[i] };
         if (Object.values(w).some((v) => v === null || v === undefined))
-          continue;
+          return null;
         const p = problem(w);
-        n++;
         clouds.push(w.cloud);
         if (p)
           bad[p]++;
@@ -94,19 +95,21 @@
           ok++;
       }
       clouds.sort((a, b) => a - b);
-      return n < runs.length / 3 ? null : { t, chance: ok / n, cloud: clouds[n >> 1], bad };
+      return { t, chance: ok / runs.length, cloud: clouds[runs.length >> 1], bad };
     });
+    const end = steps.findLastIndex((s) => s !== null);
+    if (end < 1 || steps.slice(0, end).includes(null))
+      throw new Error(`gap in the forecast for ${site.key}`);
     const found = new Map;
-    const last = times[times.length - 1];
-    for (let t = Math.floor(now / HOUR) * HOUR;t <= last; t += HOUR) {
+    for (let t = Math.floor(now / HOUR) * HOUR;t <= times[end] + 24 * HOUR; t += HOUR) {
       const mid = t + HOUR / 2;
-      if (sunHeight(mid, site.lat, site.lon) >= DARK)
+      if (Math.max(sunHeight(t, site.lat, site.lon), sunHeight(t + HOUR, site.lat, site.lon)) >= DARK)
         continue;
       const date = new Date(mid + (site.lon / 15 - 12) * HOUR).toISOString().slice(0, 10);
       const night = found.get(date) ?? { hours: [], bad: { rain: 0, cloud: 0, wind: 0, humidity: 0 }, whole: true };
       found.set(date, night);
       const k = times.findIndex((x) => x > mid), a = steps[k - 1], b = steps[k];
-      if (k < 1 || !a || !b) {
+      if (!a || !b) {
         night.whole = false;
         continue;
       }
@@ -150,7 +153,12 @@
   }
   async function outlook(sites, now = Date.now()) {
     const [cur, ens] = await Promise.all([get(nowUrl(sites)), get(ensembleUrl(sites))]);
-    return sites.map((site, i) => ({ site, status: status(cur[i].current, site, now), nights: nights(ens[i].hourly, site, now) }));
+    return sites.map((site, i) => {
+      const got = Object.keys(ens[i].hourly).filter((k) => k.startsWith(VARS.cloud)).length;
+      if (got !== RUNS)
+        throw new Error(`expected ${RUNS} forecast runs for ${site.key}, got ${got}`);
+      return { site, status: status(cur[i].current, site, now), nights: nights(ens[i].hourly, site, now) };
+    });
   }
 
   // src/outlook-browser.ts
