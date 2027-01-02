@@ -10,12 +10,17 @@ verdict: "His diary, Army papers and family records agree."
 cover: "/img/ancestry/vincent-lango.png"
 cover_alt: "Portrait of Vincent Lango as an older man in a suit and tie"
 line:
-  - { name: "John Joseph Longo", years: "1850–1924", grade: proven, note: "His father, a miner in Lykens, Pennsylvania. Vincent's Army claim and John's death certificate both make the connection." }
+  - { name: "John Joseph Longo", years: "1850–1924", grade: proven, note: "His father, a coal miner at Lykens, Pennsylvania — and born in Prussia, not Italy. He came to America as a small child in the 1850s and was naturalized in 1872. The 1910 census has Vincent in his household." }
   - { name: "Vincent Paul Lango", years: "1895–1971", grade: proven, note: "Born Longo in Lykens. Lango by 1922, in Detroit." }
 next:
+  - "John Joseph Longo's Pennsylvania death certificate — Lykens, June 23, 1924, file number 60792. It names his father, his mother's maiden name and his birthplace, and it is the one document that would open the generation above him."
+  - "The 1860 and 1870 censuses of Lykens, and the Dauphin County naturalization docket of 1872. All three were written closer to the German, and they are where to test whether the name began as Lange, Lango or Langohr."
   - "The rest of the diary. The pages I have stop on March 4, 1918."
   - "Why his brother Charles began signing his name Lango in 1917."
 sources:
+  - "1910 census, Lykens Borough, Dauphin County, Pennsylvania, enumeration district 101, sheet 20-B."
+  - "1920 census, Lykens Borough, Dauphin County, Pennsylvania, enumeration district 119."
+  - "Pennsylvania death certificate index, 1924, file number 60792."
   - "His diary, 1917–1918, in the family's hands."
   - "[*A History of the 1st U.S. Engineers*](https://archive.org/details/historyof1stusen00cobl), Coblenz, 1919."
   - "[*History of the First Division during the World War*](https://archive.org/details/historyfirstdiv00aegoog), 1922."
@@ -57,9 +62,23 @@ His papers carry the story on. He was made a corporal on April 26, 1918, as his 
 
 He came home in August 1919. Two weeks later the family was on the front page of a Harrisburg newspaper, because all four Longo sons who had served overseas had come back.
 
+## The family was not Italian
+
+I had assumed, as my family always has, that Longo was an Italian name and that somewhere behind Lykens there was a town in Italy. There isn't.
+
+Two census pages say so plainly. In **1910**, on Main Street in Lykens Borough, John Longo, 59, a coal miner, is recorded as born in **Germany**, with both his parents born in Germany, having immigrated in **1855**. In **1920** the enumerator was more precise: born in **Prussia**, mother tongue **German**, both parents Prussian, immigrated in **1857**, naturalized in **1872**. His wife Mary, 66, was Prussian too. The same 1910 page has Vincent in the household, aged 14 — which documents the link from grandfather to great-grandfather directly, where before it was pieced together from an Army claim and a death certificate.
+
+So John arrived as a small boy in the 1850s, two generations earlier than the immigration I had pictured, and from entirely the wrong country.
+
+There was an Italian colony at Lykens — the Carboni, Bozza and Nicklo families, all recorded "Italy," over on North Street. **The Longos were not part of it.** They lived among the German households on Main Street. Whatever else this family is, it isn't that.
+
+And there is a twist I did not expect. **Longo is a strange name for a Prussian family.** The likelier original is something like *Lange*, *Lango* or *Langohr* — all ordinary German names. If that is right, then the spelling my family has treated as the authentic one, the one we thought was lost, may itself be the drift. Lango could be closer to the original than Longo. I want to be careful here: this is a guess about a name, not a finding. The place to test it is the 1860 and 1870 censuses and the naturalization docket of 1872, all written closer to the German, and none of them read yet.
+
 ## Longo becomes Lango
 
 The family story is that the Army misspelled his name. The records point the other way: every Army paper says **Longo**. His brother Charles signed *Lango* on a draft card on June 5, 1917, before Vincent had sailed. By 1922 Vincent was Lango too. Nobody has found out why they changed it.
+
+Lykens itself kept calling them Longo. A service roll printed in the town in 1922 still lists Charles S. Longo, Edward V. Longo and **Vincent Longo** among the men who went. The change took hold in Detroit, not at home.
 
 ## Marriage and family
 
