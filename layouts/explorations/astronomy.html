@@ -38,7 +38,7 @@
             </div>
             <div class="mc-open" hidden></div>
             <ul class="mc-key"><li><span class="mc-dot go"></span>Dark with a good sky</li><li><span class="mc-dot wait"></span>Not dark yet, or forecasts disagree</li><li><span class="mc-dot no"></span>Bad weather</li></ul>
-            {{ with $off }}<p class="mc-off">Offline on {{ (time.AsTime $status.asOf).Format "January 2" }}: {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ .url }}">{{ .id }}</a>{{ with .why }} ({{ . }}){{ end }}{{ end }}.</p>{{ end }}
+            {{ with $off }}<p class="mc-off">Offline on {{ (time.AsTime $status.asOf).Format "January 2, 2006" }}: {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ .url }}">{{ .id }}</a>{{ with .why }} ({{ . }}){{ end }}{{ end }}.</p>{{ end }}
         </div>
         <svg class="mc-line" aria-hidden="true"><path fill="none"/></svg>
     </section>
