@@ -3,40 +3,71 @@ title: "Elizabeth Soule"
 weight: 6
 years: "about 1779 – before 1830?"
 relation: "Likely my 4th great-grandmother"
-description: "She has a Mayflower surname, and came from a county where Mayflower descendants lived. That isn't proof."
+description: "She has a Mayflower surname and came from a county where Mayflower descendants lived. Her father was disowned by the Quakers thirteen years before she was born, which is why no record of her birth exists."
 date: 2026-12-31
 grade: open
-verdict: "Her marriage is proven. One compiled genealogy gives a Mayflower line, but marks her place in it as doubtful."
+verdict: "Her marriage is proven and no record anywhere names her parents. Rowland Soule is still the best candidate, on circumstance alone."
 line:
   - { name: "George Soule", years: "of the Mayflower, 1620", grade: open, note: "Ancestor of the Soules of Nine Partners, Dutchess County, through his son George and grandson William." }
   - { name: "George Soule of Nine Partners", years: "1695 – about 1784", grade: likely, note: "A Quaker blacksmith who moved from Dartmouth, Massachusetts. His 1776 will names his son Rowland." }
-  - { name: "Rowland Soule", years: "1733 – by 1790", grade: likely, note: "A Loyalist who lost his estate in the Revolution, according to one genealogy. His descent is likely. His being Elizabeth's father is not settled." }
+  - { name: "Rowland Soule", years: "1733 – died in Vermont", grade: likely, note: "Disowned by the Quakers in 1766 for marrying out of meeting. His descent from George Soule is likely; his being Elizabeth's father is not settled, and his own children as listed include no Elizabeth." }
   - { name: "Elizabeth's parents", years: "perhaps Rowland and Margaret", grade: open, note: "The missing link. Other family trees name Ebenezer or Thomas Soule instead, and I found no record behind any of them." }
   - { name: "Elizabeth Soule", years: "married 1798", grade: proven, note: "Married Stephen Husted in the Baptist church at Bangall, in Stanford, New York." }
   - { name: "Charlotte Husted", years: "about 1818–1895", grade: likely, note: "Several compiled genealogies name Stephen and Elizabeth as her parents. Her death record names nobody." }
   - { name: "Evaline Jennings", years: "about 1842 – about 1929", grade: likely, note: "Daughter of Charlotte and Joseph Jennings. She married [Calvin Barnum](/explorations/ancestry/pt-barnum/)." }
   - { name: "Ida Mae Barnum", years: "1874–1959", grade: proven, note: "My great-grandmother." }
 next:
-  - "Any mention of a Husted in the Mayflower Society's published volumes on George Soule's descendants."
-  - "A Dutchess County will or deed naming “Elizabeth, wife of Stephen Husted.” Rowland Soule is the first man to check, then Ebenezer."
-  - "The records behind Rowland Soule's forfeited estate, which may list his family."
+  - "Probate and land records of Franklin County, Vermont, and the town of St. Albans, 1791–1815, for Rowland Soal. Everyone has searched Dutchess County; if he died in Vermont, his estate is there, and a distribution naming “Elizabeth Husted” among the heirs would end this in a single document."
+  - "The will of Nathan Soule, proved in Dutchess County in May 1806. It is the only Soule will in the whole county before 1814, and Nathan was Rowland's next-door neighbour on the 1790 census page."
+  - "Oblong Monthly Meeting's register, the one Quaker meeting in the area not yet searched. Hinshaw's volume 3 covers it and archive.org will only lend it."
+  - "*Mayflower Families in Progress: George Soule*, fifth and sixth generations, part 3."
   - "Stephen's estate papers in Oakland County, Michigan, about 1834–1836."
 sources:
   - "[*New York Genealogical and Biographical Record*, vol. 38](https://archive.org/details/newyorkgenealog38newy), 1907, p. 98, for the marriage."
   - "[*Portrait and Biographical Album of Oakland County, Michigan*](https://archive.org/details/bad1024.0001.001.umich.edu), 1891, p. 625, for Stephen's death."
   - "*Descendants of Abraham Sampson of Duxbury*, an unpublished working genealogy, 2011, entries 57, 295 and 1144."
   - "[Charlotte Husted, mother of Eveline](https://detourthroughhistory.blogspot.com/2010/11/charlotte-husted-mother-of-eveline.html), a family-history blog that quotes census and death records."
+  - "[*Heads of Families at the First Census: Dutchess County*](https://archive.org/details/1790firstfederal00brow), p. 92, and [*Vermont*](https://archive.org/details/headsoffamiliesavt00unit), p. 26."
+  - "[*Index of Wills of Dutchess County*, vol. 1](https://archive.org/details/indexofwillsofdu01barb), p. 20."
+  - "[*Quaker Marriage Intentions and Marriages*](https://archive.org/details/quakermarriagein00fros), Nine Partners Monthly Meeting, for Rowland Soule's marriage and disownment."
+  - "G. T. Ridlon, *Contributions to the History of the Soule Family*, vol. 2."
 ---
 
 On January 7, 1798, the clerk of the Baptist church at Bangall, New York, recorded the marriage of Stephen Husted to “Elizebeth Soule.” It is the only record of her I have found so far.
 
 The surname is what makes her interesting. George Soule was a passenger on the *Mayflower*, and some of his descendants had moved to Dutchess County by her time. One genealogy makes her the youngest child of Rowland Soule and his second wife, Margaret. If that's right, she was a great-great-great-granddaughter of the *Mayflower* passenger. But its compiler put question marks beside her name.
 
-## The Loyalist
+## Why there is no record of her birth
 
-Rowland Soule is a good story, whether or not he is ours. He was born a Quaker in 1733, and the Quakers shunned him after he married outside the meeting. In the Revolution he sided with the King, and his estate was forfeited.
+This is the answer to a question that had been nagging at me: why is there nothing at all for a girl born into a Quaker family in a county full of Quaker registers?
 
-If he is ours, that branch of my family lost everything for the King.
+Because by the time she was born, the family wasn't Quaker any more. Rowland Soule married Mary Irish properly, in meeting — the intentions were entered in 1761 and the marriage accomplished in January 1762. Then, on the seventeenth day of the seventh month, 1766, Nine Partners Monthly Meeting recorded that he was "reported married out of meeting." He was disowned.
+
+Elizabeth, if she was his, was born about 1779. That is thirteen years after her father was put out. **She was never a member of the Society at all** — so there is no birthright entry for her, and when she married a Baptist at Bangall in 1798 there was no meeting to disown her from. The absence that looked like a gap in the records turns out to be the records working exactly as they should.
+
+I had been hoping for a disownment minute naming her and her parents. It was the best idea I had, and this is why it cannot exist. Nine Partners, Creek and Stanford meetings have all now been searched: no Soule births, no Husted–Soule marriage, no Elizabeth. Only Oblong Meeting is unsearched.
+
+## What the census pages show
+
+Two pages, read off the images.
+
+In the 1790 census of **Washington Town, Dutchess County** — the town that became Stanford in 1793, which is exactly where she married eight years later — there is a household headed *Soale, Rowland*: one man over sixteen, two boys, and **four females**. A daughter born in 1779 fits into that household without any strain at all. His neighbours on the same page are Nathan and Joseph Soale.
+
+That is the strongest circumstantial thing anyone has found for Rowland. It is not evidence of a daughter named Elizabeth. It is evidence that a girl of her age could have been there.
+
+The second page is stranger and more useful. In the Vermont enumeration of 1791, at **St. Albans**, there is a *Soal, Rowland* heading a household of one man — no women, no children. And Ridlon quotes Rowland's granddaughter Mary, of Savannah, saying flatly that her grandfather "died in Vermont."
+
+So the working genealogy we had been using is wrong about something: it has Rowland dying between 1784 and 1790, and he plainly did not. My own reading of the two households — and this is a reading, not a finding — is that they are the same man. Vermont was enumerated separately in 1791, after it became a state that March. A man counted in Dutchess County in August 1790 could have gone north alone that winter to take up land and been counted at St. Albans the following spring, and a household of one man with no women is exactly what that looks like.
+
+## What argues against him
+
+Ridlon lists Rowland's children as Enos, John, Lois, Abigail and Lavinia. **There is no Elizabeth among them.**
+
+And there is no Rowland Soule will or administration in Dutchess County. In fact there is only one Soule will in the entire county between 1742 and 1814 — Nathan's, in 1806 — and no Stephen Husted either.
+
+The Loyalism, which is the part of this story I liked best, also looks thinner than it did. Ridlon searched the Nova Scotia land office himself and found Rowland's brother Daniel and three nephews there; of Rowland he writes that nothing was found. His siding with the King may be family tradition rather than a claim he ever filed.
+
+If he is ours, that branch of my family lost everything for the King. I would like that to be true and I can't show that it is.
 
 ## The tree that fell
 
@@ -47,3 +78,5 @@ Stephen was killed in Groveland Township by a falling tree. The story comes from
 ## What happened to Elizabeth?
 
 Probably she never saw Michigan. The same genealogy says she died before 1830 at Elba, New York, where Stephen was living in 1830. It credits them with 13 children. Other trees have her dying in 1858, in Wilton, New York, or in Michigan. I haven't found a record for any of these.
+
+The Mayflower descent is not disproved. It is unproven, and now unproven for a reason I can name: the one class of record that would have caught her — a Quaker birth entry — stopped applying to this family in 1766. The next place to look is not Dutchess County at all. It is Vermont.
