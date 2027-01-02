@@ -3,6 +3,10 @@
 {{ $scopes := .Pages.ByWeight }}
 {{ $messier := site.GetPage "/photography/messier-catalog" }}
 {{ $groups := slice }}{{ $pins := slice }}
+{{/* Observatories with a telescope still in service */}}
+{{ $inUse := slice }}
+{{ range $scopes }}{{ if (index site.Data.telescopes .Params.telescopeId).now }}{{ $inUse = $inUse | append (index .Params.locations 0) }}{{ end }}{{ end }}
+{{ $live := where site.Data.observatories "key" "in" $inUse }}
 {{ range site.Data.observatories }}
     {{ $o := . }}{{ $cards := slice }}{{ $shots := 0 }}
     {{ range $scopes }}
@@ -41,6 +45,12 @@
         </div>
     </section>
 
+    <section class="tel-outlook">
+        <h2>Where can I shoot?</h2>
+        <p class="tel-place">The next seven nights at the observatories I use now. Choose a night to see it hour by hour.</p>
+        {{ partial "telescopes/outlook.html" (dict "sites" $live) }}
+    </section>
+
     {{ range $groups }}
     <section class="tel-site" id="{{ .site.key }}">
         <h2>{{ .site.name }}</h2>
@@ -66,4 +76,6 @@
     <div class="tel-about">{{ .Content }}</div>
 </article>
 {{ partial "telescopes/globe-scripts.html" . }}
+<script src="/js/shooting-outlook.js?v={{ now.Unix }}" defer></script>
+<script src="/js/telescope-weather.js?v={{ now.Unix }}" defer></script>
 {{ end }}
